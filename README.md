@@ -128,3 +128,12 @@ Run `npm run prisma:deploy` and `npm run prisma:generate` before starting this r
 - Open a confirmed or ongoing trip to assign a driver. Use the same mobile number consistently. Overlap checks use the number and scheduled trip times. Notes are private to administrators.
 - Open Inquiries to call or email a guest. Email links launch your mail app. Mark the inquiry resolved after replying.
 - Payments separates live and test records. Net receipts subtract processed refunds from captured payments. They exclude operating costs, payment processing fees and cash transactions.
+
+## Google Search launch
+
+1. Publish the app on a public HTTPS domain with a production database. Replace sample cars and placeholder business details with the owner's actual inventory and contact information.
+2. Set `NEXT_PUBLIC_APP_URL` to the public origin before building. Rebuild after changing it. Check that `/robots.txt`, `/sitemap.xml` and page canonical URLs use the same HTTPS domain.
+3. Verify ownership in Google Search Console using DNS or the URL-prefix HTML tag method. For the tag method set `GOOGLE_SITE_VERIFICATION` to the content value only and redeploy.
+4. Submit `sitemap.xml` in Search Console. Inspect the homepage and a vehicle page with the live URL test, request indexing and monitor the Pages report. Indexing and ranking are up to Google.
+
+The trip selector uses editable planning examples. The road drawings are illustrative. Check distances against the actual pickup, stops and return route before confirming a quote.

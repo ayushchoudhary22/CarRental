@@ -2,9 +2,29 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { calculateRentalQuote, type PricingPolicyInput, type PricingVehicleInput } from "@/lib/pricing";
+import {
+  calculateRentalQuote,
+  type PricingPolicyInput,
+  type PricingVehicleInput,
+} from "@/lib/pricing";
 import { formatINRPaise as money } from "@/lib/format";
 import styles from "./FareEstimate.module.css";
+
+const trips = [
+  {
+    city: "Pushkar",
+    km: 300,
+    days: 1,
+    road: "M6 25 C62 25 48 4 98 10 S146 40 198 26 S230 9 274 12",
+  },
+  { city: "Agra", km: 500, days: 2, road: "M6 25 C54 33 58 5 116 9 S174 36 223 30 Q254 26 274 12" },
+  {
+    city: "Udaipur",
+    km: 820,
+    days: 3,
+    road: "M6 25 C44 26 54 1 82 9 S88 41 137 29 S184 6 214 14 S248 27 274 12",
+  },
+];
 
 type Car = PricingVehicleInput & { name: string; slug: string; isSampleData: boolean };
 
@@ -20,6 +40,7 @@ export function FareEstimate({
   const [slug, setSlug] = useState(cars[0]?.slug);
   const [days, setDays] = useState("1");
   const [distance, setDistance] = useState("300");
+  const trip = trips.find((t) => String(t.days) === days && String(t.km) === distance);
   const car = cars.find((item) => item.slug === slug) ?? cars[0];
   const km = Number(distance);
   const length = Number(days);
@@ -30,7 +51,13 @@ export function FareEstimate({
   const pickupAt = new Date(pickup + "T09:00:00+05:30");
   const returnAt = new Date(+pickupAt + (((validDays ? length : 1) - 1) * 24 + 12) * 3600000);
   const quote = car
-    ? calculateRentalQuote({ vehicle: car, policy, pickupAt, returnAt, estimatedKm: validKm ? km : 10 })
+    ? calculateRentalQuote({
+        vehicle: car,
+        policy,
+        pickupAt,
+        returnAt,
+        estimatedKm: validKm ? km : 10,
+      })
     : null;
   const extras = quote ? quote.estimatedTollPaise + quote.estimatedParkingPaise : 0;
   return (
@@ -44,8 +71,8 @@ export function FareEstimate({
             <em>journey cost?</em>
           </h2>
           <p>
-            Choose a car and enter your total distance, including the drive back. See the estimate for
-            your whole group.
+            Choose a car and enter your total distance, including the drive back. See the estimate
+            for your whole group.
           </p>
           <Link href="/cancellation-policy">
             Free cancellation up to {policy.freeCancellationHours} hours before pickup
@@ -53,6 +80,38 @@ export function FareEstimate({
         </div>
         {car ? (
           <form action="/book" className={styles.sheet}>
+            <fieldset className={styles.trips}>
+              <legend>Try a round trip from Jaipur</legend>
+              <div>
+                {trips.map((t) => (
+                  <button
+                    type="button"
+                    key={t.city}
+                    aria-pressed={trip === t}
+                    onClick={() => {
+                      setDays(String(t.days));
+                      setDistance(String(t.km));
+                    }}
+                  >
+                    {t.city}
+                  </button>
+                ))}
+              </div>
+              <svg viewBox="0 0 280 40" aria-hidden="true" fill="none" stroke="currentColor">
+                <path d={trip?.road ?? "M6 25 Q140 4 274 12"} strokeDasharray="2 3" />
+                {trip && (
+                  <path key={trip.city} className={styles.road} d={trip.road} pathLength="1" />
+                )}
+                <circle cx="6" cy="25" r="3" fill="currentColor" />
+                <circle cx="274" cy="12" r="5" />
+                <circle cx="274" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+              <p aria-live="polite">
+                {trip
+                  ? `Jaipur to ${trip.city} and back · About ${trip.km} km in ${trip.days} ${trip.days === 1 ? "day" : "days"}`
+                  : "Custom trip · Enter the distance including your return."}
+              </p>
+            </fieldset>
             <div className={styles.controls}>
               <label>
                 Choose a car
@@ -130,7 +189,9 @@ export function FareEstimate({
                 <div className={styles.total}>
                   <div aria-live="polite" aria-atomic="true">
                     <span>{car.isSampleData ? "Sample estimate" : "Estimated total"}</span>
-                    <strong key={quote.totalEstimatedPaise}>{valid ? money(quote.totalEstimatedPaise) : "…"}</strong>
+                    <strong key={quote.totalEstimatedPaise}>
+                      {valid ? money(quote.totalEstimatedPaise) : "…"}
+                    </strong>
                   </div>
                   <button type="submit" disabled={!valid}>
                     Choose dates
@@ -139,7 +200,9 @@ export function FareEstimate({
                 <p className={styles.note}>
                   Minimum {car.minDailyKm} km per day
                   {car.minRentalDays > 1 ? ` · ${car.minRentalDays} days minimum` : ""}.{" "}
-                  {extras ? "Actual tolls and parking may vary." : "Tolls and parking may cost extra."}
+                  {extras
+                    ? "Actual tolls and parking may vary."
+                    : "Tolls and parking may cost extra."}
                   {quote.securityDepositPaise > 0 &&
                     ` Deposit of ${money(quote.securityDepositPaise)} is separate.`}
                 </p>

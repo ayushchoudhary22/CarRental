@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { ReviewModerationStatus, VehicleCategory } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCompanySettings } from "@/lib/settings";
@@ -48,6 +49,28 @@ export const PUBLIC_VEHICLE_SELECT = {
   },
 };
 
+// Card and estimator reads skip galleries, specifications and registration data.
+export function getFleetCards(filters?: { category?: VehicleCategory; minSeats?: number }) {
+  return prisma.vehicle.findMany({
+    where: {
+      isActive: true,
+      ...(filters?.category ? { category: filters.category } : {}),
+      ...(filters?.minSeats ? { seatingCapacity: { gte: filters.minSeats } } : {}),
+    },
+    orderBy: [{ isFeatured: "desc" }, { perKmRatePaise: "asc" }, { slug: "asc" }],
+    select: {
+      id: true, slug: true, name: true, category: true, brand: true, model: true,
+      manufacturingYear: true, mainImageUrl: true, mainImageAlt: true, description: true,
+      seatingCapacity: true, luggageCapacity: true, hasAc: true, transmission: true,
+      fuelType: true, isAvailable: true, isSampleData: true, perKmRatePaise: true,
+      dailyRentalRatePaise: true, minRentalDays: true, minDailyKm: true,
+      extraKmRatePaise: true, driverAllowancePaise: true, estimatedTollPerDayPaise: true,
+      estimatedParkingPerDayPaise: true, securityDepositPaise: true, tollPolicy: true,
+      parkingPolicy: true,
+    },
+  });
+}
+
 export async function getPublicFleet(filters?: {
   category?: VehicleCategory;
   minSeats?: number;
@@ -71,7 +94,7 @@ export async function getPublicFleet(filters?: {
   return vehicles;
 }
 
-export async function getPublicVehicleBySlug(slug: string) {
+export const getPublicVehicleBySlug = cache(async (slug: string) => {
   const settings = await getCompanySettings();
   const vehicle = await prisma.vehicle.findFirst({
     where: { slug, isActive: true },
@@ -97,7 +120,7 @@ export async function getPublicVehicleBySlug(slug: string) {
   });
 
   return vehicle;
-}
+});
 
 export async function getApprovedReviews(limit = 6) {
   return prisma.review.findMany({

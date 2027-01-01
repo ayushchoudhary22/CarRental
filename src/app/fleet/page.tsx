@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VehicleCategory } from "@prisma/client";
-import { getPublicFleet } from "@/lib/vehicle-queries";
+import { getFleetCards } from "@/lib/vehicle-queries";
 import { formatINRPaise } from "@/lib/format";
 import { VehicleVisual } from "@/components/VehicleVisual";
 import { LuggageMark, SeatMark, ShieldCheckMark } from "@/components/icons";
@@ -40,7 +40,7 @@ export default async function FleetPage({
       : undefined;
   const minSeats = sp.minSeats ? Number.parseInt(sp.minSeats, 10) : undefined;
 
-  const vehicles = await getPublicFleet({
+  const vehicles = await getFleetCards({
     category: selectedCategory,
     minSeats: Number.isFinite(minSeats) ? minSeats : undefined,
   });
