@@ -245,3 +245,18 @@ input, select, textarea, img { max-width: 100%; }
   }
   .responsive-table td > * { grid-column: 2; }
 }
+
+/* Keep the frame still as the car moves into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .fleet-entry > div:first-child img {
+      animation: approach-car linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+@keyframes approach-car {
+  from { transform: translateX(-2%) scale(1.055); }
+  to { transform: none; }
+}

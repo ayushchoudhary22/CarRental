@@ -30,6 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(appUrl),
+    alternates: { canonical: "./" },
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
     title: {
       default: title,
       template: `%s | ${title.split(" | ")[0]}`,
@@ -41,10 +43,12 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "YatraMarg Travels",
       title,
       description,
-      url: appUrl,
+      url: "./",
+      images: ["/jaipur.webp"],
     },
     twitter: {
       card: "summary_large_image",
+      images: ["/jaipur.webp"],
       title,
       description,
     },

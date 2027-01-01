@@ -1,7 +1,8 @@
 import "server-only";
+import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 
-export async function getCompanySettings() {
+export const getCompanySettings = cache(async () => {
   const existing = await prisma.companySettings.findUnique({
     where: { id: "default" },
   });
@@ -31,7 +32,7 @@ export async function getCompanySettings() {
       isProfileVerified: false,
     },
   });
-}
+});
 
 export async function getDefaultRentalPolicy() {
   const existing = await prisma.rentalPolicy.findFirst({

@@ -1,6 +1,7 @@
+import { getAppUrl } from "@/lib/env";
 import { FareEstimate } from "@/components/FareEstimate";
 import Link from "next/link";
-import { getPublicFleet, getApprovedReviews } from "@/lib/vehicle-queries";
+import { getFleetCards, getApprovedReviews } from "@/lib/vehicle-queries";
 import { getPublicSettings, getDefaultRentalPolicy } from "@/lib/settings";
 import { getDefaultBookingDatesIST, formatDateInputValueIST, formatDateIST, formatINRPaise } from "@/lib/format";
 import { CinematicHero } from "@/components/CinematicHero";
@@ -14,6 +15,11 @@ import {
   StarMark,
 } from "@/components/icons";
 
+export const metadata = {
+  title: "Car Rental in Jaipur with Driver",
+  description: "Compare private cars with drivers in Jaipur. Check per-kilometre rates, estimate round trips across Rajasthan and book airport or city pickups.",
+};
+
 const CATEGORY_LABELS: Record<string, string> = {
   SEDAN: "Sedan",
   EXECUTIVE_SEDAN: "Executive Sedan",
@@ -24,7 +30,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 export default async function HomePage() {
   const [vehicles, settings, policy, reviews] = await Promise.all([
-    getPublicFleet(),
+    getFleetCards(),
     getPublicSettings(),
     getDefaultRentalPolicy(),
     getApprovedReviews(4),
@@ -32,13 +38,16 @@ export default async function HomePage() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "AutoRental",
+    url: getAppUrl(),
+    image: new URL(settings.heroImageUrl || "/jaipur.webp", getAppUrl()).href,
+    areaServed: "Jaipur, Rajasthan, India",
     name: settings.companyName,
     description:
       "Private full-car rental service in Jaipur, Rajasthan with transparent per-kilometre pricing and online booking.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: settings.officeAddress,
+      streetAddress: settings.officeAddress === [settings.city, settings.state].join(", ") ? undefined : settings.officeAddress,
       addressLocality: settings.city,
       addressRegion: settings.state,
       addressCountry: "IN",
@@ -51,7 +60,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <CinematicHero heroImageUrl={settings.heroImageUrl} {...getDefaultBookingDatesIST()} today={formatDateInputValueIST(new Date())} />
@@ -169,7 +178,16 @@ export default async function HomePage() {
         </section>
 
         <FareEstimate
-          cars={vehicles.filter(car => car.isAvailable)}
+          cars={vehicles.filter(car => car.isAvailable).map(car => ({
+            name: car.name, slug: car.slug, isSampleData: car.isSampleData,
+            perKmRatePaise: car.perKmRatePaise, dailyRentalRatePaise: car.dailyRentalRatePaise,
+            minRentalDays: car.minRentalDays, minDailyKm: car.minDailyKm,
+            extraKmRatePaise: car.extraKmRatePaise, driverAllowancePaise: car.driverAllowancePaise,
+            estimatedTollPerDayPaise: car.estimatedTollPerDayPaise,
+            estimatedParkingPerDayPaise: car.estimatedParkingPerDayPaise,
+            securityDepositPaise: car.securityDepositPaise,
+            tollPolicy: car.tollPolicy, parkingPolicy: car.parkingPolicy,
+          }))}
           policy={policy}
           pickup={getDefaultBookingDatesIST().pickupDate}
         />
