@@ -1,3 +1,4 @@
+import { TouringCar } from "@/components/TouringCar";
 import { getAppUrl } from "@/lib/env";
 import { FareEstimate } from "@/components/FareEstimate";
 import Link from "next/link";
@@ -192,6 +193,7 @@ export default async function HomePage() {
           pickup={getDefaultBookingDatesIST().pickupDate}
         />
       </HomeSections>
+      <TouringCar />
 
       {reviews.length > 0 && (
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
