@@ -50,6 +50,7 @@ interface AlternativeSlot {
 interface BookingWizardProps {
   vehicles: BookableVehicle[];
   initialVehicleSlug?: string;
+  defaultDistance: string;
   defaultLocation?: string;
   defaultPickupDate: string;
   defaultReturnDate: string;
@@ -67,6 +68,7 @@ interface BookingWizardProps {
 export function BookingWizard({
   vehicles,
   initialVehicleSlug,
+  defaultDistance,
   defaultLocation = "Jaipur Airport / City Pickup",
   defaultPickupDate,
   defaultReturnDate,
@@ -88,7 +90,7 @@ export function BookingWizard({
   const [pickupTime, setPickupTime] = useState("09:00");
   const [returnDate, setReturnDate] = useState(defaultReturnDate);
   const [returnTime, setReturnTime] = useState("21:00");
-  const [estimatedKm, setEstimatedKm] = useState("300");
+  const [estimatedKm, setEstimatedKm] = useState(defaultDistance);
 
   // Availability result
   const [checkingAvail, setCheckingAvail] = useState(false);

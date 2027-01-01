@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ vehicle?: string; pickup?: string; drop?: string; location?: string }>;
+  searchParams: Promise<{ vehicle?: string; pickup?: string; drop?: string; location?: string; km?: string }>;
 }) {
   const sp = await searchParams;
   const [vehicles, user, policy] = await Promise.all([
@@ -24,6 +24,8 @@ export default async function BookPage({
     getDefaultRentalPolicy(),
   ]);
 
+  const km = typeof sp.km === "string" ? Number(sp.km) : NaN;
+  const distance = Number.isInteger(km) && km >= 10 && km <= 50000 ? String(km) : "300";
   const razorpay = getRazorpayConfig();
   const defaults = getDefaultBookingDatesIST();
   const today = formatDateInputValueIST(new Date());
@@ -62,7 +64,8 @@ export default async function BookPage({
         <BookingWizard
           vehicles={vehicles}
           initialVehicleSlug={sp.vehicle}
-          key={JSON.stringify([location, pickupDate, returnDate, sp.vehicle])}
+          key={JSON.stringify([location, pickupDate, returnDate, sp.vehicle, distance])}
+          defaultDistance={distance}
           defaultLocation={location}
           defaultPickupDate={pickupDate}
           defaultReturnDate={returnDate}

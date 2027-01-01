@@ -1,0 +1,190 @@
+.section {
+  background: #f5efe4;
+  border-top: 1px solid #e6dac6;
+}
+.inner {
+  max-width: 80rem;
+  margin: auto;
+  padding: clamp(60px, 6vw, 94px) 32px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 7%;
+  position: relative;
+}
+.intro::after {
+  content: "";
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 3;
+  left: -10%;
+  bottom: 0;
+  background: url("/jaipur-engraving.webp") center bottom/contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.82;
+  pointer-events: none;
+}
+.intro h2 {
+  margin: 22px 0 20px;
+  font-size: clamp(54px, 5.1vw, 82px);
+  letter-spacing: -0.046em;
+  line-height: 0.99;
+}
+.intro em {
+  color: var(--brass);
+}
+.intro p:nth-of-type(2) {
+  max-width: 390px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #574a3e;
+}
+.intro a,
+.sheet a {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #784321;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.intro {
+  padding-bottom: 92px;
+}
+.sheet {
+  align-self: center;
+  border-block: 1px solid #bca889;
+  padding: 28px 0;
+  font-size: 15px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17% 21%;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+.controls label,
+.total span {
+  font:
+    600 11px/1.5 var(--font-sans-body),
+    sans-serif;
+  color: #835331;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.controls input,
+.controls select {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  border: 1px solid #cec0aa;
+  font:
+    500 16px var(--font-sans-body),
+    sans-serif;
+  background: var(--paper);
+  padding: 0 12px;
+  height: 48px;
+  color: var(--ink);
+}
+.sheet dl > div,
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+}
+.sheet dl > div {
+  padding: 10px 0;
+}
+.sheet dt,
+.note {
+  color: #635649;
+}
+.sheet dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.total {
+  margin-top: 14px;
+  padding-top: 24px;
+  border-top: 1px dashed #bda98a;
+  flex-wrap: wrap;
+}
+.total strong {
+  display: block;
+  font:
+    500 50px/1.1 var(--font-serif-display),
+    serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.04em;
+}
+.total button {
+  padding: 16px 32px;
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 500;
+}
+.note {
+  font-size: 12px;
+  margin-top: 16px;
+  line-height: 1.65;
+}
+@media (max-width: 1000px) {
+  .inner {
+    gap: 5%;
+    grid-template-columns: 0.86fr 1.14fr;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls label:first-child {
+    grid-column: span 2;
+  }
+  .intro::after {
+    width: 51%;
+  }
+}
+@media (max-width: 780px) {
+  .inner {
+    max-width: 580px;
+    display: block;
+    padding: 48px 20px 0;
+  }
+  .intro {
+    padding-bottom: 0;
+  }
+  .intro::after {
+    position: static;
+    display: block;
+    width: 100%;
+    margin-top: -12px;
+  }
+  .intro h2 {
+    font-size: clamp(46px, 12vw, 64px);
+  }
+  .sheet {
+    padding: 24px 0 40px;
+    border-bottom: 0;
+    font-size: 14px;
+  }
+  .total strong {
+    font-size: 40px;
+  }
+  .total button {
+    padding: 14px 19px;
+  }
+}
+.controls input,
+.controls select {
+  letter-spacing: normal;
+}
+.details {
+  position: relative;
+}
+.details p {
+  position: absolute;
+  top: 12px;
+  color: #903519;
+}
+.total button:disabled {
+  opacity: 0.55;
+}

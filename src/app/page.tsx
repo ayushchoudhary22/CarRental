@@ -1,3 +1,4 @@
+import { FareEstimate } from "@/components/FareEstimate";
 import Link from "next/link";
 import { getPublicFleet, getApprovedReviews } from "@/lib/vehicle-queries";
 import { getPublicSettings, getDefaultRentalPolicy } from "@/lib/settings";
@@ -167,63 +168,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 3: Transparent Fare Logic */}
-      <section className="border-y border-[#DFD8C8] bg-ink text-paper">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D7BE89]">
-              Transparent Billing
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-5xl font-medium leading-tight">
-              Know your fare before you go
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#e9ddce]">
-              Your fare is based on the
-              higher of estimated kilometres or daily minimum kilometres, plus driver allowance and
-              applicable tax. Tolls and parking policies are stated explicitly before payment.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/book"
-                className="inline-flex items-center gap-2 bg-[#B89352] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink hover:bg-[#D7BE89]"
-              >
-                <span>Plan your trip</span>
-                <ArrowRightMark className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 border border-copper bg-espresso p-6 sm:p-8">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#D7BE89] mb-4">
-              Your fare breakdown
-            </p>
-            <dl className="space-y-3 text-sm">
-              <div className="flex justify-between gap-4 border-b border-copper pb-2">
-                <dt className="text-[#e4d5c4]">Chargeable Distance</dt>
-                <dd className="tabular-nums font-medium text-right">Trip distance or the daily minimum, whichever is higher</dd>
-              </div>
-              <div className="flex justify-between gap-4 border-b border-copper pb-2">
-                <dt className="text-[#e4d5c4]">Base Rental Fare</dt>
-                <dd className="tabular-nums font-medium text-right">Billable kilometres × rate per km</dd>
-              </div>
-              <div className="flex justify-between gap-4 border-b border-copper pb-2">
-                <dt className="text-[#e4d5c4]">Driver Allowance</dt>
-                <dd className="tabular-nums font-medium text-right">Daily rate × rental days</dd>
-              </div>
-              <div className="flex justify-between gap-4 border-b border-copper pb-2">
-                <dt className="text-[#e4d5c4]">Free Cancellation Window</dt>
-                <dd className="tabular-nums font-medium text-right">
-                  {policy.freeCancellationHours}+ hours prior to pickup
-                </dd>
-              </div>
-              <div className="flex justify-between pt-1">
-                <dt className="text-[#e4d5c4]">Checkout & Security</dt>
-                <dd className="font-medium text-[#D7BE89]">Razorpay</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
+      <FareEstimate
+        cars={vehicles.filter(car => car.isAvailable)}
+        policy={policy}
+        pickup={getDefaultBookingDatesIST().pickupDate}
+      />
 
       {reviews.length > 0 && (
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
