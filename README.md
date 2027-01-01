@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YatraMarg Travels — Jaipur Full-Car Rental Platform
 
-## Getting Started
+Full-stack, production-oriented private car rental platform built for **YatraMarg Travels** (Jaipur, Rajasthan, India) using Next.js (App Router), TypeScript, PostgreSQL, Prisma ORM, Razorpay Standard Checkout, Tailwind CSS, GSAP + ScrollTrigger, and Lenis.
 
-First, run the development server:
+- **Currency:** INR (`₹`) stored in integer paise
+- **Timezone:** `Asia/Kolkata` (IST, stored in UTC in PostgreSQL)
+- **Date Display Format:** `DD-MM-YYYY`
+- **Service Scope:** Private full-car rentals only (no buses, tempo travellers, or tour packages)
+
+---
+
+## Architecture & Security Highlights
+
+1. **Database & Availability Concurrency (`PostgreSQL` + `Prisma`)**:
+   - Normalized schema across `User`, `Session`, `VerificationToken`, `Vehicle`, `VehicleImage`, `AvailabilityBlock`, `Booking`, `BookingPricingSnapshot`, `Payment`, `Refund`, `WebhookEvent`, `Review`, `RentalPolicy`, `CompanySettings`, `AuditLog`, `ConsentRecord`, `ContactInquiry`, and `RateLimitEntry`.
+   - Half-open booking intervals `[pickupAt, returnAt)` with admin-configurable turnaround buffer (`bufferMinutesBetweenBookings`, default 60 minutes) and checkout reservation hold (`reservationHoldMinutes`, default 15 minutes).
+   - PostgreSQL `FOR UPDATE` row-level locking on `Vehicle` inside transactions + `idempotencyKey` uniqueness prevents double-booking race conditions and repeated button clicks.
+   - Expired `PENDING_PAYMENT` holds are automatically released so abandoned payments never block the fleet.
+2. **Server-Side Pricing Engine (`src/lib/pricing.ts`)**:
+   - Computes `billedDays`, `chargeableKm = max(estimatedKm, billedDays * minDailyKm)`, `baseFarePaise`, driver allowance, tax (`taxRateBps`), refundable deposit, and `payableNowPaise` strictly on the server in integer paise.
+   - Stores an immutable `BookingPricingSnapshot` per booking and reconciles final odometer readings (`actualKm`) and extra charges at trip completion.
+3. **Razorpay Standard Checkout & Webhooks (`src/lib/razorpay.ts`, `src/lib/payment-service.ts`)**:
+   - Server-side order creation (`POST /api/payments/razorpay/order`), HMAC-SHA256 payment signature verification (`crypto.timingSafeEqual`), and server-to-server payment status verification (`rzp.payments.fetch`).
+   - Idempotent webhook handler (`POST /api/payments/razorpay/webhook`) verifying `x-razorpay-signature` and deduplicating via `WebhookEvent.eventId`.
+   - Refund initiation through Razorpay on policy-eligible cancellations.
+4. **Authentication & Security**:
+   - HttpOnly, `SameSite=Lax` opaque session cookies backed by SHA-256 hashed server `Session` records (zero tokens in `localStorage`).
+   - Adaptive `bcryptjs` password hashing, PostgreSQL-backed rate limiting, CSRF origin verification in `src/proxy.ts`, security headers (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), and strict private vehicle registration numbers (never returned publicly unless explicitly toggled by admin).
+   - Genuine image upload validation (`detectImageMagicBytes` + `sharp` EXIF stripping & WebP re-encoding, supporting Cloudinary or local `/api/media/[filename]` storage).
+
+---
+
+## Local Setup Instructions
+
+### 1. Prerequisites
+- Node.js 20+ (tested on Node 22)
+- PostgreSQL 16+ (via Docker Compose `docker compose up -d` or local PostgreSQL server)
+
+### 2. Environment Configuration
+Copy `.env.example` to `.env` and fill in strong secrets:
+
+```bash
+cp .env.example .env
+```
+
+Required variables:
+- `DATABASE_URL` — PostgreSQL connection string
+- `SESSION_SECRET` — at least 32 random characters
+- `ADMIN_BOOTSTRAP_TOKEN` — one-time secret required for web `/admin/setup`
+- `CRON_SECRET` — secret bearer token for `/api/cron/expire-holds`
+
+Optional / Integration variables:
+- **Razorpay (Test Mode initially):** `RAZORPAY_KEY_ID` (`rzp_test_...`), `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`
+- **Cloudinary Image Storage:** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (if omitted, validated WebP images are stored locally under `storage/uploads/` and served at `/api/media/[filename]`)
+- **SMTP Email Notifications:** `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
+
+### 3. Install Dependencies, Migrate, and Seed Sample Fleet
+
+```bash
+npm install
+npm run prisma:generate
+npm run prisma:migrate
+npm run prisma:seed
+```
+
+The seed script creates:
+- Default `CompanySettings` (with editable Jaipur business/legal placeholders flagged `isProfileVerified: false`)
+- Default `RentalPolicy` (60 min turnaround buffer, 15 min checkout hold, 5% tax, 24h free / 6h 50% cancellation policy)
+- **5 sample starter vehicles** flagged `isSampleData: true` (no fictional data is presented as verified fleet data, and no fake car photos or default admin credentials are created).
+
+### 4. Create the First Administrator Account (Secure Setup)
+Never use default credentials. Create the first admin via CLI:
+
+```bash
+npm run admin:setup
+```
+
+Or visit `/admin/setup` in your browser and supply your `ADMIN_BOOTSTRAP_TOKEN` from `.env`. Once the first admin account is created, `/admin/setup` locks permanently.
+
+### 5. Run Development or Production Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# or production build & start:
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Testing & Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run TypeScript type checking, ESLint, and unit + PostgreSQL integration tests:
 
-## Learn More
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+Test coverage includes:
+- `tests/unit/pricing-and-format.test.ts`: INR paise math, `DD-MM-YYYY` IST parsing, prompt fare example, odometer reconciliation, cancellation refund tiers.
+- `tests/unit/security-and-storage.test.ts`: Magic-byte upload validation, fake SVG/text payload rejection, `sharp` WebP conversion, Razorpay payment & webhook HMAC signature verification.
+- `tests/integration/booking-and-availability.test.ts`: PostgreSQL concurrent booking race-condition lock (`FOR UPDATE`), idempotency key deduplication, turnaround buffer enforcement, maintenance block conflicts, expired hold release, signed webhook idempotency, and review completion/duplicate guards.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment Checklist (Vercel + Managed PostgreSQL)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Provision Managed PostgreSQL (e.g., Neon, Supabase, RDS) and configure `DATABASE_URL`.
+2. Configure environment variables in Vercel (`SESSION_SECRET`, `ADMIN_BOOTSTRAP_TOKEN`, `CRON_SECRET`, `NEXT_PUBLIC_APP_URL`, Razorpay keys, Cloudinary keys, and optional SMTP credentials).
+   - **Important for Vercel/Serverless:** Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in production because serverless filesystems are ephemeral.
+3. Run database migrations during deployment: `npm run prisma:deploy` followed by `npm run prisma:seed` (initial deploy only) and `npm run admin:setup`.
+4. Configure Razorpay Webhook endpoint in your Razorpay Dashboard pointing to:
+   `https://<your-domain>/api/payments/razorpay/webhook`
+   with events `payment.captured`, `payment.authorized`, `payment.failed`, `refund.processed`, `refund.failed` and matching `RAZORPAY_WEBHOOK_SECRET`.
+5. Configure a scheduled cron job (`POST /api/cron/expire-holds` with `Authorization: Bearer <CRON_SECRET>`) every 5–10 minutes to expire abandoned checkout holds proactively.
+6. Log in to `/admin/settings` and `/admin/vehicles` to replace sample records, upload real vehicle photographs, set verified Jaipur office/GSTIN/grievance details, and have all legal policy pages reviewed by a qualified Indian legal advisor prior to launch.

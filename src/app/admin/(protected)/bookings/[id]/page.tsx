@@ -1,0 +1,168 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { formatDateTimeIST, formatINRPaise } from "@/lib/format";
+import { AdminBookingControls } from "@/components/AdminBookingControls";
+
+export const metadata: Metadata = {
+  title: "Booking Inspection | Admin",
+  robots: { index: false, follow: false },
+};
+
+export default async function AdminBookingDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const booking = await prisma.booking.findUnique({
+    where: { id },
+    include: {
+      customer: { select: { id: true, fullName: true, email: true, phone: true } },
+      vehicle: { select: { name: true, registrationNumber: true } },
+      pricingSnapshot: true,
+      payments: { orderBy: { createdAt: "desc" } },
+      refunds: { orderBy: { createdAt: "desc" } },
+    },
+  });
+
+  if (!booking) {
+    notFound();
+  }
+
+  return (
+    <div className="space-y-8 max-w-5xl">
+      <div className="border-b border-[#DFD8C8] pb-4">
+        <Link href="/admin/bookings" className="text-xs font-medium text-[#0E5E6F] underline">
+          ← Back to Bookings
+        </Link>
+        <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-medium text-[#0A1628]">
+          {booking.bookingReference} · {booking.bookingStatus}
+        </h1>
+        <p className="mt-1 text-xs text-[#435063]">
+          Payment Status: {booking.paymentStatus} · Vehicle: {booking.vehicle.name} (
+          {booking.vehicle.registrationNumber})
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-7 space-y-6">
+          <div className="border border-[#DFD8C8] bg-white p-6 space-y-3 text-sm">
+            <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+              Customer & Schedule
+            </h2>
+            <dl className="space-y-2 border-t border-[#EFEAE0] pt-3">
+              <div className="flex justify-between">
+                <dt className="text-[#435063]">Passenger</dt>
+                <dd className="font-medium text-[#0A1628]">
+                  {booking.customerName} ({booking.customerPhone})
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[#435063]">Email</dt>
+                <dd>{booking.customerEmail}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[#435063]">Pickup</dt>
+                <dd className="text-right">
+                  {formatDateTimeIST(booking.pickupAt)}
+                  <br />
+                  <span className="text-xs text-[#435063]">{booking.pickupLocation}</span>
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[#435063]">Return & Destination</dt>
+                <dd className="text-right">
+                  {formatDateTimeIST(booking.returnAt)}
+                  <br />
+                  <span className="text-xs text-[#435063]">{booking.destination}</span>
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[#435063]">Estimated / Actual km</dt>
+                <dd className="tabular-nums">
+                  {booking.estimatedKm} km / {booking.actualKm ?? "Pending"}
+                </dd>
+              </div>
+              {booking.customerNotes && (
+                <div className="pt-2 border-t border-[#EFEAE0]">
+                  <dt className="text-xs uppercase text-[#435063]">Customer Notes</dt>
+                  <dd className="mt-1">{booking.customerNotes}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+
+          <AdminBookingControls
+            bookingId={booking.id}
+            bookingStatus={booking.bookingStatus}
+            estimatedKm={booking.estimatedKm}
+          />
+        </div>
+
+        <aside className="lg:col-span-5 space-y-6">
+          {booking.pricingSnapshot && (
+            <div className="border border-[#DFD8C8] bg-white p-6 space-y-2.5 text-sm">
+              <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+                Pricing Snapshot
+              </h2>
+              <div className="flex justify-between pt-2 border-t border-[#EFEAE0]">
+                <span className="text-[#435063]">Base Fare</span>
+                <span className="tabular-nums">
+                  {formatINRPaise(booking.pricingSnapshot.baseFarePaise)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#435063]">Driver Allowance</span>
+                <span className="tabular-nums">
+                  {formatINRPaise(booking.pricingSnapshot.driverAllowanceTotalPaise)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#435063]">Tax</span>
+                <span className="tabular-nums">
+                  {formatINRPaise(booking.pricingSnapshot.taxPaise)}
+                </span>
+              </div>
+              <div className="flex justify-between border-t border-[#DFD8C8] pt-2 font-semibold">
+                <span>Estimated Total</span>
+                <span className="tabular-nums">
+                  {formatINRPaise(booking.pricingSnapshot.totalEstimatedPaise)}
+                </span>
+              </div>
+              {booking.pricingSnapshot.finalTotalPaise !== null && (
+                <div className="flex justify-between border-t border-[#0A1628] pt-2 font-semibold text-[#0E5E6F]">
+                  <span>Final Reconciled Total</span>
+                  <span className="tabular-nums">
+                    {formatINRPaise(booking.pricingSnapshot.finalTotalPaise)}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="border border-[#DFD8C8] bg-white p-6 space-y-3 text-xs">
+            <h2 className="font-editorial text-xl font-semibold text-[#0A1628]">
+              Razorpay Payment Audit
+            </h2>
+            {booking.payments.length === 0 ? (
+              <p className="text-[#435063]">No payment orders initiated yet.</p>
+            ) : (
+              booking.payments.map((p) => (
+                <div key={p.id} className="border border-[#EFEAE0] p-3 space-y-1">
+                  <p className="font-semibold">
+                    {p.razorpayOrderId} · {p.status}
+                  </p>
+                  <p className="tabular-nums">{formatINRPaise(p.amountPaise)}</p>
+                  {p.razorpayPaymentId && <p>Payment: {p.razorpayPaymentId}</p>}
+                  {p.failureDescription && <p className="text-[#991B1B]">{p.failureDescription}</p>}
+                </div>
+              ))
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

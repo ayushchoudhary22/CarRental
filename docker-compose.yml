@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: yatramarg-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yatramarg
+      POSTGRES_PASSWORD: yatramarg_dev_pg
+      POSTGRES_DB: yatramarg_travels
+    ports:
+      - "5432:5432"
+    volumes:
+      - yatramarg_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yatramarg -d yatramarg_travels"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  yatramarg_pgdata:
