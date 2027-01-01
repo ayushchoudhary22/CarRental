@@ -32,54 +32,54 @@ export default async function BookingConfirmationPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="border border-[#DFD8C8] bg-white p-7 sm:p-10 space-y-6">
+      <div className="border border-[#DFD8C8] bg-parchment p-7 sm:p-10 space-y-6">
         <div className="border-b border-[#EFEAE0] pb-5">
           <p className="eyebrow">
             Reservation Receipt
           </p>
-          <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-semibold text-pine">
+          <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-semibold text-ink">
             {booking.bookingStatus === "CONFIRMED"
               ? `Booking Confirmed: ${booking.bookingReference}`
               : `Booking Reference: ${booking.bookingReference}`}
           </h1>
-          <p className="mt-2 text-sm text-leaf">
-            Status: <strong className="text-pine">{booking.bookingStatus}</strong> · Payment:{" "}
-            <strong className="text-pine">{booking.paymentStatus}</strong>
+          <p className="mt-2 text-sm text-muted">
+            Status: <strong className="text-ink">{booking.bookingStatus}</strong> · Payment:{" "}
+            <strong className="text-ink">{booking.paymentStatus}</strong>
           </p>
         </div>
 
         <dl className="space-y-3 text-sm">
           <div className="flex justify-between border-b border-[#EFEAE0] pb-2">
-            <dt className="text-leaf">Vehicle</dt>
-            <dd className="font-semibold text-pine">{booking.vehicle.name}</dd>
+            <dt className="text-muted">Vehicle</dt>
+            <dd className="font-semibold text-ink">{booking.vehicle.name}</dd>
           </div>
           <div className="flex justify-between border-b border-[#EFEAE0] pb-2">
-            <dt className="text-leaf">Pickup</dt>
-            <dd className="text-right text-pine">
+            <dt className="text-muted">Pickup</dt>
+            <dd className="text-right text-ink">
               {formatDateTimeIST(booking.pickupAt)}
               <br />
-              <span className="text-xs text-leaf">{booking.pickupLocation}</span>
+              <span className="text-xs text-muted">{booking.pickupLocation}</span>
             </dd>
           </div>
           <div className="flex justify-between border-b border-[#EFEAE0] pb-2">
-            <dt className="text-leaf">Return & Destination</dt>
-            <dd className="text-right text-pine">
+            <dt className="text-muted">Return & Destination</dt>
+            <dd className="text-right text-ink">
               {formatDateTimeIST(booking.returnAt)}
               <br />
-              <span className="text-xs text-leaf">{booking.destination}</span>
+              <span className="text-xs text-muted">{booking.destination}</span>
             </dd>
           </div>
           {booking.pricingSnapshot && (
             <>
               <div className="flex justify-between border-b border-[#EFEAE0] pb-2">
-                <dt className="text-leaf">Total Estimated Trip Fare</dt>
-                <dd className="tabular-nums font-semibold text-pine">
+                <dt className="text-muted">Total Estimated Trip Fare</dt>
+                <dd className="tabular-nums font-semibold text-ink">
                   {formatINRPaise(booking.pricingSnapshot.totalEstimatedPaise)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-leaf">Online Payable / Paid Amount</dt>
-                <dd className="tabular-nums font-semibold text-jade">
+                <dt className="text-muted">Online Payable / Paid Amount</dt>
+                <dd className="tabular-nums font-semibold text-copper">
                   {formatINRPaise(booking.pricingSnapshot.payableNowPaise)}
                 </dd>
               </div>
@@ -90,13 +90,13 @@ export default async function BookingConfirmationPage({
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
             href={`/bookings/${booking.id}`}
-            className="bg-pine px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-paper"
+            className="bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-paper"
           >
             Track Booking
           </Link>
           <Link
             href="/bookings"
-            className="border border-pine px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-pine"
+            className="border border-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink"
           >
             All My Bookings
           </Link>

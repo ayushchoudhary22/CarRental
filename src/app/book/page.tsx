@@ -7,7 +7,7 @@ import { formatDateInputValueIST, getDefaultBookingDatesIST } from "@/lib/format
 import { BookingWizard } from "@/components/BookingWizard";
 
 export const metadata: Metadata = {
-  title: "Book Your Car | Jaipur Full-Car Rental",
+  title: "Book a car in Jaipur",
   description:
     "Check live vehicle availability, review itemized INR pricing, and book your Jaipur private car online with Razorpay.",
 };
@@ -42,19 +42,19 @@ export default async function BookPage({
         <p className="eyebrow">
           Online Reservation · Jaipur
         </p>
-        <h1 className="font-editorial mt-2 text-3xl sm:text-5xl font-medium text-pine">
+        <h1 className="font-editorial mt-2 text-3xl sm:text-5xl font-medium text-ink">
           Book Your Journey
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-leaf">
+        <p className="mt-2 max-w-2xl text-sm text-muted">
           Select your vehicle, enter pickup and return schedule in IST, verify live fleet
           availability, and complete checkout securely.
         </p>
       </header>
 
       {vehicles.length === 0 ? (
-        <div className="border border-[#DFD8C8] bg-white p-8 text-center">
-          <p className="font-editorial text-2xl text-pine">Fleet Temporarily Unavailable</p>
-          <p className="mt-2 text-sm text-leaf">
+        <div className="border border-[#DFD8C8] bg-parchment p-8 text-center">
+          <p className="font-editorial text-2xl text-ink">Fleet Temporarily Unavailable</p>
+          <p className="mt-2 text-sm text-muted">
             No active vehicles are currently open for online booking. Please contact our Jaipur desk.
           </p>
         </div>

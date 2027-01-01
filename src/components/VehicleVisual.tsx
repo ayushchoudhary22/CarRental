@@ -24,14 +24,14 @@ export function VehicleVisual({
 }: VehicleVisualProps) {
   if (src) {
     return (
-      <div className={`relative w-full overflow-hidden bg-pine ${className}`}>
+      <div className={`relative w-full overflow-hidden bg-ink ${className}`}>
         <Image
           src={src}
           alt={alt}
           fill
           sizes={sizes}
           preload={priority}
-          className="object-cover object-center transition-transform duration-700 ease-out"
+          className="object-cover object-center"
         />
       </div>
     );

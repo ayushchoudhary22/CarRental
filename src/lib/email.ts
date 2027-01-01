@@ -65,7 +65,7 @@ export async function sendBookingConfirmationEmail(params: {
   paidPaise: number;
   totalEstimatedPaise: number;
 }): Promise<boolean> {
-  const subject = `Booking Confirmed: ${params.bookingReference} — YatraMarg Travels`;
+  const subject = `Booking Confirmed: ${params.bookingReference} · YatraMarg Travels`;
   const text = [
     `Dear ${params.customerName},`,
     "",
@@ -80,8 +80,8 @@ export async function sendBookingConfirmationEmail(params: {
   ].join("\n");
 
   const html = `
-    <div style="font-family: Georgia, serif; color: #0A1628; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E5DFD3;">
-      <p style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #0E5E6F; margin: 0 0 8px;">YatraMarg Travels · Jaipur</p>
+    <div style="font-family: Georgia, serif; color: #34261f; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E5DFD3;">
+      <p style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #894625; margin: 0 0 8px;">YatraMarg Travels · Jaipur</p>
       <h1 style="font-size: 24px; margin: 0 0 16px;">Booking Confirmed: ${escapeHtml(params.bookingReference)}</h1>
       <p style="font-family: sans-serif; font-size: 14px; line-height: 1.6;">Dear ${escapeHtml(params.customerName)},</p>
       <p style="font-family: sans-serif; font-size: 14px; line-height: 1.6;">Your full-car reservation is confirmed.</p>
@@ -108,11 +108,11 @@ export async function sendAccountSecurityEmail(params: {
 }): Promise<boolean> {
   const text = `${params.heading}\n\n${params.bodyText}\n\n${params.actionLabel}: ${params.actionUrl}`;
   const html = `
-    <div style="font-family: sans-serif; color: #0A1628; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #E5DFD3;">
-      <p style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #0E5E6F;">YatraMarg Travels · Account Security</p>
+    <div style="font-family: sans-serif; color: #34261f; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #E5DFD3;">
+      <p style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #894625;">YatraMarg Travels · Account Security</p>
       <h2 style="font-family: Georgia, serif; margin: 8px 0 12px;">${params.heading}</h2>
       <p style="font-size: 14px; line-height: 1.6;">${params.bodyText}</p>
-      <p style="margin: 24px 0;"><a href="${params.actionUrl}" style="background: #0A1628; color: #FAF8F4; padding: 12px 20px; text-decoration: none; display: inline-block;">${params.actionLabel}</a></p>
+      <p style="margin: 24px 0;"><a href="${params.actionUrl}" style="background: #34261f; color: #FAF8F4; padding: 12px 20px; text-decoration: none; display: inline-block;">${params.actionLabel}</a></p>
     </div>
   `;
   return sendMailIfEnabled({ to: params.to, subject: params.subject, text, html });

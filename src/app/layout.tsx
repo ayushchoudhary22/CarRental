@@ -5,7 +5,7 @@ import "@fontsource-variable/eb-garamond/wght-italic.css";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import { getCurrentUser } from "@/lib/auth";
-import { getCompanySettings } from "@/lib/settings";
+import { getPublicSettings } from "@/lib/settings";
 import { getAppUrl } from "@/lib/env";
 import { LenisProvider } from "@/components/LenisProvider";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -21,9 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
     "Book private full-car rentals from Jaipur, Rajasthan with transparent per-kilometre INR pricing, verified availability, and Razorpay online checkout.";
 
   try {
-    const settings = await getCompanySettings();
+    const settings = await getPublicSettings();
     title = `${settings.companyName} | Jaipur Private Full-Car Rentals`;
-    description = `${settings.companyName} (${settings.city}, ${settings.state}) — private full-car rentals with transparent per-kilometre INR pricing and online Razorpay booking.`;
+    description = `${settings.companyName} (${settings.city}, ${settings.state}) · private full-car rentals with transparent per-kilometre INR pricing and online Razorpay booking.`;
   } catch {
     // Fallback if database is not yet initialized
   }
@@ -32,12 +32,9 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(appUrl),
     title: {
       default: title,
-      template: "%s | YatraMarg Travels",
+      template: `%s | ${title.split(" | ")[0]}`,
     },
     description,
-    alternates: {
-      canonical: "/",
-    },
     openGraph: {
       type: "website",
       locale: "en_IN",
@@ -58,12 +55,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [user, cookieStore, settings] = await Promise.all([
     getCurrentUser().catch(() => null),
     cookies(),
-    getCompanySettings().catch(() => ({
+    getPublicSettings().catch(() => ({
       companyName: "YatraMarg Travels",
       tagline: "Jaipur Private Full-Car Rentals",
-      phone: "+91 141 000 0000",
-      whatsappNumber: "911410000000",
-      email: "bookings@yatramargtravels.example",
+      phone: "",
+      whatsappNumber: "",
+      email: "",
       officeAddress: "Jaipur, Rajasthan 302001",
       businessHours: "Monday to Sunday · 07:00 AM to 10:00 PM IST",
     })),
@@ -76,7 +73,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang="en-IN"
       className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col bg-paper text-pine">
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         <LenisProvider>
           <SiteHeader
             companyName={settings.companyName}

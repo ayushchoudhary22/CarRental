@@ -17,13 +17,13 @@ export default async function ProfilePage() {
           <p className="eyebrow">
             Customer Account
           </p>
-          <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-pine">
+          <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-ink">
             My Profile
           </h1>
         </div>
         <Link
           href="/bookings"
-          className="border border-pine px-4 py-2 text-xs font-semibold uppercase tracking-wider text-pine"
+          className="border border-ink px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink"
         >
           View My Bookings
         </Link>

@@ -89,19 +89,19 @@ export function AdminSettingsForm({
   return (
     <div className="space-y-8">
       {err && <p className="border border-[#991B1B] p-3 text-xs text-[#991B1B]">{err}</p>}
-      {msg && <p className="border border-[#0E5E6F] bg-[#F2EDE3] p-3 text-xs text-[#0E5E6F]">{msg}</p>}
+      {msg && <p className="border border-[#894625] bg-[#F2EDE3] p-3 text-xs text-[#894625]">{msg}</p>}
 
-      <section className="border border-[#DFD8C8] bg-white p-6 space-y-5">
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+      <section className="border border-[#DFD8C8] bg-parchment p-6 space-y-5">
+        <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
           Homepage Hero Photograph & Brand Logo
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div className="space-y-3 border border-[#EFEAE0] p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#0E5E6F]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#894625]">
               Homepage Hero Car Photograph
             </p>
             {form.heroImageUrl ? (
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A1628]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#34261f]">
                 <Image
                   src={form.heroImageUrl}
                   alt="YatraMarg Travels homepage hero"
@@ -111,12 +111,12 @@ export function AdminSettingsForm({
                 />
               </div>
             ) : (
-              <p className="text-xs text-[#435063]">
+              <p className="text-xs text-[#594e46]">
                 No dedicated hero photo uploaded yet (uses featured vehicle photograph or
                 architectural dark canvas).
               </p>
             )}
-            <label className="inline-block cursor-pointer bg-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]">
+            <label className="inline-block cursor-pointer bg-[#34261f] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]">
               {uploading ? "Uploading..." : "Upload Hero Photo"}
               <input
                 type="file"
@@ -129,11 +129,11 @@ export function AdminSettingsForm({
           </div>
 
           <div className="space-y-3 border border-[#EFEAE0] p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#0E5E6F]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#894625]">
               Company Logo Image
             </p>
             {form.logoUrl ? (
-              <div className="relative h-20 w-48 overflow-hidden border border-[#DFD8C8] bg-white">
+              <div className="relative h-20 w-48 overflow-hidden border border-[#DFD8C8] bg-parchment">
                 <Image
                   src={form.logoUrl}
                   alt="Company logo"
@@ -143,9 +143,9 @@ export function AdminSettingsForm({
                 />
               </div>
             ) : (
-              <p className="text-xs text-[#435063]">Using geometric YatraMarg crest monogram.</p>
+              <p className="text-xs text-[#594e46]">Using geometric YatraMarg crest monogram.</p>
             )}
-            <label className="inline-block cursor-pointer border border-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0A1628]">
+            <label className="inline-block cursor-pointer border border-[#34261f] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#34261f]">
               {uploading ? "Uploading..." : "Upload Logo"}
               <input
                 type="file"
@@ -159,14 +159,14 @@ export function AdminSettingsForm({
         </div>
       </section>
 
-      <form onSubmit={save} className="border border-[#DFD8C8] bg-white p-6 sm:p-8 space-y-5">
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+      <form onSubmit={save} className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-5">
+        <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
           Company Identity, Jaipur Address & Privacy Contacts
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Company Name
             </label>
             <input
@@ -177,7 +177,7 @@ export function AdminSettingsForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Tagline
             </label>
             <input
@@ -191,7 +191,7 @@ export function AdminSettingsForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Phone Number
             </label>
             <input
@@ -202,7 +202,7 @@ export function AdminSettingsForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               WhatsApp Number (with 91)
             </label>
             <input
@@ -213,7 +213,7 @@ export function AdminSettingsForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               GSTIN (Optional)
             </label>
             <input
@@ -226,7 +226,7 @@ export function AdminSettingsForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Primary Booking Email
             </label>
             <input
@@ -238,7 +238,7 @@ export function AdminSettingsForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Support Email
             </label>
             <input
@@ -253,7 +253,7 @@ export function AdminSettingsForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Grievance Officer Name (DPDP)
             </label>
             <input
@@ -264,7 +264,7 @@ export function AdminSettingsForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Grievance Officer Email
             </label>
             <input
@@ -278,7 +278,7 @@ export function AdminSettingsForm({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Jaipur Office Address
           </label>
           <input
@@ -290,7 +290,7 @@ export function AdminSettingsForm({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Business Hours
           </label>
           <input
@@ -331,7 +331,7 @@ export function AdminSettingsForm({
         <button
           type="submit"
           disabled={saving}
-          className="bg-[#0A1628] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]"
+          className="bg-[#34261f] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]"
         >
           {saving ? "Saving..." : "Save Company Settings"}
         </button>

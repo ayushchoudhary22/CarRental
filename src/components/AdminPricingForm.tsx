@@ -51,13 +51,13 @@ export function AdminPricingForm({
   }
 
   return (
-    <form onSubmit={submit} className="border border-[#DFD8C8] bg-white p-6 sm:p-8 space-y-5">
+    <form onSubmit={submit} className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-5">
       {err && <p className="border border-[#991B1B] p-3 text-xs text-[#991B1B]">{err}</p>}
-      {msg && <p className="border border-[#0E5E6F] bg-[#F2EDE3] p-3 text-xs text-[#0E5E6F]">{msg}</p>}
+      {msg && <p className="border border-[#894625] bg-[#F2EDE3] p-3 text-xs text-[#894625]">{msg}</p>}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Buffer Minutes Between Trips
           </label>
           <input
@@ -71,7 +71,7 @@ export function AdminPricingForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Checkout Hold (Minutes)
           </label>
           <input
@@ -83,7 +83,7 @@ export function AdminPricingForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Tax Rate (Basis Points, 500 = 5%)
           </label>
           <input
@@ -96,7 +96,7 @@ export function AdminPricingForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Online Payment % (10–100)
           </label>
           <input
@@ -112,7 +112,7 @@ export function AdminPricingForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             100% Refund Window (hrs)
           </label>
           <input
@@ -124,7 +124,7 @@ export function AdminPricingForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Partial Refund Window (hrs)
           </label>
           <input
@@ -136,7 +136,7 @@ export function AdminPricingForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Partial Refund %
           </label>
           <input
@@ -149,7 +149,7 @@ export function AdminPricingForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             No Refund Cutoff (hrs)
           </label>
           <input
@@ -163,7 +163,7 @@ export function AdminPricingForm({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
           Cancellation Policy Summary
         </label>
         <textarea
@@ -176,7 +176,7 @@ export function AdminPricingForm({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
           General Terms Notes
         </label>
         <textarea
@@ -191,7 +191,7 @@ export function AdminPricingForm({
       <button
         type="submit"
         disabled={saving}
-        className="bg-[#0A1628] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]"
+        className="bg-[#34261f] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]"
       >
         {saving ? "Saving..." : "Save Policy Rules"}
       </button>

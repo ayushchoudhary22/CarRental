@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ConsentPreferenceControls } from "@/components/ConsentPreferenceButton";
 
 export const metadata: Metadata = {
+  description: "Review essential cookies and choose whether to allow analytics.",
   title: "Cookie Policy",
 };
 
@@ -12,17 +13,13 @@ export default function CookiePolicyPage() {
         <p className="eyebrow">
           Cookies & Session Storage
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-ink">
           Cookie Policy
         </h1>
       </header>
 
-      <div className="border border-[#B45309] bg-[#FEF3C7]/40 p-4 text-xs sm:text-sm text-[#78350F]">
-        <strong>Legal Review Notice:</strong> Review this cookie disclosure with an Indian legal
-        advisor prior to launch.
-      </div>
 
-      <section className="space-y-4 text-sm leading-relaxed text-leaf">
+      <section className="space-y-4 text-sm leading-relaxed text-muted">
         <p>
           YatraMarg Travels uses strictly necessary HTTP-only cookies to authenticate customers and
           administrators securely on the server without storing tokens in browser{" "}
@@ -30,9 +27,9 @@ export default function CookiePolicyPage() {
           explicitly opt in.
         </p>
 
-        <div className="overflow-x-auto border border-[#DFD8C8] bg-white">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#DFD8C8] bg-paper text-pine">
+        <div className="border border-[#DFD8C8] bg-parchment">
+          <table className="responsive-table w-full text-left text-xs sm:text-sm">
+            <thead className="border-b border-[#DFD8C8] bg-paper text-ink">
               <tr>
                 <th className="p-3 font-semibold">Cookie Name</th>
                 <th className="p-3 font-semibold">Category</th>
@@ -41,17 +38,17 @@ export default function CookiePolicyPage() {
             </thead>
             <tbody className="divide-y divide-[#EFEAE0]">
               <tr>
-                <td className="p-3 font-mono text-xs text-pine">ym_session</td>
-                <td className="p-3">Strictly Essential</td>
-                <td className="p-3">
+                <td data-label="Cookie name" className="p-3 font-mono text-xs text-ink">ym_session</td>
+                <td data-label="Category" className="p-3">Strictly Essential</td>
+                <td data-label="Purpose" className="p-3">
                   HttpOnly opaque session reference linking your browser to your server-side login
                   session (expires in 14 days or on Sign Out).
                 </td>
               </tr>
               <tr>
-                <td className="p-3 font-mono text-xs text-pine">ym_consent</td>
-                <td className="p-3">Strictly Essential</td>
-                <td className="p-3">
+                <td data-label="Cookie name" className="p-3 font-mono text-xs text-ink">ym_consent</td>
+                <td data-label="Category" className="p-3">Strictly Essential</td>
+                <td data-label="Purpose" className="p-3">
                   Stores your cookie preference choice so the consent notice is respected.
                 </td>
               </tr>

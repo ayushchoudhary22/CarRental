@@ -56,15 +56,15 @@ export function AdminAvailabilityClient({
   }
 
   return (
-    <form onSubmit={handleAddBlock} className="border border-[#DFD8C8] bg-white p-6 space-y-4">
-      <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+    <form onSubmit={handleAddBlock} className="border border-[#DFD8C8] bg-parchment p-6 space-y-4">
+      <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
         Add Maintenance or Hold Block (IST)
       </h2>
       {error && <p className="border border-[#991B1B] p-3 text-xs text-[#991B1B]">{error}</p>}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Vehicle
           </label>
           <select
@@ -80,7 +80,7 @@ export function AdminAvailabilityClient({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Block Type
           </label>
           <select
@@ -97,7 +97,7 @@ export function AdminAvailabilityClient({
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Start Date
           </label>
           <input
@@ -109,7 +109,7 @@ export function AdminAvailabilityClient({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Start Time
           </label>
           <input
@@ -121,7 +121,7 @@ export function AdminAvailabilityClient({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             End Date
           </label>
           <input
@@ -133,7 +133,7 @@ export function AdminAvailabilityClient({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             End Time
           </label>
           <input
@@ -147,7 +147,7 @@ export function AdminAvailabilityClient({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
           Reason / Dispatch Note
         </label>
         <input
@@ -163,7 +163,7 @@ export function AdminAvailabilityClient({
       <button
         type="submit"
         disabled={busy}
-        className="bg-[#0A1628] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
+        className="bg-[#34261f] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
       >
         {busy ? "Creating..." : "Create Schedule Block"}
       </button>

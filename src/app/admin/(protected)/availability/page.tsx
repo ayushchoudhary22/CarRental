@@ -48,20 +48,20 @@ export default async function AdminAvailabilityPage() {
     <div className="space-y-8 max-w-6xl">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DFD8C8] pb-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#894625]">
             Fleet Calendar & Buffers
           </p>
-          <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#0A1628]">
+          <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#34261f]">
             Vehicle Availability & Schedule
           </h1>
-          <p className="mt-1 text-xs text-[#435063]">
+          <p className="mt-1 text-xs text-[#594e46]">
             Active turnaround buffer: <strong>{policy.bufferMinutesBetweenBookings} minutes</strong>{" "}
             between bookings · Checkout hold: <strong>{policy.reservationHoldMinutes} minutes</strong>
           </p>
         </div>
         <Link
           href="/admin/pricing"
-          className="border border-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0A1628]"
+          className="border border-[#34261f] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#34261f]"
         >
           Configure Buffer Policy
         </Link>
@@ -73,12 +73,12 @@ export default async function AdminAvailabilityPage() {
       />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <section className="border border-[#DFD8C8] bg-white p-6 space-y-4">
-          <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+        <section className="border border-[#DFD8C8] bg-parchment p-6 space-y-4">
+          <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
             Active Schedule Blocks ({blocks.length})
           </h2>
           {blocks.length === 0 ? (
-            <p className="text-sm text-[#435063]">No upcoming maintenance or hold blocks.</p>
+            <p className="text-sm text-[#594e46]">No upcoming maintenance or hold blocks.</p>
           ) : (
             <div className="space-y-3 text-xs">
               {blocks.map((blk) => (
@@ -87,11 +87,11 @@ export default async function AdminAvailabilityPage() {
                   className="border border-[#EFEAE0] p-3.5 flex items-start justify-between gap-3"
                 >
                   <div>
-                    <p className="font-semibold text-[#0A1628]">
+                    <p className="font-semibold text-[#34261f]">
                       {blk.vehicle.name} · {blk.type}
                     </p>
-                    <p className="text-[#435063] mt-0.5">{blk.reason}</p>
-                    <p className="tabular-nums text-[#0E5E6F] mt-1">
+                    <p className="text-[#594e46] mt-0.5">{blk.reason}</p>
+                    <p className="tabular-nums text-[#894625] mt-1">
                       {formatDateTimeIST(blk.startAt)} → {formatDateTimeIST(blk.endAt)}
                     </p>
                   </div>
@@ -102,12 +102,12 @@ export default async function AdminAvailabilityPage() {
           )}
         </section>
 
-        <section className="border border-[#DFD8C8] bg-white p-6 space-y-4">
-          <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+        <section className="border border-[#DFD8C8] bg-parchment p-6 space-y-4">
+          <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
             Reserved Vehicle Slots ({upcomingBookings.length})
           </h2>
           {upcomingBookings.length === 0 ? (
-            <p className="text-sm text-[#435063]">No upcoming reserved bookings.</p>
+            <p className="text-sm text-[#594e46]">No upcoming reserved bookings.</p>
           ) : (
             <div className="space-y-3 text-xs">
               {upcomingBookings.map((b) => (
@@ -115,13 +115,13 @@ export default async function AdminAvailabilityPage() {
                   <div className="flex justify-between gap-2">
                     <Link
                       href={`/admin/bookings/${b.id}`}
-                      className="font-semibold text-[#0E5E6F] underline"
+                      className="font-semibold text-[#894625] underline"
                     >
                       {b.bookingReference} · {b.vehicle.name}
                     </Link>
                     <span className="font-semibold">{b.bookingStatus}</span>
                   </div>
-                  <p className="tabular-nums text-[#435063] mt-1">
+                  <p className="tabular-nums text-[#594e46] mt-1">
                     {formatDateTimeIST(b.pickupAt)} → {formatDateTimeIST(b.returnAt)}
                   </p>
                 </div>

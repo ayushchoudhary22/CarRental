@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { AdminSetupForm } from "@/components/AdminSetupForm";
 
 export const metadata: Metadata = {
-  title: "Initial Admin Setup | YatraMarg Travels",
+  title: "Initial Admin Setup",
   robots: { index: false, follow: false },
 };
 
@@ -19,7 +19,7 @@ export default async function AdminSetupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A1628] flex items-center justify-center px-4 py-14">
+    <div className="min-h-screen bg-[#34261f] flex items-center justify-center px-4 py-14">
       <div className="w-full max-w-md">
         <AdminSetupForm />
       </div>

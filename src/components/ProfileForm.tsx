@@ -47,23 +47,23 @@ export function ProfileForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 border border-[#DFD8C8] bg-white p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="space-y-4 border border-[#DFD8C8] bg-parchment p-6 sm:p-8">
       {error && <p className="border border-[#991B1B] p-3 text-xs text-[#991B1B]">{error}</p>}
-      {status && <p className="border border-jade bg-sand p-3 text-xs text-jade">{status}</p>}
+      {status && <p className="border border-copper bg-sand p-3 text-xs text-copper">{status}</p>}
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
           Email Address ({emailVerified ? "Verified" : "Unverified"})
         </label>
         <input
           disabled
           value={email}
-          className="w-full border border-[#DFD8C8] bg-paper px-3 py-2.5 text-sm text-leaf"
+          className="w-full border border-[#DFD8C8] bg-paper px-3 py-2.5 text-sm text-muted"
         />
       </div>
 
       <div>
-        <label htmlFor="prof-name" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+        <label htmlFor="prof-name" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
           Full Name
         </label>
         <input
@@ -71,12 +71,12 @@ export function ProfileForm({
           required
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
         />
       </div>
 
       <div>
-        <label htmlFor="prof-phone" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+        <label htmlFor="prof-phone" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
           Mobile Number
         </label>
         <input
@@ -84,14 +84,14 @@ export function ProfileForm({
           required
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
         />
       </div>
 
       <button
         type="submit"
         disabled={saving}
-        className="bg-pine px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-forest"
+        className="bg-ink px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-espresso"
       >
         {saving ? "Saving..." : "Save Changes"}
       </button>

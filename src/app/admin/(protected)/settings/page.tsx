@@ -13,10 +13,10 @@ export default async function AdminSettingsPage() {
   return (
     <div className="space-y-6 max-w-5xl">
       <header className="border-b border-[#DFD8C8] pb-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#894625]">
           Business Configuration
         </p>
-        <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#0A1628]">
+        <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#34261f]">
           Company Settings & Brand Media
         </h1>
       </header>

@@ -53,19 +53,19 @@ export function AdminBookingControls({
         </p>
       )}
       {message && (
-        <p className="border border-[#0E5E6F] bg-[#F2EDE3] p-3 text-xs text-[#0E5E6F]">
+        <p className="border border-[#894625] bg-[#F2EDE3] p-3 text-xs text-[#894625]">
           {message}
         </p>
       )}
 
       {bookingStatus === "CONFIRMED" && (
-        <div className="border border-[#DFD8C8] bg-white p-5 space-y-3">
-          <h3 className="font-editorial text-xl font-semibold text-[#0A1628]">Dispatch Journey</h3>
+        <div className="border border-[#DFD8C8] bg-parchment p-5 space-y-3">
+          <h3 className="font-editorial text-xl font-semibold text-[#34261f]">Dispatch Journey</h3>
           <button
             type="button"
             disabled={busy}
             onClick={() => runAction({ action: "MARK_IN_PROGRESS" })}
-            className="bg-[#0E5E6F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
+            className="bg-[#894625] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
           >
             Mark Journey In Progress
           </button>
@@ -83,14 +83,14 @@ export function AdminBookingControls({
               finalAdjustmentNote: note,
             });
           }}
-          className="border border-[#DFD8C8] bg-white p-5 space-y-3"
+          className="border border-[#DFD8C8] bg-parchment p-5 space-y-3"
         >
-          <h3 className="font-editorial text-xl font-semibold text-[#0A1628]">
+          <h3 className="font-editorial text-xl font-semibold text-[#34261f]">
             Complete Journey & Reconcile Final Charges
           </h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
                 Actual Odometer Distance (km)
               </label>
               <input
@@ -103,7 +103,7 @@ export function AdminBookingControls({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
                 Extra Tolls / Parking / Misc (₹)
               </label>
               <input
@@ -125,7 +125,7 @@ export function AdminBookingControls({
           <button
             type="submit"
             disabled={busy}
-            className="bg-[#0A1628] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
+            className="bg-[#34261f] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
           >
             Mark Journey Completed
           </button>
@@ -140,12 +140,12 @@ export function AdminBookingControls({
             e.preventDefault();
             runAction({ action: "CANCEL", reason: cancelReason });
           }}
-          className="border border-[#DFD8C8] bg-white p-5 space-y-3"
+          className="border border-[#DFD8C8] bg-parchment p-5 space-y-3"
         >
-          <h3 className="font-editorial text-xl font-semibold text-[#0A1628]">
+          <h3 className="font-editorial text-xl font-semibold text-[#34261f]">
             Operator Cancellation & Refund
           </h3>
-          <p className="text-xs text-[#435063]">
+          <p className="text-xs text-[#594e46]">
             Admin-initiated cancellation triggers a 100% refund of captured payment via Razorpay
             (when gateway credentials are active).
           </p>

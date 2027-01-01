@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { formatINRPaise } from "@/lib/format";
 
@@ -99,7 +100,7 @@ export function RazorpayCheckoutButton({
         amount: orderData.amountPaise,
         currency: orderData.currency,
         name: "YatraMarg Travels",
-        description: `Full-Car Booking ${orderData.bookingReference} — ${orderData.vehicleName}`,
+        description: `Full-Car Booking ${orderData.bookingReference} · ${orderData.vehicleName}`,
         order_id: orderData.orderId,
         prefill: {
           name: orderData.customerName,
@@ -107,7 +108,7 @@ export function RazorpayCheckoutButton({
           contact: orderData.customerPhone,
         },
         theme: {
-          color: "#0A1628",
+          color: "#34261f",
         },
         handler: async (response: RazorpaySuccessResponse) => {
           setStatusMessage("Verifying payment signature with server...");
@@ -175,10 +176,8 @@ export function RazorpayCheckoutButton({
     <div className="space-y-3">
       {!gatewayConfigured && (
         <div className="border border-[#B45309] bg-[#FEF3C7]/40 p-3.5 text-xs leading-relaxed text-[#78350F]">
-          <strong className="font-semibold">Razorpay Credentials Not Configured:</strong> Set{" "}
-          <code>RAZORPAY_KEY_ID</code> (e.g. <code>rzp_test_...</code>) and{" "}
-          <code>RAZORPAY_KEY_SECRET</code> in server environment variables to launch Razorpay{" "}
-          {gatewayMode} Checkout. Payments are never simulated without gateway keys.
+          Online payments are currently unavailable.{" "}
+          <Link href="/contact" className="underline">Contact the Jaipur desk</Link> for assistance.
         </div>
       )}
 
@@ -188,7 +187,7 @@ export function RazorpayCheckoutButton({
         </p>
       )}
       {statusMessage && (
-        <p className="border border-jade bg-sand p-3 text-xs text-pine">
+        <p className="border border-copper bg-sand p-3 text-xs text-ink">
           {statusMessage}
         </p>
       )}
@@ -197,13 +196,13 @@ export function RazorpayCheckoutButton({
         type="button"
         disabled={busy || !gatewayConfigured}
         onClick={initiatePayment}
-        className="w-full bg-pine py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest disabled:opacity-50"
+        className="w-full bg-ink py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-espresso disabled:opacity-50"
       >
         {busy ? "Processing Checkout..." : `${label} (${formatINRPaise(payableNowPaise)})`}
       </button>
 
       {gatewayConfigured && (
-        <p className="text-[11px] text-center text-leaf">
+        <p className="text-[11px] text-center text-muted">
           Secured via Razorpay Standard Checkout ({gatewayMode} Mode) · Server-verified signatures
         </p>
       )}
