@@ -1,0 +1,177 @@
+.panorama {
+  overflow: clip;
+}
+.panorama h1 > * {
+  display: block;
+}
+.jaipur-sky {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey,
+  .home-scenes {
+    --settle: cubic-bezier(0.2, 0.74, 0.2, 1);
+  }
+  .panorama img {
+    transform-origin: 70% 58%;
+    animation: jaipur-opening 3.8s var(--settle) backwards;
+  }
+  .panorama .eyebrow::before,
+  .home-scenes .on-stage .eyebrow::before {
+    transform-origin: left;
+    animation: trace-rule 800ms var(--settle) backwards;
+  }
+  .panorama h1 > * {
+    animation: lift-title 920ms var(--settle) backwards;
+  }
+  .panorama h1 em {
+    animation-delay: 145ms;
+  }
+  .panorama .intro {
+    animation: rise-copy 800ms 210ms var(--settle) backwards;
+  }
+
+  .jaipur-sky {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    left: 41%;
+    top: 12%;
+    width: clamp(84px, 10vw, 168px);
+    height: clamp(45px, 5vw, 78px);
+    color: #503a2b;
+    opacity: 0;
+    animation: cross-ridge 4.6s 180ms linear;
+  }
+  .jaipur-sky svg {
+    position: absolute;
+    height: auto;
+    fill: currentColor;
+    animation: glide 1.7s var(--phase) ease-in-out 4 alternate;
+  }
+  .jaipur-sky .wing {
+    transform-origin: 50% 55%;
+    animation: wing-beat var(--beat) var(--phase) ease-in-out 8;
+  }
+  .jaipur-sky .wing:last-child {
+    animation-delay: calc(var(--phase) + 35ms);
+  }
+
+  .home-scenes .fleet-entry.on-stage > div:first-child {
+    animation: reveal-print 930ms var(--settle) backwards;
+  }
+  .home-scenes .fleet-entry.on-stage > div:last-child,
+  .home-scenes [data-scene].on-stage h2 {
+    animation: rise-copy 740ms var(--settle) backwards;
+  }
+  .home-scenes .fleet-entry.on-stage > div:last-child:focus-within {
+    animation-duration: 0s;
+  }
+  .home-scenes [data-scene="illustration"].on-stage::after {
+    animation: reveal-print 1.65s var(--settle) backwards;
+  }
+  .home-scenes [aria-live] strong {
+    animation: settle-price 250ms var(--settle);
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .panorama img {
+    animation-duration: 2.4s;
+    transform-origin: 60% bottom;
+  }
+  .jaipur-sky {
+    top: auto;
+    bottom: 40vw;
+    left: 8%;
+    width: 18vw;
+    height: 9vw;
+  }
+  .home-scenes .fleet-entry.on-stage > div:first-child {
+    animation-duration: 600ms;
+  }
+}
+
+@keyframes jaipur-opening {
+  from {
+    transform: scale(1.075);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes lift-title {
+  from {
+    transform: translateY(0.44em);
+    clip-path: inset(-20% -10% 50%);
+    opacity: 0.12;
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(-20% -10% -25%);
+    opacity: 1;
+  }
+}
+@keyframes trace-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rise-copy {
+  from {
+    transform: translateY(16px);
+    opacity: 0.35;
+  }
+}
+@keyframes reveal-print {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settle-price {
+  from {
+    opacity: 0.68;
+    transform: translateY(4px);
+  }
+}
+@keyframes cross-ridge {
+  0% {
+    transform: translate(-20%, 26%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.64;
+  }
+  55% {
+    transform: translate(82%, -58%);
+  }
+  80% {
+    opacity: 0.49;
+  }
+  100% {
+    transform: translate(165%, -95%);
+    opacity: 0;
+  }
+}
+@keyframes glide {
+  from {
+    transform: translateY(-14%) rotate(-7deg);
+  }
+  to {
+    transform: translateY(14%) rotate(5deg);
+  }
+}
+@keyframes wing-beat {
+  0%,
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  24% {
+    transform: scaleY(-0.66);
+  }
+}

@@ -4,7 +4,7 @@ import { getPublicFleet, getApprovedReviews } from "@/lib/vehicle-queries";
 import { getPublicSettings, getDefaultRentalPolicy } from "@/lib/settings";
 import { getDefaultBookingDatesIST, formatDateInputValueIST, formatDateIST, formatINRPaise } from "@/lib/format";
 import { CinematicHero } from "@/components/CinematicHero";
-import { ScrollRevealSection } from "@/components/HomeSections";
+import { HomeSections } from "@/components/HomeSections";
 import { VehicleVisual } from "@/components/VehicleVisual";
 import {
   ArrowRightMark,
@@ -56,123 +56,124 @@ export default async function HomePage() {
 
       <CinematicHero heroImageUrl={settings.heroImageUrl} {...getDefaultBookingDatesIST()} today={formatDateInputValueIST(new Date())} />
 
-      {/* Section 2: Curated Jaipur Fleet */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <ScrollRevealSection>
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">
-                Our fleet
-              </p>
-              <h2 className="font-editorial mt-2 text-3xl sm:text-5xl font-medium tracking-tight text-ink">
-                Choose your ride
-              </h2>
-            </div>
-            <Link
-              href="/fleet"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:text-copper"
-            >
-              <span>View all cars</span>
-              <ArrowRightMark className="h-4 w-4" />
-            </Link>
-          </div>
-        </ScrollRevealSection>
-
-        <div className="fleet-list mt-8">
-          {vehicles.slice(0, 2).map((vehicle) => {
-            const categoryLabel = CATEGORY_LABELS[vehicle.category] || vehicle.category;
-            return (
-              <article
-                key={vehicle.id}
-                className="fleet-entry"
+      <HomeSections>
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div data-scene="fleet-heading">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="eyebrow">
+                  Our fleet
+                </p>
+                <h2 className="font-editorial mt-2 text-3xl sm:text-5xl font-medium tracking-tight text-ink">
+                  Choose your ride
+                </h2>
+              </div>
+              <Link
+                href="/fleet"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:text-copper"
               >
-                <VehicleVisual
-                  src={vehicle.mainImageUrl}
-                  alt={vehicle.mainImageAlt || `${vehicle.name} private rental vehicle`}
-                  vehicleName={vehicle.name}
-                  brand={vehicle.brand}
-                  categoryLabel={categoryLabel}
-                  isSampleData={vehicle.isSampleData}
-                  sizes="(max-width: 768px) 100vw, 45vw"
-                />
+                <span>View all cars</span>
+                <ArrowRightMark className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-copper font-semibold">
-                        {vehicle.brand} · {vehicle.manufacturingYear}
-                      </p>
-                      <h3 className="font-editorial mt-1 text-2xl font-semibold text-ink">
-                        <Link href={`/fleet/${vehicle.slug}`} className="hover:text-copper">
-                          {vehicle.name}
-                        </Link>
-                      </h3>
+          <div className="fleet-list mt-8">
+            {vehicles.slice(0, 2).map((vehicle) => {
+              const categoryLabel = CATEGORY_LABELS[vehicle.category] || vehicle.category;
+              return (
+                <article
+                  key={vehicle.id}
+                  className="fleet-entry"
+                >
+                  <VehicleVisual
+                    src={vehicle.mainImageUrl}
+                    alt={vehicle.mainImageAlt || `${vehicle.name} private rental vehicle`}
+                    vehicleName={vehicle.name}
+                    brand={vehicle.brand}
+                    categoryLabel={categoryLabel}
+                    isSampleData={vehicle.isSampleData}
+                    sizes="(max-width: 768px) 100vw, 45vw"
+                  />
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="text-[11px] uppercase tracking-[0.18em] text-copper font-semibold">
+                          {vehicle.brand} · {vehicle.manufacturingYear}
+                        </p>
+                        <h3 className="font-editorial mt-1 text-2xl font-semibold text-ink">
+                          <Link href={`/fleet/${vehicle.slug}`} className="hover:text-copper">
+                            {vehicle.name}
+                          </Link>
+                        </h3>
+                      </div>
+                      {vehicle.isSampleData && (
+                        <span className="shrink-0 border border-[#D7BE89] bg-paper px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#8C6A2E]">
+                          Sample
+                        </span>
+                      )}
                     </div>
-                    {vehicle.isSampleData && (
-                      <span className="shrink-0 border border-[#D7BE89] bg-paper px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#8C6A2E]">
-                        Sample
-                      </span>
-                    )}
-                  </div>
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">
-                    {vehicle.description}
-                  </p>
-
-                  <div className="mt-5 grid grid-cols-3 gap-2 border-y border-[#EFEAE0] py-3 text-xs text-muted">
-                    <span className="inline-flex items-center gap-1.5">
-                      <SeatMark className="h-4 w-4 text-copper" />
-                      <span>{vehicle.seatingCapacity} Seats</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <LuggageMark className="h-4 w-4 text-copper" />
-                      <span>{vehicle.luggageCapacity} Bags</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <ShieldCheckMark className="h-4 w-4 text-copper" />
-                      <span>{vehicle.hasAc ? "AC" : "Non-AC"}</span>
-                    </span>
-                  </div>
-
-                  <div className="mt-5 flex items-baseline justify-between">
-                    <div>
-                      <span className="tabular-nums text-2xl font-semibold text-ink">
-                        {formatINRPaise(vehicle.perKmRatePaise)}
-                      </span>
-                      <span className="text-xs text-muted"> / km</span>
-                    </div>
-                    <p className="tabular-nums text-xs text-muted">
-                      Min {vehicle.minDailyKm} km/day ·{" "}
-                      {formatINRPaise(vehicle.dailyRentalRatePaise)}/day
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">
+                      {vehicle.description}
                     </p>
-                  </div>
 
-                  <div className="mt-6 grid grid-cols-2 gap-3 pt-1">
-                    <Link
-                      href={`/fleet/${vehicle.slug}`}
-                      className="border border-ink py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:bg-sand"
-                    >
-                      View details
-                    </Link>
-                    <Link
-                      href={`/book?vehicle=${vehicle.slug}`}
-                      className="bg-ink py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-paper hover:bg-espresso"
-                    >
-                      Book Car
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+                    <div className="mt-5 grid grid-cols-3 gap-2 border-y border-[#EFEAE0] py-3 text-xs text-muted">
+                      <span className="inline-flex items-center gap-1.5">
+                        <SeatMark className="h-4 w-4 text-copper" />
+                        <span>{vehicle.seatingCapacity} Seats</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <LuggageMark className="h-4 w-4 text-copper" />
+                        <span>{vehicle.luggageCapacity} Bags</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <ShieldCheckMark className="h-4 w-4 text-copper" />
+                        <span>{vehicle.hasAc ? "AC" : "Non-AC"}</span>
+                      </span>
+                    </div>
 
-      <FareEstimate
-        cars={vehicles.filter(car => car.isAvailable)}
-        policy={policy}
-        pickup={getDefaultBookingDatesIST().pickupDate}
-      />
+                    <div className="mt-5 flex items-baseline justify-between">
+                      <div>
+                        <span className="tabular-nums text-2xl font-semibold text-ink">
+                          {formatINRPaise(vehicle.perKmRatePaise)}
+                        </span>
+                        <span className="text-xs text-muted"> / km</span>
+                      </div>
+                      <p className="tabular-nums text-xs text-muted">
+                        Min {vehicle.minDailyKm} km/day ·{" "}
+                        {formatINRPaise(vehicle.dailyRentalRatePaise)}/day
+                      </p>
+                    </div>
+
+                    <div className="mt-6 grid grid-cols-2 gap-3 pt-1">
+                      <Link
+                        href={`/fleet/${vehicle.slug}`}
+                        className="border border-ink py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:bg-sand"
+                      >
+                        View details
+                      </Link>
+                      <Link
+                        href={`/book?vehicle=${vehicle.slug}`}
+                        className="bg-ink py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-paper hover:bg-espresso"
+                      >
+                        Book Car
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <FareEstimate
+          cars={vehicles.filter(car => car.isAvailable)}
+          policy={policy}
+          pickup={getDefaultBookingDatesIST().pickupDate}
+        />
+      </HomeSections>
 
       {reviews.length > 0 && (
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">

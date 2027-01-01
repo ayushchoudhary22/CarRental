@@ -36,7 +36,7 @@ export function FareEstimate({
   return (
     <section className={styles.section} aria-labelledby="fare-heading">
       <div className={styles.inner}>
-        <div className={styles.intro}>
+        <div data-scene="illustration" className={styles.intro}>
           <p className="eyebrow">Fare guide</p>
           <h2 id="fare-heading">
             What will your
@@ -130,7 +130,7 @@ export function FareEstimate({
                 <div className={styles.total}>
                   <div aria-live="polite" aria-atomic="true">
                     <span>{car.isSampleData ? "Sample estimate" : "Estimated total"}</span>
-                    <strong>{valid ? money(quote.totalEstimatedPaise) : "…"}</strong>
+                    <strong key={quote.totalEstimatedPaise}>{valid ? money(quote.totalEstimatedPaise) : "…"}</strong>
                   </div>
                   <button type="submit" disabled={!valid}>
                     Choose dates
