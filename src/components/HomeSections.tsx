@@ -1,52 +1,35 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
-
-export function ScrollRevealSection({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement | null>(null);
+export function HomeSections({ children }: { children: React.ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const container = root.current;
+    if (!container || !("IntersectionObserver" in window)) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    if (prefersReduced || isMobile) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 86%",
-            once: true,
-          },
+    // Leave server-rendered content visible until an element actually enters the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+            entry.target.classList.add("on-stage");
+          }
         }
-      );
-    }, ref);
+      },
+      { rootMargin: "0px 0px -6% 0px" },
+    );
 
-    return () => ctx.revert();
+    const elements = container.querySelectorAll("[data-scene], .fleet-entry");
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={root} className="home-scenes">
       {children}
     </div>
   );

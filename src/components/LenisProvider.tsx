@@ -2,38 +2,30 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isSmallTouch = window.matchMedia("(max-width: 768px)").matches;
+    const media = window.matchMedia("(min-width: 769px) and (prefers-reduced-motion: no-preference)");
+    let lenis: Lenis | undefined;
 
-    if (prefersReduced || isSmallTouch) {
-      return;
+    function syncScrolling() {
+      lenis?.destroy();
+      lenis = undefined;
+      if (media.matches) {
+        lenis = new Lenis({
+          autoRaf: true,
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+      }
     }
 
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
+    syncScrolling();
+    media.addEventListener("change", syncScrolling);
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      media.removeEventListener("change", syncScrolling);
+      lenis?.destroy();
     };
   }, []);
 

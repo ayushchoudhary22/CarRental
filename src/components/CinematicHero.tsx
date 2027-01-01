@@ -1,5 +1,7 @@
 "use client";
 
+import { JaipurSky } from "./JaipurSky";
+import "./journey-motion.css";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -19,11 +21,19 @@ export function CinematicHero({ heroImageUrl, pickupDate, returnDate, today }: H
     <section className="journey">
       <div className="panorama">
         <Image src={heroImageUrl || "/jaipur.webp"} fill sizes="100vw" preload alt="" />
+        {!heroImageUrl && <JaipurSky />}
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 relative">
           <p className="eyebrow">Private car rentals · Jaipur</p>
-          <h1>Jaipur, at your<br /><em>own pace.</em></h1>
-          <p className="intro">From airport pickups to a road trip across Rajasthan, enjoy a private car with your own driver.</p>
-          <Link href="/fleet" className="explore">Explore our fleet</Link>
+          <h1>
+            <span>Jaipur, at your</span> <em>own pace.</em>
+          </h1>
+          <p className="intro">
+            From airport pickups to a road trip across Rajasthan, enjoy a private car with your own
+            driver.
+          </p>
+          <Link href="/fleet" className="explore">
+            Explore our fleet
+          </Link>
         </div>
       </div>
       <form className="trip-search" action="/book">
@@ -37,16 +47,28 @@ export function CinematicHero({ heroImageUrl, pickupDate, returnDate, today }: H
         </label>
         <label>
           <span>Pickup date</span>
-          <input type="date" required name="pickup" min={today} value={pickup}
-            onChange={({target}) => {
+          <input
+            type="date"
+            required
+            name="pickup"
+            min={today}
+            value={pickup}
+            onChange={({ target }) => {
               setPickup(target.value);
               if (target.value > drop) setDrop(target.value);
-            }} />
+            }}
+          />
         </label>
         <label>
           <span>Return date</span>
-          <input type="date" required name="drop" min={pickup || today} value={drop}
-            onChange={({target}) => setDrop(target.value)} />
+          <input
+            type="date"
+            required
+            name="drop"
+            min={pickup || today}
+            value={drop}
+            onChange={({ target }) => setDrop(target.value)}
+          />
         </label>
         <button>Find a car</button>
       </form>
