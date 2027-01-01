@@ -16,6 +16,12 @@
 }
 
 @theme inline {
+  --color-pine: var(--pine);
+  --color-forest: #0d302a;
+  --color-jade: #276354;
+  --color-leaf: #435951;
+  --color-paper: var(--paper);
+  --color-sand: #f6f1e7;
   --color-background: var(--bg-warm);
   --color-foreground: var(--ink-primary);
   --font-sans: var(--font-sans-body), system-ui, -apple-system, sans-serif;
@@ -58,4 +64,147 @@ h4,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+:root {
+  --font-sans-body: "DM Sans Variable";
+  --font-serif-display: "EB Garamond Variable";
+  --pine: #153f37;
+  --brass: #945b2c;
+  --paper: #fdfbf6;
+}
+
+@layer base {
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 2px solid #a06a32; outline-offset: 3px; }
+  a, button { transition: background-color .2s, color .2s, border-color .2s; }
+  button, input, textarea, select, a[class*="border"], a[class*="bg-"] { border-radius: 7px; }
+  article[class*="border"], main div.border.bg-white, main form.border {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px #46331506;
+  }
+}
+
+body, .masthead { background: var(--paper); color: var(--pine); }
+.masthead { border-color: #203e3020; }
+.masthead > div:first-child a { display: flex; align-items: center; gap: 9px; }
+.masthead nav a { font-weight: 500; letter-spacing: 0; }
+.masthead nav a:hover, .masthead [aria-current] { color: var(--brass); }
+.masthead [aria-current] { text-decoration: underline; text-underline-offset: 8px; }
+.masthead a.reserve, .trip-search button {
+  background: var(--pine);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.masthead a.reserve:hover, .trip-search button:hover { background: #23594d; }
+.masthead > div:first-child a[href="/login"] { margin-right: 12px; }
+.masthead a[href="/"] span:last-child { font-size: 9px; margin-top: 5px; color: var(--brass); letter-spacing: .26em; }
+
+.panorama {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(64px, 6vw, 120px) clamp(120px, 10vw, 170px);
+  background: #fbf5eb;
+}
+.panorama img { object-fit: cover; object-position: 70% center; z-index: -2; }
+.panorama::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #fcf7eefc 0%, #fcf7eed9 25%, transparent 56%);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--brass);
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .19em;
+}
+.eyebrow::before { content: ""; width: 35px; height: 1px; background: #ad7949; }
+.panorama h1 { margin: 24px 0 20px; font-size: clamp(65px, 6.65vw, 110px); line-height: .96; letter-spacing: -.05em; }
+.panorama em { color: var(--brass); font-weight: 400; }
+.intro { max-width: min(395px, 38vw); font-size: 17px; line-height: 1.65; color: #394a45; }
+.explore { display: inline-flex; align-items: center; gap: 14px; padding-bottom: 5px; border-bottom: 1px solid; margin-top: 25px; font-size: 15px; font-weight: 600; }
+.explore:hover { color: var(--brass); }
+.trip-search {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr .85fr;
+  margin: -55px auto 0;
+  width: min(1216px, 92%);
+  padding: 26px 30px;
+  background: white;
+  border: 1px solid #e8e3d9;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px #47301412;
+}
+.trip-search label {
+  display: grid;
+  position: relative;
+  grid-template-columns: 24px 1fr;
+  gap: 4px 13px;
+  padding-inline: clamp(12px, 2.6vw, 48px);
+  align-content: center;
+  min-width: 0;
+}
+.trip-search label:first-child { padding-left: 6px; }
+.trip-search label + label { border-left: 1px solid #e1dfd7; }
+.trip-search label svg { grid-row: span 2; color: var(--brass); stroke-width: 1.6; margin-top: 2px; }
+.trip-search label span { color: #606863; font-size: 13px; }
+.trip-search input, .trip-search select { background: transparent; min-width: 0; width: 100%; color: #1c332e; font-weight: 600; font-size: 16px; cursor: pointer; }
+.trip-search select { appearance: none; padding-right: 17px; }
+.trip-search .chevron { position: absolute; right: 12%; bottom: 6px; width: 16px; height: 16px; pointer-events: none; color: inherit; }
+.trip-search button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; font-size: 16px; }
+.consent-bar { position: sticky; bottom: 0; z-index: 45; padding: 12px 5%; background: #fffefbf7; border-top: 1px solid #dedbd2; box-shadow: 0 -4px 25px #38291308; }
+
+@media (max-width: 960px) {
+  .trip-search { padding: 20px 14px; grid-template-columns: repeat(3, 1fr) auto; }
+  .trip-search label { padding-inline: 12px; grid-template-columns: 18px 1fr; gap: 4px 6px; }
+  .trip-search svg { width: 18px; }
+  .trip-search input, .trip-search select { font-size: 14px; }
+  .trip-search button { padding-inline: 15px; }
+  .panorama img { object-position: 61% center; }
+  .panorama::before { background: linear-gradient(90deg, #fcf7ee, #fcf7eebb 34%, transparent 60%); }
+}
+@media (max-width: 760px) {
+  .masthead > div:first-child { height: 68px; }
+  .panorama { padding: 38px 0 57vw; }
+  .panorama img { top: auto !important; height: 65vw !important; object-position: right center; mask-image: linear-gradient(transparent, black 28%); }
+  .panorama::before { display: none; }
+  .panorama h1 { font-size: clamp(48px, 13vw, 72px); margin: 16px 0; }
+  .intro { max-width: 360px; font-size: 15px; }
+  .explore { margin-top: 15px; font-size: 14px; }
+  .eyebrow { font-size: 10px; }
+  .trip-search { margin-top: -32px; padding: 18px 16px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 0; }
+  .trip-search label { padding: 0; display: block; }
+  .trip-search label:first-child { padding: 0 0 10px; border-bottom: 1px solid #e1dfd7; grid-column: span 2; }
+  .trip-search label + label { border: none; }
+  .trip-search label:nth-child(2) { padding-right: 10px; }
+  .trip-search label:nth-child(3) { padding-left: 10px; border-left: 1px solid #e1dfd7; }
+  .trip-search label svg { display: inline; margin: 0 6px 0 0; vertical-align: middle; }
+  .trip-search .chevron { bottom: 12px; right: 0; }
+  .trip-search button { grid-column: span 2; min-height: 46px; }
+  .trip-search input { display: block; text-align: left; }
+  .consent-bar { position: static; }
+}
+
+@media (min-width: 761px) and (max-width: 1200px) {
+  .panorama img { object-position: 88% center; }
+  .panorama::before { background: linear-gradient(90deg, #fcf7ee 5%, #fcf7eede 31%, transparent 57%); }
+  .panorama { padding-block: 56px 95px; }
+  .panorama h1 { font-size: 6.7vw; }
+  .intro { font-size: 16px; }
+}
+@media (max-width: 360px) {
+  .trip-search input { font-size: 12px; }
+  .trip-search label span { font-size: 12px; }
+  .trip-search label svg { width: 15px; }
 }

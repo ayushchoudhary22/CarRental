@@ -38,11 +38,11 @@ export default function LoginPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-14 sm:py-20">
       <div className="border border-[#DFD8C8] bg-white p-7 sm:p-9">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+        <p className="eyebrow">
           Customer Account
         </p>
-        <h1 className="font-editorial mt-2 text-3xl font-semibold text-[#0A1628]">Sign In</h1>
-        <p className="mt-2 text-sm text-[#435063]">
+        <h1 className="font-editorial mt-2 text-3xl font-semibold text-pine">Sign In</h1>
+        <p className="mt-2 text-sm text-leaf">
           Access your bookings, payment receipts, and completed trip reviews.
         </p>
 
@@ -54,7 +54,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
               Email Address
             </label>
             <input
@@ -64,16 +64,16 @@ export default function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine focus:border-jade focus:outline-none"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label htmlFor="password" className="block text-xs font-semibold uppercase tracking-wider text-[#435063]">
+              <label htmlFor="password" className="block text-xs font-semibold uppercase tracking-wider text-leaf">
                 Password
               </label>
-              <Link href="/forgot-password" className="text-xs text-[#0E5E6F] underline">
+              <Link href="/forgot-password" className="text-xs text-jade underline">
                 Forgot password?
               </Link>
             </div>
@@ -84,22 +84,22 @@ export default function LoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine focus:border-jade focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#0A1628] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4] hover:bg-[#132540] disabled:opacity-50"
+            className="w-full bg-pine py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest disabled:opacity-50"
           >
             {loading ? "Signing In..." : "Sign In"}
           </button>
         </form>
 
-        <p className="mt-6 border-t border-[#EFEAE0] pt-5 text-center text-sm text-[#435063]">
+        <p className="mt-6 border-t border-[#EFEAE0] pt-5 text-center text-sm text-leaf">
           New to YatraMarg Travels?{" "}
-          <Link href="/register" className="font-semibold text-[#0E5E6F] underline">
+          <Link href="/register" className="font-semibold text-jade underline">
             Create an Account
           </Link>
         </p>

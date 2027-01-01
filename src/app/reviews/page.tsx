@@ -16,13 +16,13 @@ export default async function ReviewsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <header className="border-b border-[#DFD8C8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+        <p className="eyebrow">
           Verified Passenger Feedback
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-[#0A1628]">
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
           Customer Reviews
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#435063]">
+        <p className="mt-2 max-w-2xl text-sm text-leaf">
           Reviews can only be submitted by authenticated customers after their booking is marked
           completed, and appear here once approved by our team.
         </p>
@@ -30,13 +30,13 @@ export default async function ReviewsPage() {
 
       {reviews.length === 0 ? (
         <div className="mt-10 border border-[#DFD8C8] bg-white p-10 text-center space-y-3">
-          <p className="font-editorial text-2xl text-[#0A1628]">No Published Reviews Yet</p>
-          <p className="text-sm text-[#435063]">
+          <p className="font-editorial text-2xl text-pine">No Published Reviews Yet</p>
+          <p className="text-sm text-leaf">
             Completed journeys can be rated directly from your My Bookings dashboard.
           </p>
           <Link
             href="/bookings"
-            className="inline-block bg-[#0A1628] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
+            className="inline-block bg-pine px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-paper"
           >
             Go to My Bookings
           </Link>
@@ -51,19 +51,19 @@ export default async function ReviewsPage() {
                     <StarMark key={idx} className="h-4 w-4" filled={idx < review.rating} />
                   ))}
                 </div>
-                <span className="tabular-nums text-xs text-[#435063]">
+                <span className="tabular-nums text-xs text-leaf">
                   {formatDateIST(review.createdAt)}
                 </span>
               </div>
               {review.title && (
-                <h2 className="font-editorial mt-3 text-xl font-semibold text-[#0A1628]">
+                <h2 className="font-editorial mt-3 text-xl font-semibold text-pine">
                   {review.title}
                 </h2>
               )}
-              <p className="mt-2 text-sm leading-relaxed text-[#435063]">{review.comment}</p>
+              <p className="mt-2 text-sm leading-relaxed text-leaf">{review.comment}</p>
               <div className="mt-4 flex items-center justify-between border-t border-[#EFEAE0] pt-3 text-xs">
-                <span className="font-medium text-[#0A1628]">{review.customer.fullName}</span>
-                <Link href={`/fleet/${review.vehicle.slug}`} className="text-[#0E5E6F] underline">
+                <span className="font-medium text-pine">{review.customer.fullName}</span>
+                <Link href={`/fleet/${review.vehicle.slug}`} className="text-jade underline">
                   {review.vehicle.name}
                 </Link>
               </div>

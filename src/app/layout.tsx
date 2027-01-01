@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource-variable/eb-garamond";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
+import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import { getCurrentUser } from "@/lib/auth";
 import { getCompanySettings } from "@/lib/settings";
@@ -9,20 +11,6 @@ import { LenisProvider } from "@/components/LenisProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-serif-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-sans-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export const dynamic = "force-dynamic";
 
@@ -86,9 +74,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en-IN"
-      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col bg-[#FAF8F4] text-[#0A1628]">
+      <body className="min-h-full flex flex-col bg-paper text-pine">
         <LenisProvider>
           <SiteHeader
             companyName={settings.companyName}

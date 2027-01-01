@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, UserRound } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -17,8 +18,8 @@ interface SiteHeaderProps {
 }
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/fleet", label: "Our Fleet" },
-  { href: "/book", label: "Book a Car" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -47,41 +48,42 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DFD8C8] bg-[#FAF8F4]/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="masthead sticky top-0 z-40 border-b border-[#DFD8C8] bg-paper/95">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3 text-[#0A1628] focus:outline-none"
+          className="flex items-center gap-3 text-pine focus:outline-none"
           onClick={() => setMenuOpen(false)}
         >
           {logoUrl ? (
-            <div className="relative h-8 w-8 shrink-0 overflow-hidden">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden">
               <Image src={logoUrl} alt={`${companyName} logo`} fill sizes="32px" className="object-contain" />
             </div>
           ) : (
-            <BrandCrest className="h-8 w-8 shrink-0" />
+            <BrandCrest className="h-10 w-10 shrink-0" />
           )}
           <div className="leading-none">
-            <span className="font-editorial block text-lg sm:text-xl font-semibold tracking-tight">
+            <span className="font-editorial block text-xl sm:text-2xl font-semibold tracking-tight">
               {companyName}
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.2em] text-[#0E5E6F]">
+            <span className="block text-[10px] uppercase tracking-[0.2em] text-jade">
               Jaipur · Rajasthan
             </span>
           </div>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
+                aria-current={active ? "page" : undefined}
                 href={item.href}
                 className={`text-sm tracking-wide transition-colors ${
                   active
-                    ? "text-[#0E5E6F] font-semibold"
-                    : "text-[#0A1628] hover:text-[#0E5E6F]"
+                    ? "text-jade font-semibold"
+                    : "text-pine hover:text-jade"
                 }`}
               >
                 {item.label}
@@ -90,25 +92,26 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           {user ? (
             <>
+              <Link href="/book" className="reserve">Book a car</Link>
               <Link
                 href="/bookings"
-                className="text-sm font-medium text-[#0A1628] hover:text-[#0E5E6F]"
+                className="text-sm font-medium text-pine hover:text-jade"
               >
                 My Bookings
               </Link>
               <Link
                 href="/profile"
-                className="text-sm text-[#435063] hover:text-[#0A1628]"
+                className="text-sm text-leaf hover:text-pine"
               >
                 {user.fullName.split(" ")[0]}
               </Link>
               {user.role === "ADMIN" && (
                 <Link
                   href="/admin/dashboard"
-                  className="border border-[#0E5E6F] px-3 py-1.5 text-xs font-medium text-[#0E5E6F] hover:bg-[#0E5E6F] hover:text-[#FAF8F4]"
+                  className="border border-jade px-3 py-1.5 text-xs font-medium text-jade hover:bg-jade hover:text-paper"
                 >
                   Admin
                 </Link>
@@ -117,7 +120,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                 type="button"
                 disabled={loggingOut}
                 onClick={handleLogout}
-                className="border border-[#DFD8C8] px-3 py-1.5 text-xs font-medium text-[#435063] hover:border-[#0A1628] hover:text-[#0A1628]"
+                className="border border-[#DFD8C8] px-3 py-1.5 text-xs font-medium text-leaf hover:border-pine hover:text-pine"
               >
                 Sign Out
               </button>
@@ -126,15 +129,15 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
             <>
               <Link
                 href="/login"
-                className="text-sm font-medium text-[#0A1628] hover:text-[#0E5E6F]"
+                className="text-sm font-medium text-pine hover:text-jade"
               >
-                Sign In
+                <UserRound size={17} /> Sign In
               </Link>
               <Link
                 href="/book"
-                className="bg-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4] hover:bg-[#132540]"
+                className="reserve"
               >
-                Book Journey
+                Book a car <ArrowUpRight size={17} />
               </Link>
             </>
           )}
@@ -142,7 +145,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
 
         <button
           type="button"
-          className="md:hidden p-2 text-[#0A1628]"
+          className="lg:hidden p-2 text-pine"
           aria-expanded={menuOpen}
           aria-label="Toggle navigation menu"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -152,31 +155,32 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#DFD8C8] bg-[#FAF8F4] px-4 py-5 md:hidden">
+        <div className="border-t border-[#DFD8C8] bg-paper px-4 py-5 lg:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-1.5 text-base font-medium text-[#0A1628] border-b border-[#EFEAE0]"
+                className="py-1.5 text-base font-medium text-pine border-b border-[#EFEAE0]"
               >
                 {item.label}
               </Link>
             ))}
             {user ? (
               <>
+                <Link href="/book" onClick={() => setMenuOpen(false)}>Book a car</Link>
                 <Link
                   href="/bookings"
                   onClick={() => setMenuOpen(false)}
-                  className="py-1.5 text-base font-medium text-[#0E5E6F] border-b border-[#EFEAE0]"
+                  className="py-1.5 text-base font-medium text-jade border-b border-[#EFEAE0]"
                 >
                   My Bookings
                 </Link>
                 <Link
                   href="/profile"
                   onClick={() => setMenuOpen(false)}
-                  className="py-1.5 text-base text-[#0A1628] border-b border-[#EFEAE0]"
+                  className="py-1.5 text-base text-pine border-b border-[#EFEAE0]"
                 >
                   Profile ({user.fullName})
                 </Link>
@@ -184,7 +188,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                   <Link
                     href="/admin/dashboard"
                     onClick={() => setMenuOpen(false)}
-                    className="py-1.5 text-base font-medium text-[#0E5E6F] border-b border-[#EFEAE0]"
+                    className="py-1.5 text-base font-medium text-jade border-b border-[#EFEAE0]"
                   >
                     Admin Dashboard
                   </Link>
@@ -193,7 +197,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                   type="button"
                   onClick={handleLogout}
                   disabled={loggingOut}
-                  className="mt-2 w-full border border-[#0A1628] py-2.5 text-sm font-medium text-[#0A1628]"
+                  className="mt-2 w-full border border-pine py-2.5 text-sm font-medium text-pine"
                 >
                   Sign Out
                 </button>
@@ -203,14 +207,14 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="border border-[#0A1628] py-2.5 text-center text-sm font-medium text-[#0A1628]"
+                  className="border border-pine py-2.5 text-center text-sm font-medium text-pine"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/book"
                   onClick={() => setMenuOpen(false)}
-                  className="bg-[#0A1628] py-2.5 text-center text-sm font-medium text-[#FAF8F4]"
+                  className="bg-pine py-2.5 text-center text-sm font-medium text-paper"
                 >
                   Book Now
                 </Link>

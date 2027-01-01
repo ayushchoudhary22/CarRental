@@ -34,8 +34,8 @@ export function CancelBookingForm({ bookingId }: { bookingId: string }) {
 
   return (
     <form onSubmit={handleCancel} className="border border-[#DFD8C8] bg-white p-5 space-y-3">
-      <h3 className="font-editorial text-xl font-semibold text-[#0A1628]">Cancel Booking</h3>
-      <p className="text-xs text-[#435063]">
+      <h3 className="font-editorial text-xl font-semibold text-pine">Cancel Booking</h3>
+      <p className="text-xs text-leaf">
         Eligible refund is computed automatically per YatraMarg cancellation hours policy.
       </p>
       {error && <p className="border border-[#991B1B] p-2.5 text-xs text-[#991B1B]">{error}</p>}
@@ -45,7 +45,7 @@ export function CancelBookingForm({ bookingId }: { bookingId: string }) {
         placeholder="Reason for cancellation (e.g. Change of travel plans)"
         value={reason}
         onChange={(e) => setReason(e.target.value)}
-        className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-[#0A1628]"
+        className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-pine"
       />
       <button
         type="submit"
@@ -93,7 +93,7 @@ export function SubmitReviewForm({ bookingId }: { bookingId: string }) {
 
   if (done) {
     return (
-      <div className="border border-[#0E5E6F] bg-[#F2EDE3] p-5 text-sm text-[#0A1628]">
+      <div className="border border-jade bg-sand p-5 text-sm text-pine">
         Thank you. Your review has been submitted and is awaiting moderation before publication.
       </div>
     );
@@ -101,20 +101,20 @@ export function SubmitReviewForm({ bookingId }: { bookingId: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="border border-[#DFD8C8] bg-white p-6 space-y-4">
-      <h3 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+      <h3 className="font-editorial text-2xl font-semibold text-pine">
         Rate Your Completed Journey
       </h3>
       {error && <p className="border border-[#991B1B] p-2.5 text-xs text-[#991B1B]">{error}</p>}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="rev-rating" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="rev-rating" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
             Rating (1 to 5)
           </label>
           <select
             id="rev-rating"
             value={rating}
             onChange={(e) => setRating(Number(e.target.value))}
-            className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-[#0A1628]"
+            className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-pine"
           >
             <option value={5}>5 — Excellent</option>
             <option value={4}>4 — Very Good</option>
@@ -124,7 +124,7 @@ export function SubmitReviewForm({ bookingId }: { bookingId: string }) {
           </select>
         </div>
         <div>
-          <label htmlFor="rev-title" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="rev-title" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
             Headline (Optional)
           </label>
           <input
@@ -132,13 +132,13 @@ export function SubmitReviewForm({ bookingId }: { bookingId: string }) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Punctual airport pickup"
-            className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-[#0A1628]"
+            className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-pine"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="rev-comment" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+        <label htmlFor="rev-comment" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
           Your Review
         </label>
         <textarea
@@ -148,14 +148,14 @@ export function SubmitReviewForm({ bookingId }: { bookingId: string }) {
           minLength={10}
           value={comment}
           onChange={(e) => setComment(e.target.value)}
-          className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-[#0A1628]"
+          className="w-full border border-[#CFC6B4] px-3 py-2 text-sm text-pine"
         />
       </div>
 
       <button
         type="submit"
         disabled={busy}
-        className="bg-[#0A1628] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4]"
+        className="bg-pine px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper"
       >
         {busy ? "Submitting..." : "Submit Review"}
       </button>

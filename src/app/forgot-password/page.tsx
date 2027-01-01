@@ -40,19 +40,19 @@ export default function ForgotPasswordPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-14 sm:py-20">
       <div className="border border-[#DFD8C8] bg-white p-7 sm:p-9">
-        <h1 className="font-editorial text-3xl font-semibold text-[#0A1628]">Reset Password</h1>
-        <p className="mt-2 text-sm text-[#435063]">
+        <h1 className="font-editorial text-3xl font-semibold text-pine">Reset Password</h1>
+        <p className="mt-2 text-sm text-leaf">
           Enter your registered email address to request a password reset link.
         </p>
         {error && <p className="mt-4 border border-[#991B1B] p-3 text-xs text-[#991B1B]">{error}</p>}
         {message && (
-          <p className="mt-4 border border-[#0E5E6F] bg-[#F2EDE3] p-3 text-xs text-[#0A1628]">
+          <p className="mt-4 border border-jade bg-sand p-3 text-xs text-pine">
             {message}
           </p>
         )}
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="fp-email" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label htmlFor="fp-email" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
               Email Address
             </label>
             <input
@@ -61,19 +61,19 @@ export default function ForgotPasswordPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628]"
+              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#0A1628] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]"
+            className="w-full bg-pine py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper"
           >
             {loading ? "Requesting..." : "Request Reset Link"}
           </button>
         </form>
         <p className="mt-5 text-center text-xs">
-          <Link href="/login" className="text-[#0E5E6F] underline">
+          <Link href="/login" className="text-jade underline">
             Back to Sign In
           </Link>
         </p>

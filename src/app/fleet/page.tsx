@@ -50,23 +50,19 @@ export default async function FleetPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <header className="border-b border-[#DFD8C8] pb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
-          Jaipur Full-Car Fleet
+        <p className="eyebrow">
+          Our fleet
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium tracking-tight text-[#0A1628]">
-          Select Your Vehicle
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium tracking-tight text-pine">
+          Find your car
         </h1>
-        <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#435063]">
-          Every listing is rented exclusively as a full vehicle with transparent per-kilometre rates,
-          daily minimum distance terms, and clear driver allowance disclosure.
+        <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-leaf">
+          Compare seats, luggage space and daily rates. Each car is reserved just for your group.
         </p>
 
         {hasSampleVehicles && (
-          <div className="mt-5 border border-[#D7BE89] bg-[#F2EDE3] px-4 py-3 text-xs sm:text-sm text-[#435063]">
-            <strong className="font-semibold text-[#0A1628]">Fleet Notice:</strong> Vehicles marked{" "}
-            <span className="font-medium text-[#8C6A2E]">Sample</span> are initial development
-            templates. Verified vehicle photographs, rates, and private registration numbers are
-            managed by the operator in the Admin Console.
+          <div className="mt-5 border border-[#D7BE89] bg-sand px-4 py-3 text-xs sm:text-sm text-leaf">
+            Cars marked <strong>Sample</strong> show illustrative models and rates. Contact us to confirm the fleet and pricing.
           </div>
         )}
 
@@ -74,7 +70,7 @@ export default async function FleetPage({
           <div>
             <label
               htmlFor="category"
-              className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#435063] mb-1.5"
+              className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-leaf mb-1.5"
             >
               Category
             </label>
@@ -82,7 +78,7 @@ export default async function FleetPage({
               id="category"
               name="category"
               defaultValue={selectedCategory || ""}
-              className="border border-[#CFC6B4] bg-white px-3.5 py-2 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+              className="border border-[#CFC6B4] bg-white px-3.5 py-2 text-sm text-pine focus:border-jade focus:outline-none"
             >
               <option value="">All Categories</option>
               <option value="SEDAN">Sedan</option>
@@ -96,7 +92,7 @@ export default async function FleetPage({
           <div>
             <label
               htmlFor="minSeats"
-              className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#435063] mb-1.5"
+              className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-leaf mb-1.5"
             >
               Minimum Seats
             </label>
@@ -104,7 +100,7 @@ export default async function FleetPage({
               id="minSeats"
               name="minSeats"
               defaultValue={minSeats ? String(minSeats) : ""}
-              className="border border-[#CFC6B4] bg-white px-3.5 py-2 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+              className="border border-[#CFC6B4] bg-white px-3.5 py-2 text-sm text-pine focus:border-jade focus:outline-none"
             >
               <option value="">Any Capacity</option>
               <option value="5">5+ Seats</option>
@@ -114,7 +110,7 @@ export default async function FleetPage({
 
           <button
             type="submit"
-            className="bg-[#0A1628] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4] hover:bg-[#132540]"
+            className="bg-pine px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-forest"
           >
             Apply Filter
           </button>
@@ -122,7 +118,7 @@ export default async function FleetPage({
           {(selectedCategory || minSeats) && (
             <Link
               href="/fleet"
-              className="border border-[#CFC6B4] px-4 py-2 text-xs font-medium text-[#435063] hover:border-[#0A1628]"
+              className="border border-[#CFC6B4] px-4 py-2 text-xs font-medium text-leaf hover:border-pine"
             >
               Reset
             </Link>
@@ -132,13 +128,13 @@ export default async function FleetPage({
 
       {vehicles.length === 0 ? (
         <div className="mt-10 border border-[#DFD8C8] bg-white p-10 text-center">
-          <p className="font-editorial text-2xl text-[#0A1628]">No Matching Vehicles Found</p>
-          <p className="mt-2 text-sm text-[#435063]">
+          <p className="font-editorial text-2xl text-pine">No Matching Vehicles Found</p>
+          <p className="mt-2 text-sm text-leaf">
             Adjust your category or seating filter to view all available vehicles in Jaipur.
           </p>
           <Link
             href="/fleet"
-            className="mt-5 inline-block bg-[#0A1628] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4]"
+            className="mt-5 inline-block bg-pine px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper"
           >
             Show All Cars
           </Link>
@@ -164,11 +160,11 @@ export default async function FleetPage({
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.16em] text-[#0E5E6F] font-semibold">
+                      <p className="text-[11px] uppercase tracking-[0.16em] text-jade font-semibold">
                         {vehicle.brand} · {vehicle.model} · {vehicle.manufacturingYear}
                       </p>
-                      <h2 className="font-editorial mt-1 text-2xl font-semibold text-[#0A1628]">
-                        <Link href={`/fleet/${vehicle.slug}`} className="hover:text-[#0E5E6F]">
+                      <h2 className="font-editorial mt-1 text-2xl font-semibold text-pine">
+                        <Link href={`/fleet/${vehicle.slug}`} className="hover:text-jade">
                           {vehicle.name}
                         </Link>
                       </h2>
@@ -180,21 +176,21 @@ export default async function FleetPage({
                     )}
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#435063] line-clamp-2">
+                  <p className="mt-3 text-sm leading-relaxed text-leaf line-clamp-2">
                     {vehicle.description}
                   </p>
 
-                  <div className="mt-4 grid grid-cols-2 gap-y-2 border-y border-[#EFEAE0] py-3 text-xs text-[#435063]">
+                  <div className="mt-4 grid grid-cols-2 gap-y-2 border-y border-[#EFEAE0] py-3 text-xs text-leaf">
                     <span className="inline-flex items-center gap-1.5">
-                      <SeatMark className="h-4 w-4 text-[#0E5E6F]" />
+                      <SeatMark className="h-4 w-4 text-jade" />
                       <span>{vehicle.seatingCapacity} Seats</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <LuggageMark className="h-4 w-4 text-[#0E5E6F]" />
+                      <LuggageMark className="h-4 w-4 text-jade" />
                       <span>{vehicle.luggageCapacity} Suitcases</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <ShieldCheckMark className="h-4 w-4 text-[#0E5E6F]" />
+                      <ShieldCheckMark className="h-4 w-4 text-jade" />
                       <span>{vehicle.hasAc ? "Air Conditioned" : "Non-AC"}</span>
                     </span>
                     <span>
@@ -204,15 +200,15 @@ export default async function FleetPage({
 
                   <div className="mt-5 space-y-1">
                     <div className="flex items-baseline justify-between">
-                      <span className="tabular-nums text-2xl font-semibold text-[#0A1628]">
+                      <span className="tabular-nums text-2xl font-semibold text-pine">
                         {formatINRPaise(vehicle.perKmRatePaise)}
-                        <span className="text-xs font-normal text-[#435063]"> / km</span>
+                        <span className="text-xs font-normal text-leaf"> / km</span>
                       </span>
-                      <span className="tabular-nums text-xs text-[#435063]">
+                      <span className="tabular-nums text-xs text-leaf">
                         {formatINRPaise(vehicle.dailyRentalRatePaise)} / day min
                       </span>
                     </div>
-                    <p className="tabular-nums text-xs text-[#435063]">
+                    <p className="tabular-nums text-xs text-leaf">
                       Min {vehicle.minRentalDays} day(s) · {vehicle.minDailyKm} km/day · Driver{" "}
                       {formatINRPaise(vehicle.driverAllowancePaise)}/day
                     </p>
@@ -221,13 +217,13 @@ export default async function FleetPage({
                   <div className="mt-6 grid grid-cols-2 gap-3 pt-1">
                     <Link
                       href={`/fleet/${vehicle.slug}`}
-                      className="border border-[#0A1628] py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-[#0A1628] hover:bg-[#F2EDE3]"
+                      className="border border-pine py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-pine hover:bg-sand"
                     >
                       Details
                     </Link>
                     <Link
                       href={`/book?vehicle=${vehicle.slug}`}
-                      className="bg-[#0A1628] py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF8F4] hover:bg-[#132540]"
+                      className="bg-pine py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-paper hover:bg-forest"
                     >
                       Reserve
                     </Link>

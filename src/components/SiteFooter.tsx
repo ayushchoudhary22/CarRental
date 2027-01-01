@@ -19,12 +19,12 @@ export function SiteFooter({ settings }: SiteFooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#1D2F4A] bg-[#0A1628] text-[#FAF8F4]">
+    <footer className="border-t border-jade bg-pine text-paper">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <BrandCrest className="h-8 w-8 text-[#FAF8F4]" />
+              <BrandCrest className="h-8 w-8 text-paper" />
               <div>
                 <p className="font-editorial text-xl font-semibold">{settings.companyName}</p>
                 <p className="text-[11px] uppercase tracking-[0.18em] text-[#D7BE89]">
@@ -32,7 +32,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                 </p>
               </div>
             </div>
-            <p className="text-sm leading-relaxed text-[#B9C5D4]">
+            <p className="text-sm leading-relaxed text-[#c1d1c9]">
               Private full-car rental service operating out of Jaipur, Rajasthan with transparent
               per-kilometre pricing and verified online booking.
             </p>
@@ -112,11 +112,11 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             <h2 className="font-editorial text-lg font-medium text-[#D7BE89] mb-4">
               Jaipur Desk
             </h2>
-            <p className="leading-relaxed text-[#B9C5D4]">{settings.officeAddress}</p>
+            <p className="leading-relaxed text-[#c1d1c9]">{settings.officeAddress}</p>
             <p>
               <a
                 href={`tel:${cleanPhoneHref}`}
-                className="inline-flex items-center gap-2 text-[#FAF8F4] hover:text-[#D7BE89]"
+                className="inline-flex items-center gap-2 text-paper hover:text-[#D7BE89]"
               >
                 <PhoneMark className="h-4 w-4 text-[#D7BE89]" />
                 <span>{settings.phone}</span>
@@ -125,7 +125,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             <p>
               <a
                 href={`mailto:${settings.email}`}
-                className="text-[#FAF8F4] underline decoration-[#3A4E6D] underline-offset-4 hover:text-[#D7BE89]"
+                className="text-paper underline decoration-[#3A4E6D] underline-offset-4 hover:text-[#D7BE89]"
               >
                 {settings.email}
               </a>
@@ -137,7 +137,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block border border-[#B89352] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#D7BE89] hover:bg-[#B89352] hover:text-[#0A1628]"
+                className="inline-block border border-[#B89352] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#D7BE89] hover:bg-[#B89352] hover:text-pine"
               >
                 WhatsApp Concierge
               </a>
@@ -145,7 +145,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#1D2F4A] pt-6 text-xs text-[#8FA2BA] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-jade pt-6 text-xs text-[#8FA2BA] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {settings.companyName}. Jaipur, Rajasthan, India. All rights reserved.
           </p>
