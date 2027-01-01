@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/auth";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPricingPage() {
+  await requireAdminSession();
   const [policy, vehicles] = await Promise.all([
     getDefaultRentalPolicy(),
     prisma.vehicle.findMany({

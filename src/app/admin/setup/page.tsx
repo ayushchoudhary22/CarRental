@@ -19,7 +19,7 @@ export default async function AdminSetupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#34261f] flex items-center justify-center px-4 py-14">
+    <div className="admin-signin">
       <div className="w-full max-w-md">
         <AdminSetupForm />
       </div>

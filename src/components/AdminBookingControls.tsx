@@ -22,6 +22,8 @@ export function AdminBookingControls({
   const [message, setMessage] = useState<string | null>(null);
 
   async function runAction(payload: Record<string, unknown>) {
+    if (payload.action === "CANCEL" && !window.confirm("Cancel this trip and apply the refund policy?")) return;
+    if (payload.action === "COMPLETE" && !window.confirm("Complete this trip using the entered distance and extra charges?")) return;
     setError(null);
     setMessage(null);
     setBusy(true);

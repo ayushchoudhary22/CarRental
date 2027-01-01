@@ -1,3 +1,5 @@
+import { requireAdminSession } from "@/lib/auth";
+import { expireStaleReservations } from "@/lib/availability";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingStatus } from "@prisma/client";
@@ -15,7 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminAvailabilityPage() {
+  await requireAdminSession();
   const now = new Date();
+  await expireStaleReservations();
   const [vehicles, blocks, upcomingBookings, policy] = await Promise.all([
     prisma.vehicle.findMany({
       where: { isActive: true },

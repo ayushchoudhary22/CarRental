@@ -41,10 +41,10 @@ export function AdminLoginForm({ needsInitialSetup }: { needsInitialSetup: boole
         YatraMarg Operations
       </p>
       <h1 className="font-editorial mt-2 text-3xl font-semibold text-[#34261f]">
-        Administrator Login
+        Owner sign in
       </h1>
       <p className="mt-2 text-xs sm:text-sm text-[#594e46]">
-        Authorized operator access for fleet, pricing, availability, and Razorpay records.
+        Manage your cars, bookings and daily dispatch.
       </p>
 
       {needsInitialSetup && (
@@ -55,7 +55,7 @@ export function AdminLoginForm({ needsInitialSetup }: { needsInitialSetup: boole
             the one-time setup page using your server <code>ADMIN_BOOTSTRAP_TOKEN</code>.
           </p>
           <Link href="/admin/setup" className="inline-block font-semibold text-[#894625] underline">
-            Open One-Time Admin Setup →
+            Create the first owner account
           </Link>
         </div>
       )}
@@ -98,7 +98,7 @@ export function AdminLoginForm({ needsInitialSetup }: { needsInitialSetup: boole
           disabled={loading}
           className="w-full bg-[#34261f] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4] hover:bg-[#261a13]"
         >
-          {loading ? "Authenticating..." : "Sign In to Console"}
+          {loading ? "Authenticating..." : "Sign in"}
         </button>
       </form>
 

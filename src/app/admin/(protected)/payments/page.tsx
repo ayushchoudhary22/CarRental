@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/auth";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -5,14 +6,22 @@ import { getRazorpayConfig } from "@/lib/env";
 import { formatDateTimeIST, formatINRPaise } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Payments & Webhooks | Admin",
+  title: "Payments & refunds | Admin",
   robots: { index: false, follow: false },
 };
 
-export default async function AdminPaymentsPage() {
+export default async function AdminPaymentsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mode?: string }>;
+}) {
+  await requireAdminSession();
   const razorpay = getRazorpayConfig();
-  const [payments, webhooks] = await Promise.all([
+  const selected = (await searchParams).mode;
+  const mode = selected === "LIVE" || selected === "TEST" ? selected : razorpay.mode;
+  const [payments, webhooks, refunds, gross, processed, pending] = await Promise.all([
     prisma.payment.findMany({
+      where: { mode },
       orderBy: { createdAt: "desc" },
       take: 40,
       include: {
@@ -23,7 +32,24 @@ export default async function AdminPaymentsPage() {
       orderBy: { createdAt: "desc" },
       take: 25,
     }),
+    prisma.refund.findMany({
+      where: { payment: { mode } },
+      orderBy: { createdAt: "desc" },
+      take: 40,
+      include: { booking: { select: { bookingReference: true } } },
+    }),
+    prisma.payment.aggregate({
+      where: { mode, status: { in: ["CAPTURED", "PARTIALLY_REFUNDED", "REFUNDED"] } },
+      _sum: { amountPaise: true },
+    }),
+    prisma.refund.aggregate({
+      where: { payment: { mode }, status: "PROCESSED" },
+      _sum: { amountPaise: true },
+    }),
+    prisma.refund.count({ where: { payment: { mode }, status: "INITIATED" } }),
   ]);
+  const paid = gross._sum.amountPaise ?? 0;
+  const returned = processed._sum.amountPaise ?? 0;
 
   return (
     <div className="space-y-8">
@@ -32,7 +58,7 @@ export default async function AdminPaymentsPage() {
           Razorpay Audit Trail
         </p>
         <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#34261f]">
-          Payments & Webhooks
+          Payments & refunds
         </h1>
         <p className="mt-2 text-xs text-[#594e46]">
           Gateway status:{" "}
@@ -45,6 +71,51 @@ export default async function AdminPaymentsPage() {
           <strong>{razorpay.webhookConfigured ? "Configured" : "Not configured"}</strong>
         </p>
       </header>
+      <div className="desk-tools">
+        {["LIVE", "TEST"].map((m) => (
+          <Link
+            key={m}
+            className={"desk-action " + (mode === m ? "primary" : "")}
+            href={"/admin/payments?mode=" + m}
+          >
+            {m === "LIVE" ? "Live payments" : "Test payments"}
+          </Link>
+        ))}
+      </div>
+      <div className="desk-totals">
+        <div>
+          <span>Received · all time</span>
+          <strong>{formatINRPaise(paid)}</strong>
+        </div>
+        <div>
+          <span>Refunded</span>
+          <strong>{formatINRPaise(returned)}</strong>
+        </div>
+        <div>
+          <span>Net receipts</span>
+          <strong>{formatINRPaise(paid - returned)}</strong>
+        </div>
+        <div>
+          <span>Pending refunds</span>
+          <strong>{pending}</strong>
+        </div>
+      </div>
+      <section>
+        <h2>Recent refunds</h2>
+        {!refunds.length && <p>No refunds in this mode.</p>}
+        {refunds.map((r) => (
+          <Link key={r.id} href={"/admin/bookings/" + r.bookingId} className="desk-line">
+            <div>
+              {r.booking.bookingReference}
+              <small>{formatDateTimeIST(r.createdAt)}</small>
+            </div>
+            <span>{r.status}</span>
+            <b>{formatINRPaise(r.amountPaise)}</b>
+          </Link>
+        ))}
+      </section>
+      <h2>Recent payments</h2>
+      {!payments.length && <p>No payments in this mode.</p>}
 
       <section className="border border-[#DFD8C8] bg-parchment">
         <table className="responsive-table w-full text-left text-xs sm:text-sm">
@@ -73,11 +144,15 @@ export default async function AdminPaymentsPage() {
                   <p>{p.razorpayOrderId}</p>
                   {p.razorpayPaymentId && <p className="text-[#594e46]">{p.razorpayPaymentId}</p>}
                 </td>
-                <td data-label="Amount" className="p-3.5 tabular-nums font-medium">{formatINRPaise(p.amountPaise)}</td>
+                <td data-label="Amount" className="p-3.5 tabular-nums font-medium">
+                  {formatINRPaise(p.amountPaise)}
+                </td>
                 <td data-label="Status" className="p-3.5 text-xs font-semibold">
                   {p.status} ({p.mode})
                 </td>
-                <td data-label="Timestamp (IST)" className="p-3.5 tabular-nums text-xs">{formatDateTimeIST(p.createdAt)}</td>
+                <td data-label="Timestamp (IST)" className="p-3.5 tabular-nums text-xs">
+                  {formatDateTimeIST(p.createdAt)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -86,7 +161,7 @@ export default async function AdminPaymentsPage() {
 
       <section className="border border-[#DFD8C8] bg-parchment p-6 space-y-3">
         <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
-          Recent Verified Webhook Events ({webhooks.length})
+          Webhook events · all modes ({webhooks.length})
         </h2>
         {webhooks.length === 0 ? (
           <p className="text-xs text-[#594e46]">No Razorpay webhook events logged yet.</p>
@@ -97,13 +172,9 @@ export default async function AdminPaymentsPage() {
                 <div>
                   <span className="font-semibold">{w.eventType}</span> ·{" "}
                   <span className="font-mono text-[#594e46]">{w.eventId}</span>
-                  {w.processingError && (
-                    <p className="text-[#991B1B] mt-1">{w.processingError}</p>
-                  )}
+                  {w.processingError && <p className="text-[#991B1B] mt-1">{w.processingError}</p>}
                 </div>
-                <span className="tabular-nums text-[#594e46]">
-                  {formatDateTimeIST(w.createdAt)}
-                </span>
+                <span className="tabular-nums text-[#594e46]">{formatDateTimeIST(w.createdAt)}</span>
               </div>
             ))}
           </div>

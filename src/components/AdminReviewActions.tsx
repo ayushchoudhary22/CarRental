@@ -13,15 +13,23 @@ export function AdminReviewActions({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
+  const [notice, setNotice] = useState("");
   async function moderate(status: "APPROVED" | "REJECTED") {
     setBusy(true);
-    await fetch(`/api/admin/reviews/${reviewId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
-    setBusy(false);
-    router.refresh();
+    try {
+      const response = await fetch(`/api/admin/reviews/${reviewId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      if (!response.ok) throw new Error();
+      setNotice(status === "APPROVED" ? "Review approved." : "Review rejected.");
+      router.refresh();
+    } catch {
+      setNotice("Update failed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -42,6 +50,7 @@ export function AdminReviewActions({
       >
         Reject
       </button>
+      {notice && <p role="status">{notice}</p>}
     </div>
   );
 }

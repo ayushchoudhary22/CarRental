@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/auth";
 import type { Metadata } from "next";
 import { getCompanySettings } from "@/lib/settings";
 import { AdminSettingsForm } from "@/components/AdminSettingsForm";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminSettingsPage() {
+  await requireAdminSession();
   const settings = await getCompanySettings();
 
   return (

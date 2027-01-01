@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/auth";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +15,7 @@ export default async function AdminEditVehiclePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdminSession();
   const { id } = await params;
   const vehicle = await prisma.vehicle.findUnique({
     where: { id },

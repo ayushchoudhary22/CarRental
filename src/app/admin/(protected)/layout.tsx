@@ -1,3 +1,4 @@
+import { getCompanySettings } from "@/lib/settings";
 import { requireAdminSession } from "@/lib/auth";
 import { AdminShell } from "@/components/AdminNav";
 
@@ -8,5 +9,6 @@ export default async function ProtectedAdminLayout({
 }) {
   const admin = await requireAdminSession();
 
-  return <AdminShell adminName={admin.fullName}>{children}</AdminShell>;
+  const settings = await getCompanySettings();
+  return <AdminShell company={settings.companyName} adminName={admin.fullName}>{children}</AdminShell>;
 }

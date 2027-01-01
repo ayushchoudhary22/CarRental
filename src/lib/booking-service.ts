@@ -34,6 +34,7 @@ function generateBookingReference(): string {
 }
 
 export async function createTransactionalBooking(params: {
+  adminActorId?: string;
   customerId: string;
   vehicleId: string;
   pickupAt: Date;
@@ -207,8 +208,8 @@ export async function createTransactionalBooking(params: {
 
   if (createdBooking.created) {
     await writeAuditLog({
-      actorId: params.customerId,
-      actorRole: "CUSTOMER",
+      actorId: params.adminActorId ?? params.customerId,
+      actorRole: params.adminActorId ? "ADMIN" : "CUSTOMER",
       action: "BOOKING_CREATED",
       entityType: "Booking",
       entityId: createdBooking.booking.id,
