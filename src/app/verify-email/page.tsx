@@ -47,13 +47,13 @@ function VerifyEmailInner() {
 
   return (
     <div className="border border-[#DFD8C8] bg-white p-8 text-center">
-      <h1 className="font-editorial text-3xl font-semibold text-[#0A1628]">Email Verification</h1>
-      <p className={`mt-3 text-sm ${status === "error" ? "text-[#991B1B]" : "text-[#0E5E6F]"}`}>
+      <h1 className="font-editorial text-3xl font-semibold text-pine">Email Verification</h1>
+      <p className={`mt-3 text-sm ${status === "error" ? "text-[#991B1B]" : "text-jade"}`}>
         {message}
       </p>
       <Link
         href="/bookings"
-        className="mt-6 inline-block bg-[#0A1628] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
+        className="mt-6 inline-block bg-pine px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-paper"
       >
         Go to My Bookings
       </Link>

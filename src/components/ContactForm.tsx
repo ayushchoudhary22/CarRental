@@ -42,16 +42,16 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="border border-[#0E5E6F] bg-white p-6">
-        <p className="font-editorial text-2xl text-[#0A1628]">Inquiry Recorded</p>
-        <p className="mt-2 text-sm text-[#435063]">
+      <div className="border border-jade bg-white p-6">
+        <p className="font-editorial text-2xl text-pine">Inquiry Recorded</p>
+        <p className="mt-2 text-sm text-leaf">
           Thank you for writing to YatraMarg Travels. Our Jaipur operations desk has received your
           message and will respond during business hours.
         </p>
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-4 border border-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0A1628]"
+          className="mt-4 border border-pine px-4 py-2 text-xs font-semibold uppercase tracking-wider text-pine"
         >
           Send Another Message
         </button>
@@ -61,7 +61,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 border border-[#DFD8C8] bg-white p-6 sm:p-8">
-      <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">Send an Inquiry</h2>
+      <h2 className="font-editorial text-2xl font-semibold text-pine">Send an Inquiry</h2>
       {error && (
         <p className="border border-[#991B1B] bg-[#FEE2E2]/40 p-3 text-xs text-[#991B1B]">
           {error}
@@ -69,7 +69,7 @@ export function ContactForm() {
       )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
             Full Name
           </label>
           <input
@@ -77,11 +77,11 @@ export function ContactForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine focus:border-jade focus:outline-none"
           />
         </div>
         <div>
-          <label htmlFor="contact-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="contact-phone" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
             Mobile Number (India)
           </label>
           <input
@@ -90,13 +90,13 @@ export function ContactForm() {
             placeholder="+91 98290 00000"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine focus:border-jade focus:outline-none"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+        <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
           Email Address
         </label>
         <input
@@ -105,12 +105,12 @@ export function ContactForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine focus:border-jade focus:outline-none"
         />
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+        <label htmlFor="contact-subject" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
           Subject
         </label>
         <input
@@ -118,12 +118,12 @@ export function ContactForm() {
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine focus:border-jade focus:outline-none"
         />
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+        <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
           Message
         </label>
         <textarea
@@ -132,14 +132,14 @@ export function ContactForm() {
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628] focus:border-[#0E5E6F] focus:outline-none"
+          className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine focus:border-jade focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-[#0A1628] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4] hover:bg-[#132540] disabled:opacity-50"
+        className="w-full bg-pine py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest disabled:opacity-50"
       >
         {loading ? "Sending..." : "Submit Inquiry"}
       </button>

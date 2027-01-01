@@ -18,31 +18,31 @@ export default async function ContactPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+            <p className="eyebrow">
               Jaipur Operations & Support
             </p>
-            <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-[#0A1628]">
+            <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
               Contact {settings.companyName}
             </h1>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#435063]">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-leaf">
               Questions regarding pickup timings, outstation routes, GST invoicing, or privacy
               requests can be sent directly to our Jaipur office.
             </p>
           </div>
 
-          <div className="border border-[#DFD8C8] bg-[#F2EDE3] p-6 space-y-4 text-sm">
+          <div className="border border-[#DFD8C8] bg-sand p-6 space-y-4 text-sm">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
                 Office Address
               </p>
-              <p className="mt-1 text-[#0A1628]">{settings.officeAddress}</p>
+              <p className="mt-1 text-pine">{settings.officeAddress}</p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
                 Telephone & WhatsApp
               </p>
               <p className="mt-1">
-                <a href={`tel:${cleanPhoneHref}`} className="font-medium text-[#0A1628] underline">
+                <a href={`tel:${cleanPhoneHref}`} className="font-medium text-pine underline">
                   {settings.phone}
                 </a>
               </p>
@@ -53,41 +53,41 @@ export default async function ContactPage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block border border-[#0A1628] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#0A1628]"
+                  className="inline-block border border-pine px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-pine"
                 >
                   Message on WhatsApp
                 </a>
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
                 Booking & Support Email
               </p>
               <p className="mt-1">
-                <a href={`mailto:${settings.email}`} className="text-[#0A1628] underline">
+                <a href={`mailto:${settings.email}`} className="text-pine underline">
                   {settings.email}
                 </a>
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
                 Grievance Redressal Contact
               </p>
-              <p className="mt-1 text-[#0A1628]">
+              <p className="mt-1 text-pine">
                 {settings.grievanceOfficerName} ·{" "}
                 <a
                   href={`mailto:${settings.grievanceOfficerEmail}`}
-                  className="underline text-[#0E5E6F]"
+                  className="underline text-jade"
                 >
                   {settings.grievanceOfficerEmail}
                 </a>
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
                 Business Hours
               </p>
-              <p className="mt-1 text-[#435063]">{settings.businessHours}</p>
+              <p className="mt-1 text-leaf">{settings.businessHours}</p>
             </div>
           </div>
         </div>

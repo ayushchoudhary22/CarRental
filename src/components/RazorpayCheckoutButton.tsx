@@ -188,7 +188,7 @@ export function RazorpayCheckoutButton({
         </p>
       )}
       {statusMessage && (
-        <p className="border border-[#0E5E6F] bg-[#F2EDE3] p-3 text-xs text-[#0A1628]">
+        <p className="border border-jade bg-sand p-3 text-xs text-pine">
           {statusMessage}
         </p>
       )}
@@ -197,13 +197,13 @@ export function RazorpayCheckoutButton({
         type="button"
         disabled={busy || !gatewayConfigured}
         onClick={initiatePayment}
-        className="w-full bg-[#0A1628] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4] hover:bg-[#132540] disabled:opacity-50"
+        className="w-full bg-pine py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest disabled:opacity-50"
       >
         {busy ? "Processing Checkout..." : `${label} (${formatINRPaise(payableNowPaise)})`}
       </button>
 
       {gatewayConfigured && (
-        <p className="text-[11px] text-center text-[#435063]">
+        <p className="text-[11px] text-center text-leaf">
           Secured via Razorpay Standard Checkout ({gatewayMode} Mode) · Server-verified signatures
         </p>
       )}

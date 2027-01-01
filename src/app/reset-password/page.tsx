@@ -37,13 +37,13 @@ function ResetPasswordInner() {
 
   return (
     <div className="border border-[#DFD8C8] bg-white p-7 sm:p-9">
-      <h1 className="font-editorial text-3xl font-semibold text-[#0A1628]">Choose New Password</h1>
+      <h1 className="font-editorial text-3xl font-semibold text-pine">Choose New Password</h1>
       {done ? (
         <div className="mt-4 space-y-4">
-          <p className="text-sm text-[#0E5E6F]">Your password has been updated cleanly.</p>
+          <p className="text-sm text-jade">Your password has been updated cleanly.</p>
           <Link
             href="/login"
-            className="inline-block bg-[#0A1628] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]"
+            className="inline-block bg-pine px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-paper"
           >
             Sign In Now
           </Link>
@@ -52,7 +52,7 @@ function ResetPasswordInner() {
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {error && <p className="border border-[#991B1B] p-3 text-xs text-[#991B1B]">{error}</p>}
           <div>
-            <label htmlFor="new-pw" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label htmlFor="new-pw" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
               New Password
             </label>
             <input
@@ -62,13 +62,13 @@ function ResetPasswordInner() {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628]"
+              className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !token}
-            className="w-full bg-[#0A1628] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4] disabled:opacity-50"
+            className="w-full bg-pine py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper disabled:opacity-50"
           >
             {loading ? "Updating..." : "Update Password"}
           </button>

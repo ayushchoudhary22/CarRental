@@ -61,23 +61,23 @@ export default async function BookingDetailPage({
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DFD8C8] pb-6">
         <div>
-          <Link href="/bookings" className="text-xs font-medium text-[#0E5E6F] underline">
+          <Link href="/bookings" className="text-xs font-medium text-jade underline">
             ← Back to My Bookings
           </Link>
-          <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-medium text-[#0A1628]">
+          <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-medium text-pine">
             Booking {booking.bookingReference}
           </h1>
-          <p className="mt-1 text-sm text-[#435063]">
-            Status: <strong className="text-[#0A1628]">{booking.bookingStatus.replace(/_/g, " ")}</strong>{" "}
+          <p className="mt-1 text-sm text-leaf">
+            Status: <strong className="text-pine">{booking.bookingStatus.replace(/_/g, " ")}</strong>{" "}
             · Payment:{" "}
-            <strong className="text-[#0A1628]">{booking.paymentStatus.replace(/_/g, " ")}</strong>
+            <strong className="text-pine">{booking.paymentStatus.replace(/_/g, " ")}</strong>
           </p>
         </div>
 
         {booking.bookingStatus === "CONFIRMED" && (
           <Link
             href={`/bookings/${booking.id}/confirmation`}
-            className="border border-[#0E5E6F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0E5E6F]"
+            className="border border-jade px-4 py-2 text-xs font-semibold uppercase tracking-wider text-jade"
           >
             View Confirmation Receipt
           </Link>
@@ -87,40 +87,40 @@ export default async function BookingDetailPage({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-6">
           <div className="border border-[#DFD8C8] bg-white p-6 space-y-4 text-sm">
-            <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+            <h2 className="font-editorial text-2xl font-semibold text-pine">
               Trip & Vehicle Details
             </h2>
             <dl className="space-y-2.5 border-t border-[#EFEAE0] pt-3">
               <div className="flex justify-between">
-                <dt className="text-[#435063]">Vehicle</dt>
-                <dd className="font-semibold text-[#0A1628]">{booking.vehicle.name}</dd>
+                <dt className="text-leaf">Vehicle</dt>
+                <dd className="font-semibold text-pine">{booking.vehicle.name}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#435063]">Pickup</dt>
-                <dd className="text-right text-[#0A1628]">
+                <dt className="text-leaf">Pickup</dt>
+                <dd className="text-right text-pine">
                   {formatDateTimeIST(booking.pickupAt)}
                   <br />
-                  <span className="text-xs text-[#435063]">{booking.pickupLocation}</span>
+                  <span className="text-xs text-leaf">{booking.pickupLocation}</span>
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#435063]">Return & Destination</dt>
-                <dd className="text-right text-[#0A1628]">
+                <dt className="text-leaf">Return & Destination</dt>
+                <dd className="text-right text-pine">
                   {formatDateTimeIST(booking.returnAt)}
                   <br />
-                  <span className="text-xs text-[#435063]">{booking.destination}</span>
+                  <span className="text-xs text-leaf">{booking.destination}</span>
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#435063]">Distance (Est. / Actual)</dt>
-                <dd className="tabular-nums text-[#0A1628]">
+                <dt className="text-leaf">Distance (Est. / Actual)</dt>
+                <dd className="tabular-nums text-pine">
                   {booking.estimatedKm} km /{" "}
                   {booking.actualKm !== null ? `${booking.actualKm} km` : "Pending completion"}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#435063]">Passenger</dt>
-                <dd className="text-right text-[#0A1628]">
+                <dt className="text-leaf">Passenger</dt>
+                <dd className="text-right text-pine">
                   {booking.customerName} ({booking.customerPhone})
                 </dd>
               </div>
@@ -129,7 +129,7 @@ export default async function BookingDetailPage({
 
           {booking.payments.length > 0 && (
             <div className="border border-[#DFD8C8] bg-white p-6 space-y-3 text-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+              <h2 className="font-editorial text-2xl font-semibold text-pine">
                 Payment Records
               </h2>
               {booking.payments.map((p) => (
@@ -138,21 +138,21 @@ export default async function BookingDetailPage({
                   className="border border-[#EFEAE0] p-3 text-xs flex flex-wrap justify-between gap-2"
                 >
                   <div>
-                    <p className="font-semibold text-[#0A1628]">
+                    <p className="font-semibold text-pine">
                       Order: {p.razorpayOrderId} ({p.mode})
                     </p>
                     {p.razorpayPaymentId && (
-                      <p className="text-[#435063]">Payment ID: {p.razorpayPaymentId}</p>
+                      <p className="text-leaf">Payment ID: {p.razorpayPaymentId}</p>
                     )}
                     {p.failureDescription && (
                       <p className="text-[#991B1B]">{p.failureDescription}</p>
                     )}
                   </div>
                   <div className="text-right">
-                    <p className="tabular-nums font-semibold text-[#0A1628]">
+                    <p className="tabular-nums font-semibold text-pine">
                       {formatINRPaise(p.amountPaise)}
                     </p>
-                    <p className="uppercase tracking-wider text-[#0E5E6F]">{p.status}</p>
+                    <p className="uppercase tracking-wider text-jade">{p.status}</p>
                   </div>
                 </div>
               ))}
@@ -161,23 +161,23 @@ export default async function BookingDetailPage({
 
           {booking.refunds.length > 0 && (
             <div className="border border-[#DFD8C8] bg-white p-6 space-y-3 text-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">Refunds</h2>
+              <h2 className="font-editorial text-2xl font-semibold text-pine">Refunds</h2>
               {booking.refunds.map((r) => (
                 <div
                   key={r.id}
                   className="border border-[#EFEAE0] p-3 text-xs flex justify-between gap-2"
                 >
                   <div>
-                    <p className="font-semibold text-[#0A1628]">{r.reason}</p>
-                    <p className="text-[#435063]">
+                    <p className="font-semibold text-pine">{r.reason}</p>
+                    <p className="text-leaf">
                       Ref: {r.razorpayRefundId || "Pending gateway processing"}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="tabular-nums font-semibold text-[#0A1628]">
+                    <p className="tabular-nums font-semibold text-pine">
                       {formatINRPaise(r.amountPaise)}
                     </p>
-                    <p className="uppercase tracking-wider text-[#0E5E6F]">{r.status}</p>
+                    <p className="uppercase tracking-wider text-jade">{r.status}</p>
                   </div>
                 </div>
               ))}
@@ -187,39 +187,39 @@ export default async function BookingDetailPage({
 
         <aside className="lg:col-span-5 space-y-6">
           {booking.pricingSnapshot && (
-            <div className="border border-[#DFD8C8] bg-[#FAF8F4] p-6 space-y-3 text-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+            <div className="border border-[#DFD8C8] bg-paper p-6 space-y-3 text-sm">
+              <h2 className="font-editorial text-2xl font-semibold text-pine">
                 Pricing Snapshot
               </h2>
               <dl className="space-y-2 border-t border-[#DFD8C8] pt-3">
                 <div className="flex justify-between">
-                  <dt className="text-[#435063]">Base Rental Fare</dt>
-                  <dd className="tabular-nums text-[#0A1628]">
+                  <dt className="text-leaf">Base Rental Fare</dt>
+                  <dd className="tabular-nums text-pine">
                     {formatINRPaise(booking.pricingSnapshot.baseFarePaise)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#435063]">Driver Allowance</dt>
-                  <dd className="tabular-nums text-[#0A1628]">
+                  <dt className="text-leaf">Driver Allowance</dt>
+                  <dd className="tabular-nums text-pine">
                     {formatINRPaise(booking.pricingSnapshot.driverAllowanceTotalPaise)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#435063]">
+                  <dt className="text-leaf">
                     Tax ({booking.pricingSnapshot.taxRateBps / 100}%)
                   </dt>
-                  <dd className="tabular-nums text-[#0A1628]">
+                  <dd className="tabular-nums text-pine">
                     {formatINRPaise(booking.pricingSnapshot.taxPaise)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-[#DFD8C8] pt-2 font-semibold text-[#0A1628]">
+                <div className="flex justify-between border-t border-[#DFD8C8] pt-2 font-semibold text-pine">
                   <dt>Estimated Total</dt>
                   <dd className="tabular-nums">
                     {formatINRPaise(booking.pricingSnapshot.totalEstimatedPaise)}
                   </dd>
                 </div>
                 {booking.pricingSnapshot.finalTotalPaise !== null && (
-                  <div className="flex justify-between border-t border-[#0A1628] pt-2 font-semibold text-[#0E5E6F]">
+                  <div className="flex justify-between border-t border-pine pt-2 font-semibold text-jade">
                     <dt>Final Settled Total</dt>
                     <dd className="tabular-nums">
                       {formatINRPaise(booking.pricingSnapshot.finalTotalPaise)}
@@ -232,7 +232,7 @@ export default async function BookingDetailPage({
 
           {canPayOrRetry && booking.pricingSnapshot && (
             <div className="border border-[#DFD8C8] bg-white p-5 space-y-3">
-              <h3 className="font-editorial text-xl font-semibold text-[#0A1628]">
+              <h3 className="font-editorial text-xl font-semibold text-pine">
                 Complete or Retry Payment
               </h3>
               <RazorpayCheckoutButton
@@ -254,13 +254,13 @@ export default async function BookingDetailPage({
         <section id="review" className="pt-4">
           {booking.review ? (
             <div className="border border-[#DFD8C8] bg-white p-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-jade">
                 Your Submitted Review ({booking.review.moderationStatus})
               </p>
-              <p className="mt-2 font-semibold text-[#0A1628]">
+              <p className="mt-2 font-semibold text-pine">
                 Rating: {booking.review.rating} / 5 {booking.review.title ? `· ${booking.review.title}` : ""}
               </p>
-              <p className="mt-1 text-sm text-[#435063]">{booking.review.comment}</p>
+              <p className="mt-1 text-sm text-leaf">{booking.review.comment}</p>
             </div>
           ) : (
             <SubmitReviewForm bookingId={booking.id} />

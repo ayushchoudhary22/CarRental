@@ -46,13 +46,13 @@ export default async function BookingPayPage({
     <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="border border-[#DFD8C8] bg-white p-7 sm:p-9 space-y-6">
         <div className="border-b border-[#EFEAE0] pb-4">
-          <Link href={`/bookings/${booking.id}`} className="text-xs text-[#0E5E6F] underline">
+          <Link href={`/bookings/${booking.id}`} className="text-xs text-jade underline">
             ← Back to Booking {booking.bookingReference}
           </Link>
-          <h1 className="font-editorial mt-2 text-3xl font-semibold text-[#0A1628]">
+          <h1 className="font-editorial mt-2 text-3xl font-semibold text-pine">
             Complete Payment for {booking.vehicle.name}
           </h1>
-          <p className="mt-1 text-xs text-[#435063]">
+          <p className="mt-1 text-xs text-leaf">
             Pickup: {formatDateTimeIST(booking.pickupAt)} · Return:{" "}
             {formatDateTimeIST(booking.returnAt)}
           </p>
@@ -60,12 +60,12 @@ export default async function BookingPayPage({
 
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <dt className="text-[#435063]">Estimated Trip Fare</dt>
+            <dt className="text-leaf">Estimated Trip Fare</dt>
             <dd className="tabular-nums font-medium">
               {formatINRPaise(booking.pricingSnapshot.totalEstimatedPaise)}
             </dd>
           </div>
-          <div className="flex justify-between border-t border-[#EFEAE0] pt-2 text-base font-semibold text-[#0E5E6F]">
+          <div className="flex justify-between border-t border-[#EFEAE0] pt-2 text-base font-semibold text-jade">
             <dt>Amount Payable Now</dt>
             <dd className="tabular-nums">
               {formatINRPaise(booking.pricingSnapshot.payableNowPaise)}

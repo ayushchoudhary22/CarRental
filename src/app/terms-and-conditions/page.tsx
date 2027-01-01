@@ -14,10 +14,10 @@ export default async function TermsPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-8">
       <header className="border-b border-[#DFD8C8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+        <p className="eyebrow">
           Rental Agreement
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-[#0A1628]">
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
           Terms & Conditions
         </h1>
       </header>
@@ -28,8 +28,8 @@ export default async function TermsPage() {
         {settings.companyName}, {settings.officeAddress}.
       </div>
 
-      <section className="space-y-4 text-sm leading-relaxed text-[#435063]">
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+      <section className="space-y-4 text-sm leading-relaxed text-leaf">
+        <h2 className="font-editorial text-2xl font-semibold text-pine">
           1. Full-Car Private Rental Scope
         </h2>
         <p>
@@ -38,7 +38,7 @@ export default async function TermsPage() {
           services, tempo travellers, or packaged tour marketplaces.
         </p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+        <h2 className="font-editorial text-2xl font-semibold text-pine">
           2. Billing, Minimum Kilometres & Final Reconciliation
         </h2>
         <p>
@@ -49,7 +49,7 @@ export default async function TermsPage() {
           parking receipts upon trip completion.
         </p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+        <h2 className="font-editorial text-2xl font-semibold text-pine">
           3. Reservation Holds & Payment Confirmation
         </h2>
         <p>
@@ -58,12 +58,12 @@ export default async function TermsPage() {
           Unpaid or failed holds expire automatically.
         </p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+        <h2 className="font-editorial text-2xl font-semibold text-pine">
           4. Operator Notes
         </h2>
         <p>{policy.termsNotes}</p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+        <h2 className="font-editorial text-2xl font-semibold text-pine">
           5. Governing Law & Jurisdiction
         </h2>
         <p>

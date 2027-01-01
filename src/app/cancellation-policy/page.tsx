@@ -14,10 +14,10 @@ export default async function CancellationPolicyPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-8">
       <header className="border-b border-[#DFD8C8] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+        <p className="eyebrow">
           Refund Schedule
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-[#0A1628]">
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
           Cancellation & Refund Policy
         </h1>
       </header>
@@ -29,40 +29,40 @@ export default async function CancellationPolicyPage() {
       </div>
 
       <section className="border border-[#DFD8C8] bg-white p-6 space-y-4">
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+        <h2 className="font-editorial text-2xl font-semibold text-pine">
           Configured Refund Tiers (IST)
         </h2>
         <dl className="divide-y divide-[#EFEAE0] text-sm">
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#435063]">
+            <dt className="text-leaf">
               Cancelled {policy.freeCancellationHours}+ hours prior to pickup
             </dt>
-            <dd className="font-semibold text-[#0E5E6F]">100% Refund of Paid Amount</dd>
+            <dd className="font-semibold text-jade">100% Refund of Paid Amount</dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#435063]">
+            <dt className="text-leaf">
               Cancelled {policy.partialRefundHours} to {policy.freeCancellationHours} hours prior to
               pickup
             </dt>
-            <dd className="font-semibold text-[#0A1628]">
+            <dd className="font-semibold text-pine">
               {policy.partialRefundPercent}% Refund of Paid Amount
             </dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#435063]">
+            <dt className="text-leaf">
               Cancelled within {policy.noRefundWithinHours} hours of pickup
             </dt>
             <dd className="font-semibold text-[#991B1B]">No Refund</dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#435063]">Cancelled by {settings.companyName}</dt>
-            <dd className="font-semibold text-[#0E5E6F]">100% Refund</dd>
+            <dt className="text-leaf">Cancelled by {settings.companyName}</dt>
+            <dd className="font-semibold text-jade">100% Refund</dd>
           </div>
         </dl>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-[#435063]">
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+      <section className="space-y-3 text-sm leading-relaxed text-leaf">
+        <h2 className="font-editorial text-2xl font-semibold text-pine">
           Processing & Gateway Timelines
         </h2>
         <p>{policy.cancellationNotes}</p>
@@ -70,7 +70,7 @@ export default async function CancellationPolicyPage() {
           Approved refunds are initiated back to your original payment source via Razorpay. Bank
           settlement typically reflects within 5 to 7 working days depending on your issuing bank or
           UPI provider. For refund queries, write to{" "}
-          <a href={`mailto:${settings.supportEmail}`} className="underline text-[#0E5E6F]">
+          <a href={`mailto:${settings.supportEmail}`} className="underline text-jade">
             {settings.supportEmail}
           </a>
           .
