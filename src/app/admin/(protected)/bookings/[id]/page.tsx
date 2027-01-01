@@ -1,3 +1,6 @@
+import { expireStaleReservations } from "@/lib/availability";
+import { requireAdminSession } from "@/lib/auth";
+import { DriverForm } from "@/components/AdminDeskForms";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,17 +13,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminBookingDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function AdminBookingDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminSession();
   const { id } = await params;
+  await expireStaleReservations();
   const booking = await prisma.booking.findUnique({
     where: { id },
     include: {
       customer: { select: { id: true, fullName: true, email: true, phone: true } },
       vehicle: { select: { name: true, registrationNumber: true } },
+      dispatch: true,
       pricingSnapshot: true,
       payments: { orderBy: { createdAt: "desc" } },
       refunds: { orderBy: { createdAt: "desc" } },
@@ -49,19 +51,20 @@ export default async function AdminBookingDetailPage({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-6">
           <div className="border border-[#DFD8C8] bg-parchment p-6 space-y-3 text-sm">
-            <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
-              Customer & Schedule
-            </h2>
+            <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">Customer & Schedule</h2>
             <dl className="space-y-2 border-t border-[#EFEAE0] pt-3">
               <div className="flex justify-between">
                 <dt className="text-[#594e46]">Passenger</dt>
                 <dd className="font-medium text-[#34261f]">
-                  {booking.customerName} ({booking.customerPhone})
+                  {booking.customerName} (
+                  <a href={"tel:" + booking.customerPhone}>{booking.customerPhone}</a>)
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-[#594e46]">Email</dt>
-                <dd>{booking.customerEmail}</dd>
+                <dd>
+                  <a href={"mailto:" + booking.customerEmail}>{booking.customerEmail}</a>
+                </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-[#594e46]">Pickup</dt>
@@ -94,6 +97,12 @@ export default async function AdminBookingDetailPage({
             </dl>
           </div>
 
+          {booking.bookingStatus === "PENDING_PAYMENT" && booking.reservationExpiresAt && (
+            <p className="desk-note">
+              Payment hold until {formatDateTimeIST(booking.reservationExpiresAt)}. Ask the customer to
+              open My Bookings to pay.
+            </p>
+          )}
           <AdminBookingControls
             bookingId={booking.id}
             bookingStatus={booking.bookingStatus}
@@ -102,11 +111,20 @@ export default async function AdminBookingDetailPage({
         </div>
 
         <aside className="lg:col-span-5 space-y-6">
+          {["CONFIRMED", "IN_PROGRESS"].includes(booking.bookingStatus) ? (
+            <DriverForm id={booking.id} driver={booking.dispatch} />
+          ) : (
+            booking.dispatch && (
+              <div className="desk-note">
+                <h2>Driver</h2>
+                {booking.dispatch.driverName} · {booking.dispatch.driverPhone}
+                <p>{booking.dispatch.notes}</p>
+              </div>
+            )
+          )}
           {booking.pricingSnapshot && (
             <div className="border border-[#DFD8C8] bg-parchment p-6 space-y-2.5 text-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
-                Pricing Snapshot
-              </h2>
+              <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">Pricing Snapshot</h2>
               <div className="flex justify-between pt-2 border-t border-[#EFEAE0]">
                 <span className="text-[#594e46]">Base Fare</span>
                 <span className="tabular-nums">
@@ -121,9 +139,7 @@ export default async function AdminBookingDetailPage({
               </div>
               <div className="flex justify-between">
                 <span className="text-[#594e46]">Tax</span>
-                <span className="tabular-nums">
-                  {formatINRPaise(booking.pricingSnapshot.taxPaise)}
-                </span>
+                <span className="tabular-nums">{formatINRPaise(booking.pricingSnapshot.taxPaise)}</span>
               </div>
               <div className="flex justify-between border-t border-[#DFD8C8] pt-2 font-semibold">
                 <span>Estimated Total</span>

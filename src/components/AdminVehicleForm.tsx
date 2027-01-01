@@ -193,26 +193,34 @@ export function AdminVehicleForm({
 
   async function handleDeleteImage(role: "main" | "gallery", imageId?: string) {
     if (!form.id) return;
+    if (!window.confirm("Remove this vehicle photo?")) return;
     const qs =
       role === "main" ? "?role=main" : `?imageId=${encodeURIComponent(imageId || "")}`;
-    const res = await fetch(`/api/admin/vehicles/${form.id}/images${qs}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
+    setError(null);
+    setMessage(null);
+    try {
+      const res = await fetch(`/api/admin/vehicles/${form.id}/images${qs}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error();
       setMessage("Image removed.");
       router.refresh();
-    }
+    } catch { setError("Unable to remove the photo. Please retry."); }
   }
 
   async function handleArchiveOrDelete() {
     if (!form.id) return;
-    const res = await fetch(`/api/admin/vehicles/${form.id}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
+    if (!window.confirm("Remove this vehicle from the fleet? Cars without bookings may be permanently deleted.")) return;
+    setError(null);
+    setMessage(null);
+    try {
+      const res = await fetch(`/api/admin/vehicles/${form.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error();
       router.push("/admin/vehicles");
       router.refresh();
-    }
+    } catch { setError("Unable to remove the car. Please retry."); }
   }
 
   return (

@@ -117,3 +117,14 @@ Test coverage includes:
    with events `payment.captured`, `payment.authorized`, `payment.failed`, `refund.processed`, `refund.failed` and matching `RAZORPAY_WEBHOOK_SECRET`.
 5. Configure a scheduled cron job (`POST /api/cron/expire-holds` with `Authorization: Bearer <CRON_SECRET>`) every 5–10 minutes to expire abandoned checkout holds proactively.
 6. Log in to `/admin/settings` and `/admin/vehicles` to replace sample records, upload real vehicle photographs, set verified Jaipur office/GSTIN/grievance details, and have all legal policy pages reviewed by a qualified Indian legal advisor prior to launch.
+
+## Owner desk
+
+Run `npm run prisma:deploy` and `npm run prisma:generate` before starting this release. The owner desk migration adds driver assignments and inquiry resolution dates. Existing inquiries start open.
+
+- Sign in at `/admin/login`. Use the first administrator setup above if needed.
+- The daily desk uses Jaipur time. Pick a date for dispatch, returns and fleet blocks. Follow-up items and all-time receipts reflect the current records.
+- In Bookings, choose New booking to check a fare. For a registered customer, use the account email to place a temporary payment hold. The customer pays in My Bookings. Confirmed trips and payment holds are distinct.
+- Open a confirmed or ongoing trip to assign a driver. Use the same mobile number consistently. Overlap checks use the number and scheduled trip times. Notes are private to administrators.
+- Open Inquiries to call or email a guest. Email links launch your mail app. Mark the inquiry resolved after replying.
+- Payments separates live and test records. Net receipts subtract processed refunds from captured payments. They exclude operating costs, payment processing fees and cash transactions.

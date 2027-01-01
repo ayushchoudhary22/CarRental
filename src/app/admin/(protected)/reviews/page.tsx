@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/auth";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { formatDateIST } from "@/lib/format";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminReviewsPage() {
+  await requireAdminSession();
   const reviews = await prisma.review.findMany({
     orderBy: { createdAt: "desc" },
     include: {
