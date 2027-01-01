@@ -1,18 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const CONSENT_POLICY_VERSION = "2026-v1";
 
 export function CookieConsentBanner({ initialVisible }: { initialVisible: boolean }) {
   const [visible, setVisible] = useState(initialVisible);
+  const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    const dismiss = () => setVisible(false);
+    window.addEventListener("consent-saved", dismiss);
+    return () => window.removeEventListener("consent-saved", dismiss);
+  }, []);
 
   async function saveChoice(analyticsAccepted: boolean) {
     setSaving(true);
     try {
-      await fetch("/api/consent", {
+      setFailed(false);
+      const response = await fetch("/api/consent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -21,7 +29,10 @@ export function CookieConsentBanner({ initialVisible }: { initialVisible: boolea
           policyVersion: CONSENT_POLICY_VERSION,
         }),
       });
+      if (!response.ok) throw new Error();
       setVisible(false);
+    } catch {
+      setFailed(true);
     } finally {
       setSaving(false);
     }
@@ -46,7 +57,7 @@ export function CookieConsentBanner({ initialVisible }: { initialVisible: boolea
             type="button"
             disabled={saving}
             onClick={() => saveChoice(false)}
-            className="border border-pine px-3.5 py-2 text-xs font-medium text-pine hover:bg-sand disabled:opacity-50"
+            className="border border-ink px-3.5 py-2 text-xs font-medium text-ink hover:bg-sand disabled:opacity-50"
           >
             Essential Only
           </button>
@@ -54,12 +65,13 @@ export function CookieConsentBanner({ initialVisible }: { initialVisible: boolea
             type="button"
             disabled={saving}
             onClick={() => saveChoice(true)}
-            className="bg-pine px-3.5 py-2 text-xs font-medium text-paper hover:bg-forest disabled:opacity-50"
+            className="bg-ink px-3.5 py-2 text-xs font-medium text-paper hover:bg-espresso disabled:opacity-50"
           >
             Accept All
           </button>
         </div>
       </div>
+      {failed && <p role="alert">Could not save your choice. Please retry.</p>}
     </aside>
   );
 }

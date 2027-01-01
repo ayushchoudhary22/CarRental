@@ -27,7 +27,7 @@ export async function generateMetadata({
     return { title: "Vehicle Not Found" };
   }
   return {
-    title: `${vehicle.name} (${vehicle.manufacturingYear}) — Jaipur Car Rental`,
+    title: `${vehicle.name} (${vehicle.manufacturingYear}) · Jaipur Car Rental`,
     description: `${vehicle.name} private full-car rental from Jaipur at ${formatINRPaise(
       vehicle.perKmRatePaise
     )}/km. ${vehicle.seatingCapacity} seats, ${vehicle.luggageCapacity} luggage capacity.`,
@@ -57,22 +57,20 @@ export default async function VehicleDetailsPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <nav className="mb-6 text-xs text-leaf" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-pine">
+      <nav className="mb-6 text-xs text-muted" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-ink">
           Home
         </Link>{" "}
         /{" "}
-        <Link href="/fleet" className="hover:text-pine">
+        <Link href="/fleet" className="hover:text-ink">
           Fleet
         </Link>{" "}
-        / <span className="text-pine font-medium">{vehicle.name}</span>
+        / <span className="text-ink font-medium">{vehicle.name}</span>
       </nav>
 
       {vehicle.isSampleData && (
-        <div className="mb-6 border border-[#D7BE89] bg-sand px-4 py-3 text-xs sm:text-sm text-leaf">
-          <strong className="text-pine">Sample Development Record:</strong>{" "}
-          {vehicle.sampleDisclaimer ||
-            "Starter specification and rate template. Confirm verified fleet details via Admin Console."}
+        <div className="mb-6 border border-[#D7BE89] bg-sand px-4 py-3 text-xs sm:text-sm text-muted">
+          <strong>Sample vehicle.</strong> Contact us to confirm specifications and rates.
         </div>
       )}
 
@@ -95,7 +93,7 @@ export default async function VehicleDetailsPage({
               {vehicle.images.map((img) => (
                 <div
                   key={img.id}
-                  className="relative aspect-[16/10] overflow-hidden border border-[#DFD8C8] bg-pine"
+                  className="relative aspect-[16/10] overflow-hidden border border-[#DFD8C8] bg-ink"
                 >
                   <Image
                     src={img.url}
@@ -109,58 +107,58 @@ export default async function VehicleDetailsPage({
             </div>
           )}
 
-          <div className="border border-[#DFD8C8] bg-white p-6">
-            <h2 className="font-editorial text-2xl font-semibold text-pine">
+          <div className="border border-[#DFD8C8] bg-parchment p-6">
+            <h2 className="font-editorial text-2xl font-semibold text-ink">
               Vehicle Overview & Specifications
             </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-leaf">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
               {vehicle.description}
             </p>
 
             <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[#EFEAE0] pt-5 sm:grid-cols-2 text-sm">
               <div>
-                <dt className="text-xs uppercase tracking-wider text-leaf">Company / Brand</dt>
-                <dd className="mt-1 font-medium text-pine">{vehicle.brand}</dd>
+                <dt className="text-xs uppercase tracking-wider text-muted">Company / Brand</dt>
+                <dd className="mt-1 font-medium text-ink">{vehicle.brand}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wider text-leaf">Model & Year</dt>
-                <dd className="mt-1 font-medium text-pine">
+                <dt className="text-xs uppercase tracking-wider text-muted">Model & Year</dt>
+                <dd className="mt-1 font-medium text-ink">
                   {vehicle.model} ({vehicle.manufacturingYear})
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wider text-leaf">Seating Capacity</dt>
-                <dd className="mt-1 font-medium text-pine">
+                <dt className="text-xs uppercase tracking-wider text-muted">Seating Capacity</dt>
+                <dd className="mt-1 font-medium text-ink">
                   {vehicle.seatingCapacity} Total Seats
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wider text-leaf">Luggage Capacity</dt>
-                <dd className="mt-1 font-medium text-pine">
+                <dt className="text-xs uppercase tracking-wider text-muted">Luggage Capacity</dt>
+                <dd className="mt-1 font-medium text-ink">
                   {vehicle.luggageCapacity} Suitcases{" "}
                   {vehicle.luggageNote ? `(${vehicle.luggageNote})` : ""}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wider text-leaf">Climate Control</dt>
-                <dd className="mt-1 font-medium text-pine">
+                <dt className="text-xs uppercase tracking-wider text-muted">Climate Control</dt>
+                <dd className="mt-1 font-medium text-ink">
                   {vehicle.hasAc ? "Full Cabin Air Conditioning" : "Non-AC"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wider text-leaf">
+                <dt className="text-xs uppercase tracking-wider text-muted">
                   Transmission & Fuel
                 </dt>
-                <dd className="mt-1 font-medium text-pine">
+                <dd className="mt-1 font-medium text-ink">
                   {vehicle.transmission} · {vehicle.fuelType}
                 </dd>
               </div>
               {"registrationNumber" in vehicle && typeof vehicle.registrationNumber === "string" && (
                 <div>
-                  <dt className="text-xs uppercase tracking-wider text-leaf">
+                  <dt className="text-xs uppercase tracking-wider text-muted">
                     Registration Number
                   </dt>
-                  <dd className="mt-1 font-medium text-pine">
+                  <dd className="mt-1 font-medium text-ink">
                     {vehicle.registrationNumber}
                   </dd>
                 </div>
@@ -171,10 +169,10 @@ export default async function VehicleDetailsPage({
               <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-[#EFEAE0] pt-5 text-sm">
                 {Object.entries(specsObj).map(([key, value]) => (
                   <div key={key} className="flex flex-col sm:flex-row sm:justify-between gap-1">
-                    <dt className="text-xs uppercase tracking-wider text-leaf">
+                    <dt className="text-xs uppercase tracking-wider text-muted">
                       {key.replace(/([A-Z])/g, " $1")}
                     </dt>
-                    <dd className="font-medium text-pine">{String(value)}</dd>
+                    <dd className="font-medium text-ink">{String(value)}</dd>
                   </div>
                 ))}
               </dl>
@@ -184,74 +182,74 @@ export default async function VehicleDetailsPage({
 
         {/* Right: Transparent Pricing Card & Direct CTA */}
         <aside className="lg:col-span-5">
-          <div className="sticky top-24 border border-[#DFD8C8] bg-white p-6 sm:p-8">
+          <div className="sticky top-24 border border-[#DFD8C8] bg-parchment p-6 sm:p-8">
             <p className="eyebrow">
               {categoryLabel} · Full-Car Rental
             </p>
-            <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-semibold text-pine">
+            <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-semibold text-ink">
               {vehicle.name}
             </h1>
 
             <div className="mt-5 flex items-baseline gap-2 border-y border-[#EFEAE0] py-4">
-              <span className="tabular-nums text-3xl font-semibold text-pine">
+              <span className="tabular-nums text-3xl font-semibold text-ink">
                 {formatINRPaise(vehicle.perKmRatePaise)}
               </span>
-              <span className="text-sm text-leaf">per kilometre</span>
+              <span className="text-sm text-muted">per kilometre</span>
             </div>
 
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex justify-between">
-                <dt className="text-leaf">Minimum Daily Charge</dt>
-                <dd className="tabular-nums font-medium text-pine">
+                <dt className="text-muted">Minimum Daily Charge</dt>
+                <dd className="tabular-nums font-medium text-ink">
                   {formatINRPaise(vehicle.dailyRentalRatePaise)} / day
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-leaf">Minimum Rental Duration</dt>
-                <dd className="tabular-nums font-medium text-pine">
+                <dt className="text-muted">Minimum Rental Duration</dt>
+                <dd className="tabular-nums font-medium text-ink">
                   {vehicle.minRentalDays} day(s)
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-leaf">Minimum Daily Kilometres</dt>
-                <dd className="tabular-nums font-medium text-pine">
+                <dt className="text-muted">Minimum Daily Kilometres</dt>
+                <dd className="tabular-nums font-medium text-ink">
                   {vehicle.minDailyKm} km / day
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-leaf">Extra Kilometre Rate</dt>
-                <dd className="tabular-nums font-medium text-pine">
+                <dt className="text-muted">Extra Kilometre Rate</dt>
+                <dd className="tabular-nums font-medium text-ink">
                   {formatINRPaise(vehicle.extraKmRatePaise)} / km
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-leaf">Driver Allowance</dt>
-                <dd className="tabular-nums font-medium text-pine">
+                <dt className="text-muted">Driver Allowance</dt>
+                <dd className="tabular-nums font-medium text-ink">
                   {formatINRPaise(vehicle.driverAllowancePaise)} / day
                 </dd>
               </div>
               {vehicle.securityDepositPaise > 0 && (
                 <div className="flex justify-between">
-                  <dt className="text-leaf">Refundable Security Deposit</dt>
-                  <dd className="tabular-nums font-medium text-pine">
+                  <dt className="text-muted">Refundable Security Deposit</dt>
+                  <dd className="tabular-nums font-medium text-ink">
                     {formatINRPaise(vehicle.securityDepositPaise)}
                   </dd>
                 </div>
               )}
               <div className="flex justify-between">
-                <dt className="text-leaf">Applicable Tax</dt>
-                <dd className="tabular-nums font-medium text-pine">
+                <dt className="text-muted">Applicable Tax</dt>
+                <dd className="tabular-nums font-medium text-ink">
                   {policy.taxRateBps / 100}%
                 </dd>
               </div>
             </dl>
 
-            <div className="mt-6 space-y-3 border-t border-[#EFEAE0] pt-5 text-xs leading-relaxed text-leaf">
+            <div className="mt-6 space-y-3 border-t border-[#EFEAE0] pt-5 text-xs leading-relaxed text-muted">
               <p>
-                <strong className="text-pine">Toll Policy:</strong> {vehicle.tollPolicy}
+                <strong className="text-ink">Toll Policy:</strong> {vehicle.tollPolicy}
               </p>
               <p>
-                <strong className="text-pine">Parking Policy:</strong> {vehicle.parkingPolicy}
+                <strong className="text-ink">Parking Policy:</strong> {vehicle.parkingPolicy}
               </p>
             </div>
 
@@ -259,7 +257,7 @@ export default async function VehicleDetailsPage({
               {vehicle.isAvailable ? (
                 <Link
                   href={`/book?vehicle=${vehicle.slug}`}
-                  className="flex w-full items-center justify-center gap-2 bg-pine py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest"
+                  className="flex w-full items-center justify-center gap-2 bg-ink py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-espresso"
                 >
                   <span>Check Availability & Book</span>
                   <ArrowRightMark className="h-4 w-4" />
@@ -272,7 +270,7 @@ export default async function VehicleDetailsPage({
               )}
               <Link
                 href="/cancellation-policy"
-                className="block text-center text-xs text-jade underline"
+                className="block text-center text-xs text-copper underline"
               >
                 View Cancellation & Refund Policy
               </Link>
@@ -283,34 +281,34 @@ export default async function VehicleDetailsPage({
 
       {/* Vehicle Approved Reviews */}
       <section className="mt-16 border-t border-[#DFD8C8] pt-12">
-        <h2 className="font-editorial text-3xl font-medium text-pine">
+        <h2 className="font-editorial text-3xl font-medium text-ink">
           Verified Reviews for {vehicle.name}
         </h2>
         {vehicle.reviews.length === 0 ? (
-          <p className="mt-3 text-sm text-leaf">
+          <p className="mt-3 text-sm text-muted">
             No approved reviews have been published for this vehicle yet.
           </p>
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             {vehicle.reviews.map((review) => (
-              <article key={review.id} className="border border-[#DFD8C8] bg-white p-5">
+              <article key={review.id} className="border border-[#DFD8C8] bg-parchment p-5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1 text-[#B89352]">
                     {Array.from({ length: 5 }).map((_, idx) => (
                       <StarMark key={idx} className="h-4 w-4" filled={idx < review.rating} />
                     ))}
                   </div>
-                  <span className="tabular-nums text-xs text-leaf">
+                  <span className="tabular-nums text-xs text-muted">
                     {formatDateIST(review.createdAt)}
                   </span>
                 </div>
                 {review.title && (
-                  <h3 className="font-editorial mt-2 text-lg font-semibold text-pine">
+                  <h3 className="font-editorial mt-2 text-lg font-semibold text-ink">
                     {review.title}
                   </h3>
                 )}
-                <p className="mt-2 text-sm text-leaf">{review.comment}</p>
-                <p className="mt-3 text-xs font-medium text-pine">
+                <p className="mt-2 text-sm text-muted">{review.comment}</p>
+                <p className="mt-3 text-xs font-medium text-ink">
                   {review.customer.fullName}
                 </p>
               </article>

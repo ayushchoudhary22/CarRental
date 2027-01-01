@@ -28,16 +28,16 @@ export default async function AdminEditVehiclePage({
     <div className="space-y-6 max-w-5xl">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DFD8C8] pb-4">
         <div>
-          <Link href="/admin/vehicles" className="text-xs font-medium text-[#0E5E6F] underline">
+          <Link href="/admin/vehicles" className="text-xs font-medium text-[#894625] underline">
             ← Back to Vehicles
           </Link>
-          <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-medium text-[#0A1628]">
+          <h1 className="font-editorial mt-2 text-3xl sm:text-4xl font-medium text-[#34261f]">
             Edit {vehicle.name}
           </h1>
         </div>
         <Link
           href={`/fleet/${vehicle.slug}`}
-          className="border border-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0A1628]"
+          className="border border-[#34261f] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#34261f]"
         >
           Preview Public Page
         </Link>

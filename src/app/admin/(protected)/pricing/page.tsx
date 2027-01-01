@@ -30,10 +30,10 @@ export default async function AdminPricingPage() {
   return (
     <div className="space-y-8 max-w-5xl">
       <header className="border-b border-[#DFD8C8] pb-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#894625]">
           Rates, Taxes & Buffers
         </p>
-        <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#0A1628]">
+        <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#34261f]">
           Pricing Rules & Cancellation Policy
         </h1>
       </header>
@@ -53,13 +53,13 @@ export default async function AdminPricingPage() {
         }}
       />
 
-      <section className="border border-[#DFD8C8] bg-white p-6 space-y-4">
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+      <section className="border border-[#DFD8C8] bg-parchment p-6 space-y-4">
+        <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
           Per-Vehicle Rate Matrix
         </h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#DFD8C8] text-[#435063]">
+        <div>
+          <table className="responsive-table w-full text-left text-xs sm:text-sm">
+            <thead className="border-b border-[#DFD8C8] text-[#594e46]">
               <tr>
                 <th className="py-2 pr-4">Vehicle</th>
                 <th className="py-2 pr-4">Per-km</th>
@@ -72,19 +72,19 @@ export default async function AdminPricingPage() {
             <tbody className="divide-y divide-[#EFEAE0]">
               {vehicles.map((v) => (
                 <tr key={v.id}>
-                  <td className="py-2.5 pr-4 font-medium">{v.name}</td>
-                  <td className="py-2.5 pr-4 tabular-nums">{formatINRPaise(v.perKmRatePaise)}</td>
-                  <td className="py-2.5 pr-4 tabular-nums">
+                  <td data-label="Vehicle" className="py-2.5 pr-4 font-medium">{v.name}</td>
+                  <td data-label="Per-km" className="py-2.5 pr-4 tabular-nums">{formatINRPaise(v.perKmRatePaise)}</td>
+                  <td data-label="Daily Min" className="py-2.5 pr-4 tabular-nums">
                     {formatINRPaise(v.dailyRentalRatePaise)}
                   </td>
-                  <td className="py-2.5 pr-4 tabular-nums">{v.minDailyKm} km</td>
-                  <td className="py-2.5 pr-4 tabular-nums">
+                  <td data-label="Min km/day" className="py-2.5 pr-4 tabular-nums">{v.minDailyKm} km</td>
+                  <td data-label="Driver/day" className="py-2.5 pr-4 tabular-nums">
                     {formatINRPaise(v.driverAllowancePaise)}
                   </td>
-                  <td className="py-2.5">
+                  <td data-label="Edit" className="py-2.5">
                     <Link
                       href={`/admin/vehicles/${v.id}/edit`}
-                      className="text-xs text-[#0E5E6F] underline"
+                      className="text-xs text-[#894625] underline"
                     >
                       Edit Rates
                     </Link>

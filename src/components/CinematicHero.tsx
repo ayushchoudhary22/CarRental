@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, CalendarDays, ChevronDown, MapPin, Search } from "lucide-react";
 
 interface HeroProps {
   heroImageUrl: string | null;
@@ -24,22 +23,19 @@ export function CinematicHero({ heroImageUrl, pickupDate, returnDate, today }: H
           <p className="eyebrow">Private car rentals · Jaipur</p>
           <h1>Jaipur, at your<br /><em>own pace.</em></h1>
           <p className="intro">From airport pickups to a road trip across Rajasthan, enjoy a private car with your own driver.</p>
-          <Link href="/fleet" className="explore">Explore our fleet <ArrowRight size={18} /></Link>
+          <Link href="/fleet" className="explore">Explore our fleet</Link>
         </div>
       </div>
       <form className="trip-search" action="/book">
         <label>
-          <MapPin />
           <span>Pickup location</span>
           <select name="location">
             <option>Jaipur City</option>
             <option>Jaipur Airport</option>
             <option>Jaipur Junction</option>
           </select>
-          <ChevronDown className="chevron" />
         </label>
         <label>
-          <CalendarDays />
           <span>Pickup date</span>
           <input type="date" required name="pickup" min={today} value={pickup}
             onChange={({target}) => {
@@ -48,12 +44,11 @@ export function CinematicHero({ heroImageUrl, pickupDate, returnDate, today }: H
             }} />
         </label>
         <label>
-          <CalendarDays />
           <span>Return date</span>
           <input type="date" required name="drop" min={pickup || today} value={drop}
             onChange={({target}) => setDrop(target.value)} />
         </label>
-        <button><Search size={19} />Find a car</button>
+        <button>Find a car</button>
       </form>
     </section>
   );

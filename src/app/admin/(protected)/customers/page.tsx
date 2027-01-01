@@ -26,17 +26,17 @@ export default async function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <header className="border-b border-[#DFD8C8] pb-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#894625]">
           Registered Accounts
         </p>
-        <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#0A1628]">
+        <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#34261f]">
           Customers ({customers.length})
         </h1>
       </header>
 
-      <div className="overflow-x-auto border border-[#DFD8C8] bg-white">
-        <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="border-b border-[#DFD8C8] bg-[#FAF8F4] text-[#435063]">
+      <div className="border border-[#DFD8C8] bg-parchment">
+        <table className="responsive-table w-full text-left text-xs sm:text-sm">
+          <thead className="border-b border-[#DFD8C8] bg-[#FAF8F4] text-[#594e46]">
             <tr>
               <th className="p-3.5">Customer</th>
               <th className="p-3.5">Phone</th>
@@ -47,13 +47,13 @@ export default async function AdminCustomersPage() {
           <tbody className="divide-y divide-[#EFEAE0]">
             {customers.map((c) => (
               <tr key={c.id}>
-                <td className="p-3.5">
-                  <p className="font-semibold text-[#0A1628]">{c.fullName}</p>
-                  <p className="text-xs text-[#435063]">{c.email}</p>
+                <td data-label="Customer" className="p-3.5">
+                  <p className="font-semibold text-[#34261f]">{c.fullName}</p>
+                  <p className="text-xs text-[#594e46]">{c.email}</p>
                 </td>
-                <td className="p-3.5 tabular-nums">{c.phone || "-"}</td>
-                <td className="p-3.5 tabular-nums">{c._count.bookings}</td>
-                <td className="p-3.5 tabular-nums text-xs">{formatDateIST(c.createdAt)}</td>
+                <td data-label="Phone" className="p-3.5 tabular-nums">{c.phone || "-"}</td>
+                <td data-label="Bookings" className="p-3.5 tabular-nums">{c._count.bookings}</td>
+                <td data-label="Joined (IST)" className="p-3.5 tabular-nums text-xs">{formatDateIST(c.createdAt)}</td>
               </tr>
             ))}
           </tbody>

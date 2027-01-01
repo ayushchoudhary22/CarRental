@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUpRight, UserRound } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -26,6 +25,7 @@ const NAV_LINKS = [
 
 export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -38,21 +38,25 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
   async function handleLogout() {
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      setLogoutError(false);
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (!response.ok) throw new Error();
       setMenuOpen(false);
       router.push("/");
       router.refresh();
+    } catch {
+      setLogoutError(true);
     } finally {
       setLoggingOut(false);
     }
   }
 
   return (
-    <header className="masthead sticky top-0 z-40 border-b border-[#DFD8C8] bg-paper/95">
+    <header className="masthead sticky top-0 z-40 border-b border-[#DFD8C8] bg-paper">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3 text-pine focus:outline-none"
+          className="flex items-center gap-3 text-ink focus:outline-none"
           onClick={() => setMenuOpen(false)}
         >
           {logoUrl ? (
@@ -66,7 +70,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
             <span className="font-editorial block text-xl sm:text-2xl font-semibold tracking-tight">
               {companyName}
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.2em] text-jade">
+            <span className="block text-[10px] uppercase tracking-[0.2em] text-copper">
               Jaipur · Rajasthan
             </span>
           </div>
@@ -80,10 +84,10 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                 key={item.href}
                 aria-current={active ? "page" : undefined}
                 href={item.href}
-                className={`text-sm tracking-wide transition-colors ${
+                className={`text-sm tracking-wide ${
                   active
-                    ? "text-jade font-semibold"
-                    : "text-pine hover:text-jade"
+                    ? "text-copper font-semibold"
+                    : "text-ink hover:text-copper"
                 }`}
               >
                 {item.label}
@@ -98,20 +102,20 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
               <Link href="/book" className="reserve">Book a car</Link>
               <Link
                 href="/bookings"
-                className="text-sm font-medium text-pine hover:text-jade"
+                className="text-sm font-medium text-ink hover:text-copper"
               >
                 My Bookings
               </Link>
               <Link
                 href="/profile"
-                className="text-sm text-leaf hover:text-pine"
+                className="text-sm text-muted hover:text-ink"
               >
                 {user.fullName.split(" ")[0]}
               </Link>
               {user.role === "ADMIN" && (
                 <Link
                   href="/admin/dashboard"
-                  className="border border-jade px-3 py-1.5 text-xs font-medium text-jade hover:bg-jade hover:text-paper"
+                  className="border border-copper px-3 py-1.5 text-xs font-medium text-copper hover:bg-copper hover:text-paper"
                 >
                   Admin
                 </Link>
@@ -120,7 +124,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                 type="button"
                 disabled={loggingOut}
                 onClick={handleLogout}
-                className="border border-[#DFD8C8] px-3 py-1.5 text-xs font-medium text-leaf hover:border-pine hover:text-pine"
+                className="border border-[#DFD8C8] px-3 py-1.5 text-xs font-medium text-muted hover:border-ink hover:text-ink"
               >
                 Sign Out
               </button>
@@ -129,15 +133,15 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
             <>
               <Link
                 href="/login"
-                className="text-sm font-medium text-pine hover:text-jade"
+                className="text-sm font-medium text-ink hover:text-copper"
               >
-                <UserRound size={17} /> Sign In
+                Sign In
               </Link>
               <Link
                 href="/book"
                 className="reserve"
               >
-                Book a car <ArrowUpRight size={17} />
+                Book a car
               </Link>
             </>
           )}
@@ -145,7 +149,8 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
 
         <button
           type="button"
-          className="lg:hidden p-2 text-pine"
+          className="lg:hidden p-2 text-ink"
+          aria-controls="site-menu"
           aria-expanded={menuOpen}
           aria-label="Toggle navigation menu"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -155,14 +160,14 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#DFD8C8] bg-paper px-4 py-5 lg:hidden">
+        <div id="site-menu" className="max-h-[75dvh] overflow-y-auto border-t border-[#DFD8C8] bg-paper px-4 py-5 lg:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-1.5 text-base font-medium text-pine border-b border-[#EFEAE0]"
+                className="py-1.5 text-base font-medium text-ink border-b border-[#EFEAE0]"
               >
                 {item.label}
               </Link>
@@ -173,14 +178,14 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                 <Link
                   href="/bookings"
                   onClick={() => setMenuOpen(false)}
-                  className="py-1.5 text-base font-medium text-jade border-b border-[#EFEAE0]"
+                  className="py-1.5 text-base font-medium text-copper border-b border-[#EFEAE0]"
                 >
                   My Bookings
                 </Link>
                 <Link
                   href="/profile"
                   onClick={() => setMenuOpen(false)}
-                  className="py-1.5 text-base text-pine border-b border-[#EFEAE0]"
+                  className="py-1.5 text-base text-ink border-b border-[#EFEAE0]"
                 >
                   Profile ({user.fullName})
                 </Link>
@@ -188,7 +193,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                   <Link
                     href="/admin/dashboard"
                     onClick={() => setMenuOpen(false)}
-                    className="py-1.5 text-base font-medium text-jade border-b border-[#EFEAE0]"
+                    className="py-1.5 text-base font-medium text-copper border-b border-[#EFEAE0]"
                   >
                     Admin Dashboard
                   </Link>
@@ -197,7 +202,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                   type="button"
                   onClick={handleLogout}
                   disabled={loggingOut}
-                  className="mt-2 w-full border border-pine py-2.5 text-sm font-medium text-pine"
+                  className="mt-2 w-full border border-ink py-2.5 text-sm font-medium text-ink"
                 >
                   Sign Out
                 </button>
@@ -207,14 +212,14 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="border border-pine py-2.5 text-center text-sm font-medium text-pine"
+                  className="border border-ink py-2.5 text-center text-sm font-medium text-ink"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/book"
                   onClick={() => setMenuOpen(false)}
-                  className="bg-pine py-2.5 text-center text-sm font-medium text-paper"
+                  className="bg-ink py-2.5 text-center text-sm font-medium text-paper"
                 >
                   Book Now
                 </Link>
@@ -223,6 +228,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
           </nav>
         </div>
       )}
+      {logoutError && <p role="alert" className="p-2 text-center">Sign out failed. Please try again.</p>}
     </header>
   );
 }

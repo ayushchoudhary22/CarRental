@@ -30,7 +30,7 @@ export function AdminReviewActions({
         type="button"
         disabled={busy || currentStatus === "APPROVED"}
         onClick={() => moderate("APPROVED")}
-        className="bg-[#0E5E6F] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4] disabled:opacity-40"
+        className="bg-[#894625] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4] disabled:opacity-40"
       >
         Approve
       </button>

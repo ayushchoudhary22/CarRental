@@ -223,18 +223,18 @@ export function AdminVehicleForm({
         </p>
       )}
       {message && (
-        <p className="border border-[#0E5E6F] bg-[#F2EDE3] p-3 text-xs text-[#0E5E6F]">
+        <p className="border border-[#894625] bg-[#F2EDE3] p-3 text-xs text-[#894625]">
           {message}
         </p>
       )}
 
       {mode === "edit" && form.id && (
-        <section className="border border-[#DFD8C8] bg-white p-6 space-y-5">
+        <section className="border border-[#DFD8C8] bg-parchment p-6 space-y-5">
           <div>
-            <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
               Genuine Vehicle Photographs
             </h2>
-            <p className="mt-1 text-xs text-[#435063]">
+            <p className="mt-1 text-xs text-[#594e46]">
               Upload actual photographs of this car (JPEG, PNG, or WebP up to 5 MB). EXIF metadata is
               stripped automatically and images are optimized to WebP.
             </p>
@@ -242,12 +242,12 @@ export function AdminVehicleForm({
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="space-y-3 border border-[#EFEAE0] p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#894625]">
                 Main Showcase Photo
               </p>
               {form.mainImageUrl ? (
                 <div className="space-y-2">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A1628]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#34261f]">
                     <Image
                       src={form.mainImageUrl}
                       alt={form.mainImageAlt || form.name}
@@ -265,7 +265,7 @@ export function AdminVehicleForm({
                   </button>
                 </div>
               ) : (
-                <p className="text-xs text-[#435063]">No main photograph uploaded yet.</p>
+                <p className="text-xs text-[#594e46]">No main photograph uploaded yet.</p>
               )}
 
               <input
@@ -275,7 +275,7 @@ export function AdminVehicleForm({
                 onChange={(e) => setPhotoAlt(e.target.value)}
                 className="w-full border border-[#CFC6B4] px-3 py-2 text-xs"
               />
-              <label className="inline-block cursor-pointer bg-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]">
+              <label className="inline-block cursor-pointer bg-[#34261f] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]">
                 {uploading ? "Uploading..." : "Upload Main Photo"}
                 <input
                   type="file"
@@ -288,13 +288,13 @@ export function AdminVehicleForm({
             </div>
 
             <div className="space-y-3 border border-[#EFEAE0] p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0E5E6F]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#894625]">
                 Interior & Angle Gallery ({form.images?.length || 0})
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {form.images?.map((img) => (
                   <div key={img.id} className="space-y-1">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A1628]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#34261f]">
                       <Image
                         src={img.url}
                         alt={img.altText}
@@ -313,7 +313,7 @@ export function AdminVehicleForm({
                   </div>
                 ))}
               </div>
-              <label className="inline-block cursor-pointer border border-[#0A1628] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0A1628]">
+              <label className="inline-block cursor-pointer border border-[#34261f] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#34261f]">
                 {uploading ? "Uploading..." : "Add Gallery Photo"}
                 <input
                   type="file"
@@ -328,14 +328,14 @@ export function AdminVehicleForm({
         </section>
       )}
 
-      <form onSubmit={handleSave} className="border border-[#DFD8C8] bg-white p-6 sm:p-8 space-y-6">
-        <h2 className="font-editorial text-2xl font-semibold text-[#0A1628]">
+      <form onSubmit={handleSave} className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
+        <h2 className="font-editorial text-2xl font-semibold text-[#34261f]">
           Specifications & Fleet Pricing (INR)
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Vehicle Name
             </label>
             <input
@@ -346,7 +346,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Company / Brand
             </label>
             <input
@@ -357,7 +357,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Model
             </label>
             <input
@@ -371,7 +371,7 @@ export function AdminVehicleForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Year
             </label>
             <input
@@ -385,7 +385,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Registration No. (Private)
             </label>
             <input
@@ -398,7 +398,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Category
             </label>
             <select
@@ -419,7 +419,7 @@ export function AdminVehicleForm({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Transmission
             </label>
             <select
@@ -440,7 +440,7 @@ export function AdminVehicleForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Fuel Type
             </label>
             <select
@@ -461,7 +461,7 @@ export function AdminVehicleForm({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Seating Capacity
             </label>
             <input
@@ -475,7 +475,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Luggage (Suitcases)
             </label>
             <input
@@ -489,7 +489,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Luggage Note
             </label>
             <input
@@ -501,7 +501,7 @@ export function AdminVehicleForm({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Vehicle Description
           </label>
           <textarea
@@ -515,7 +515,7 @@ export function AdminVehicleForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-4 border-t border-[#EFEAE0] pt-5">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Per-km Rate (₹)
             </label>
             <input
@@ -528,7 +528,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Daily Minimum Rate (₹)
             </label>
             <input
@@ -542,7 +542,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Min Rental Days
             </label>
             <input
@@ -555,7 +555,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Min Daily km
             </label>
             <input
@@ -571,7 +571,7 @@ export function AdminVehicleForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Extra km Rate (₹)
             </label>
             <input
@@ -584,7 +584,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Driver Allowance / Day (₹)
             </label>
             <input
@@ -598,7 +598,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Security Deposit (₹)
             </label>
             <input
@@ -615,7 +615,7 @@ export function AdminVehicleForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Toll Policy
             </label>
             <input
@@ -626,7 +626,7 @@ export function AdminVehicleForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
               Parking Policy
             </label>
             <input
@@ -685,7 +685,7 @@ export function AdminVehicleForm({
           <button
             type="submit"
             disabled={saving}
-            className="bg-[#0A1628] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4] hover:bg-[#132540]"
+            className="bg-[#34261f] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4] hover:bg-[#261a13]"
           >
             {saving ? "Saving..." : mode === "create" ? "Create Vehicle" : "Save Vehicle Changes"}
           </button>

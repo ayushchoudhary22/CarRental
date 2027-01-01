@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCompanySettings } from "@/lib/settings";
+import { getPublicSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Privacy Policy (India DPDP Notice)",
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PrivacyPolicyPage() {
-  const settings = await getCompanySettings();
+  const settings = await getPublicSettings();
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-8">
@@ -16,24 +16,17 @@ export default async function PrivacyPolicyPage() {
         <p className="eyebrow">
           Legal & Data Protection
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-ink">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-xs text-leaf">
+        <p className="mt-2 text-xs text-muted">
           Operated by {settings.companyName} · {settings.city}, {settings.state}, India
         </p>
       </header>
 
-      <div className="border border-[#B45309] bg-[#FEF3C7]/40 p-4 text-xs sm:text-sm leading-relaxed text-[#78350F]">
-        <strong>Legal Review Notice:</strong> This privacy notice is structured to account for
-        applicable Indian privacy legislation, including the Digital Personal Data Protection Act,
-        2023 and applicable rules and commencement provisions. It must be reviewed and customized
-        with verified business details by a qualified Indian legal professional prior to commercial
-        launch.
-      </div>
 
-      <section className="space-y-3 text-sm leading-relaxed text-leaf">
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+      <section className="space-y-3 text-sm leading-relaxed text-muted">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           1. Data Fiduciary Identity & Contact
         </h2>
         <p>
@@ -41,15 +34,15 @@ export default async function PrivacyPolicyPage() {
           {settings.officeAddress}. Privacy inquiries, correction requests, or grievances may be
           directed to our designated Grievance Contact:{" "}
           <strong>{settings.grievanceOfficerName}</strong> (
-          <a href={`mailto:${settings.grievanceOfficerEmail}`} className="underline text-jade">
+          {settings.grievanceOfficerEmail ? (<a href={`mailto:${settings.grievanceOfficerEmail}`} className="underline text-copper">
             {settings.grievanceOfficerEmail}
-          </a>
+          </a>) : <a href="/contact" className="underline">our contact form</a>}
           ).
         </p>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-leaf">
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+      <section className="space-y-3 text-sm leading-relaxed text-muted">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           2. Personal Data We Collect
         </h2>
         <p>We restrict collection strictly to information necessary for full-car rental fulfilment:</p>
@@ -71,8 +64,8 @@ export default async function PrivacyPolicyPage() {
         </ul>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-leaf">
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+      <section className="space-y-3 text-sm leading-relaxed text-muted">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           3. Purpose of Processing
         </h2>
         <p>
@@ -83,8 +76,8 @@ export default async function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-leaf">
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+      <section className="space-y-3 text-sm leading-relaxed text-muted">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           4. Razorpay & Third-Party Disclosures
         </h2>
         <p>
@@ -97,8 +90,8 @@ export default async function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-leaf">
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+      <section className="space-y-3 text-sm leading-relaxed text-muted">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           5. Retention & Security Safeguards
         </h2>
         <p>
@@ -109,8 +102,8 @@ export default async function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-leaf">
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+      <section className="space-y-3 text-sm leading-relaxed text-muted">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           6. Your Rights & Consent Withdrawal
         </h2>
         <p>
@@ -118,9 +111,9 @@ export default async function PrivacyPolicyPage() {
           commencement, you may request access to a summary of your personal data, correction or
           updating of inaccurate profile details, erasure of non-mandatory account data where no
           statutory retention obligation applies, and withdrawal of optional cookie consent. Write to{" "}
-          <a href={`mailto:${settings.grievanceOfficerEmail}`} className="underline text-jade">
+          {settings.grievanceOfficerEmail ? (<a href={`mailto:${settings.grievanceOfficerEmail}`} className="underline text-copper">
             {settings.grievanceOfficerEmail}
-          </a>{" "}
+          </a>) : <a href="/contact" className="underline">our contact form</a>}{" "}
           for assistance.
         </p>
       </section>

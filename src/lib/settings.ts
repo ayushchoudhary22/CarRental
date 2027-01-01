@@ -62,3 +62,22 @@ export async function getDefaultRentalPolicy() {
     },
   });
 }
+
+// Keep setup values editable in the console without publishing them to customers.
+export async function getPublicSettings() {
+  const settings = await getCompanySettings();
+  const email = (value: string) => value.endsWith(".example") ? "" : value;
+  const phone = (value: string) => value.replace(/\D/g, "") === "911410000000" ? "" : value;
+  return {
+    ...settings,
+    phone: phone(settings.phone),
+    whatsappNumber: phone(settings.whatsappNumber),
+    email: email(settings.email),
+    supportEmail: email(settings.supportEmail),
+    grievanceOfficerEmail: email(settings.grievanceOfficerEmail),
+    grievanceOfficerName: settings.grievanceOfficerName.startsWith("[Editable")
+      ? "Privacy team" : settings.grievanceOfficerName,
+    officeAddress: settings.officeAddress.startsWith("[Editable")
+      ? [settings.city, settings.state].join(", ") : settings.officeAddress,
+  };
+}

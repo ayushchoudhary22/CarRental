@@ -37,14 +37,14 @@ export function AdminSetupForm() {
   }
 
   return (
-    <div className="border border-[#DFD8C8] bg-white p-7 sm:p-9">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E5E6F]">
+    <div className="border border-[#DFD8C8] bg-parchment p-7 sm:p-9">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#894625]">
         One-Time Initialization
       </p>
-      <h1 className="font-editorial mt-2 text-3xl font-semibold text-[#0A1628]">
+      <h1 className="font-editorial mt-2 text-3xl font-semibold text-[#34261f]">
         Create Initial Administrator
       </h1>
-      <p className="mt-2 text-xs leading-relaxed text-[#435063]">
+      <p className="mt-2 text-xs leading-relaxed text-[#594e46]">
         Enter the server <code>ADMIN_BOOTSTRAP_TOKEN</code> from your environment configuration.
         This page locks permanently as soon as the first administrator is created.
       </p>
@@ -57,7 +57,7 @@ export function AdminSetupForm() {
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
-          <label htmlFor="bs-token" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="bs-token" className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             ADMIN_BOOTSTRAP_TOKEN
           </label>
           <input
@@ -66,11 +66,11 @@ export function AdminSetupForm() {
             required
             value={bootstrapToken}
             onChange={(e) => setBootstrapToken(e.target.value)}
-            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628]"
+            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#34261f]"
           />
         </div>
         <div>
-          <label htmlFor="adm-name" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="adm-name" className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Administrator Full Name
           </label>
           <input
@@ -78,11 +78,11 @@ export function AdminSetupForm() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628]"
+            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#34261f]"
           />
         </div>
         <div>
-          <label htmlFor="adm-email" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="adm-email" className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Administrator Email
           </label>
           <input
@@ -91,11 +91,11 @@ export function AdminSetupForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628]"
+            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#34261f]"
           />
         </div>
         <div>
-          <label htmlFor="adm-pw" className="block text-xs font-semibold uppercase tracking-wider text-[#435063] mb-1">
+          <label htmlFor="adm-pw" className="block text-xs font-semibold uppercase tracking-wider text-[#594e46] mb-1">
             Strong Password (min 12 chars, upper/lower/digit/symbol)
           </label>
           <input
@@ -105,13 +105,13 @@ export function AdminSetupForm() {
             minLength={12}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#0A1628]"
+            className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-[#34261f]"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#0A1628] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]"
+          className="w-full bg-[#34261f] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]"
         >
           {loading ? "Initializing..." : "Create Administrator & Lock Setup"}
         </button>

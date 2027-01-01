@@ -5,7 +5,7 @@ import { formatDateIST } from "@/lib/format";
 import { StarMark } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Customer Reviews | YatraMarg Travels",
+  title: "Customer Reviews",
   description:
     "Verified customer reviews moderated by YatraMarg Travels Jaipur after completed car rental journeys.",
 };
@@ -19,24 +19,24 @@ export default async function ReviewsPage() {
         <p className="eyebrow">
           Verified Passenger Feedback
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-ink">
           Customer Reviews
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-leaf">
+        <p className="mt-2 max-w-2xl text-sm text-muted">
           Reviews can only be submitted by authenticated customers after their booking is marked
           completed, and appear here once approved by our team.
         </p>
       </header>
 
       {reviews.length === 0 ? (
-        <div className="mt-10 border border-[#DFD8C8] bg-white p-10 text-center space-y-3">
-          <p className="font-editorial text-2xl text-pine">No Published Reviews Yet</p>
-          <p className="text-sm text-leaf">
+        <div className="mt-10 border border-[#DFD8C8] bg-parchment p-10 text-center space-y-3">
+          <p className="font-editorial text-2xl text-ink">No Published Reviews Yet</p>
+          <p className="text-sm text-muted">
             Completed journeys can be rated directly from your My Bookings dashboard.
           </p>
           <Link
             href="/bookings"
-            className="inline-block bg-pine px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-paper"
+            className="inline-block bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-paper"
           >
             Go to My Bookings
           </Link>
@@ -44,26 +44,26 @@ export default async function ReviewsPage() {
       ) : (
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {reviews.map((review) => (
-            <article key={review.id} className="border border-[#DFD8C8] bg-white p-6">
+            <article key={review.id} className="border border-[#DFD8C8] bg-parchment p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1 text-[#B89352]">
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <StarMark key={idx} className="h-4 w-4" filled={idx < review.rating} />
                   ))}
                 </div>
-                <span className="tabular-nums text-xs text-leaf">
+                <span className="tabular-nums text-xs text-muted">
                   {formatDateIST(review.createdAt)}
                 </span>
               </div>
               {review.title && (
-                <h2 className="font-editorial mt-3 text-xl font-semibold text-pine">
+                <h2 className="font-editorial mt-3 text-xl font-semibold text-ink">
                   {review.title}
                 </h2>
               )}
-              <p className="mt-2 text-sm leading-relaxed text-leaf">{review.comment}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{review.comment}</p>
               <div className="mt-4 flex items-center justify-between border-t border-[#EFEAE0] pt-3 text-xs">
-                <span className="font-medium text-pine">{review.customer.fullName}</span>
-                <Link href={`/fleet/${review.vehicle.slug}`} className="text-jade underline">
+                <span className="font-medium text-ink">{review.customer.fullName}</span>
+                <Link href={`/fleet/${review.vehicle.slug}`} className="text-copper underline">
                   {review.vehicle.name}
                 </Link>
               </div>

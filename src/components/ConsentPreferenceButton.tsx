@@ -19,13 +19,15 @@ export function ConsentPreferenceControls() {
           policyVersion: "2026-v1",
         }),
       });
-      if (res.ok) {
-        setSaved(
-          analyticsAccepted
-            ? "Preference saved: Essential + Optional Analytics accepted."
-            : "Preference saved: Essential cookies only."
-        );
-      }
+      if (!res.ok) throw new Error();
+      window.dispatchEvent(new Event("consent-saved"));
+      setSaved(
+        analyticsAccepted
+          ? "Preference saved: Essential + Optional Analytics accepted."
+          : "Preference saved: Essential cookies only."
+      );
+    } catch {
+      setSaved("Could not save preferences. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -33,14 +35,14 @@ export function ConsentPreferenceControls() {
 
   return (
     <div className="border border-[#DFD8C8] bg-sand p-5 space-y-3">
-      <p className="text-sm font-semibold text-pine">Update Cookie Consent Preference</p>
-      {saved && <p className="text-xs font-medium text-jade">{saved}</p>}
+      <p className="text-sm font-semibold text-ink">Update Cookie Consent Preference</p>
+      {saved && <p role="status" className="text-xs font-medium text-copper">{saved}</p>}
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
           disabled={busy}
           onClick={() => updateConsent(false)}
-          className="border border-pine bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-pine"
+          className="border border-ink bg-parchment px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink"
         >
           Essential Only
         </button>
@@ -48,7 +50,7 @@ export function ConsentPreferenceControls() {
           type="button"
           disabled={busy}
           onClick={() => updateConsent(true)}
-          className="bg-pine px-4 py-2 text-xs font-semibold uppercase tracking-wider text-paper"
+          className="bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-wider text-paper"
         >
           Accept Essential & Analytics
         </button>

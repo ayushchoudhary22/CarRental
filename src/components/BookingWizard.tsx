@@ -278,7 +278,7 @@ export function BookingWizard({
   return (
     <div className="space-y-8">
       {/* Compact Accessible Progress Bar */}
-      <nav aria-label="Booking Steps" className="border border-[#DFD8C8] bg-white p-3 sm:p-4">
+      <nav aria-label="Booking Steps" className="border border-[#DFD8C8] bg-parchment p-3 sm:p-4">
         <ol className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {stepsMeta.map((s) => {
             const active = step === s.num;
@@ -288,16 +288,16 @@ export function BookingWizard({
                 key={s.num}
                 className={`border px-2.5 py-2 text-center text-xs ${
                   active
-                    ? "border-pine bg-pine text-paper font-semibold"
+                    ? "border-ink bg-ink text-paper font-semibold"
                     : completed
-                      ? "border-jade bg-sand text-jade font-medium"
-                      : "border-[#EFEAE0] text-leaf"
+                      ? "border-copper bg-sand text-copper font-medium"
+                      : "border-[#EFEAE0] text-muted"
                 }`}
               >
                 <span className="block text-[10px] uppercase tracking-wider opacity-80">
                   Step {s.num}
                 </span>
-                <span className="block truncate">{s.title}</span>
+                <span className="block">{s.title}</span>
               </li>
             );
           })}
@@ -309,31 +309,31 @@ export function BookingWizard({
         <section className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-pine">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
                 Step 1 · Select Your Car
               </h2>
-              <p className="mt-1 text-sm text-leaf">
+              <p className="mt-1 text-sm text-muted">
                 Choose one of our private full-car rentals operating from Jaipur.
               </p>
             </div>
             <button
               type="button"
-              disabled={!selectedVehicle}
+              disabled={!selectedVehicle?.isAvailable}
               onClick={() => setStep(2)}
-              className="bg-pine px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-forest disabled:opacity-50"
+              className="bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-espresso disabled:opacity-50"
             >
-              Continue to Journey Details
+              {selectedVehicle?.isAvailable ? "Continue to Journey Details" : "No cars available"}
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {vehicles.map((v) => {
               const isSelected = v.id === selectedVehicleId;
               return (
                 <div
                   key={v.id}
-                  className={`border bg-white transition-colors ${
-                    isSelected ? "border-pine ring-1 ring-pine" : "border-[#DFD8C8]"
+                  className={`border bg-parchment ${
+                    isSelected ? "border-ink ring-1 ring-ink" : "border-[#DFD8C8]"
                   }`}
                 >
                   <VehicleVisual
@@ -348,18 +348,18 @@ export function BookingWizard({
                   <div className="p-5 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-[11px] uppercase tracking-wider text-jade font-semibold">
+                        <p className="text-[11px] uppercase tracking-wider text-copper font-semibold">
                           {v.brand} · {v.manufacturingYear}
                         </p>
-                        <h3 className="font-editorial text-xl font-semibold text-pine">
+                        <h3 className="font-editorial text-xl font-semibold text-ink">
                           {v.name}
                         </h3>
                       </div>
-                      <span className="tabular-nums text-sm font-semibold text-pine">
+                      <span className="tabular-nums text-sm font-semibold text-ink">
                         {formatINRPaise(v.perKmRatePaise)}/km
                       </span>
                     </div>
-                    <p className="text-xs text-leaf">
+                    <p className="text-xs text-muted">
                       {v.seatingCapacity} Seats · {v.luggageCapacity} Suitcases ·{" "}
                       {v.hasAc ? "AC" : "Non-AC"} · Min {v.minDailyKm} km/day
                     </p>
@@ -375,8 +375,8 @@ export function BookingWizard({
                         !v.isAvailable
                           ? "border border-[#CFC6B4] text-[#9CA3AF] cursor-not-allowed"
                           : isSelected
-                            ? "bg-jade text-paper"
-                            : "bg-pine text-paper hover:bg-forest"
+                            ? "bg-copper text-paper"
+                            : "bg-ink text-paper hover:bg-espresso"
                       }`}
                     >
                       {!v.isAvailable
@@ -401,21 +401,21 @@ export function BookingWizard({
               e.preventDefault();
               runAvailabilityCheck();
             }}
-            className="lg:col-span-8 space-y-5 border border-[#DFD8C8] bg-white p-6 sm:p-8"
+            className="lg:col-span-8 space-y-5 border border-[#DFD8C8] bg-parchment p-6 sm:p-8"
           >
             <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-4">
               <div>
-                <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-pine">
+                <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
                   Step 2 · Journey Schedule & Route
                 </h2>
-                <p className="text-xs text-leaf mt-1">
+                <p className="text-xs text-muted mt-1">
                   All dates and pickup/return times are evaluated in IST (Asia/Kolkata).
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="text-xs font-medium text-jade underline"
+                className="text-xs font-medium text-copper underline"
               >
                 Change Car
               </button>
@@ -429,7 +429,7 @@ export function BookingWizard({
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="pickupLocation" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="pickupLocation" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Pickup Location (Jaipur)
                 </label>
                 <input
@@ -440,13 +440,12 @@ export function BookingWizard({
                     setPickupLocation(e.target.value);
                     resetAvailabilityAndKey();
                   }}
-                  placeholder="e.g. Jaipur Airport Terminal 2 / MI Road Hotel"
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
 
               <div>
-                <label htmlFor="destination" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="destination" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Destination / Route
                 </label>
                 <input
@@ -457,15 +456,14 @@ export function BookingWizard({
                     setDestination(e.target.value);
                     resetAvailabilityAndKey();
                   }}
-                  placeholder="e.g. Udaipur / Jodhpur / Jaipur Local"
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="pickupDate" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="pickupDate" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Pickup Date (IST)
                 </label>
                 <input
@@ -477,11 +475,11 @@ export function BookingWizard({
                     setPickupDate(e.target.value);
                     resetAvailabilityAndKey();
                   }}
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
               <div>
-                <label htmlFor="pickupTime" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="pickupTime" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Pickup Time (IST)
                 </label>
                 <input
@@ -493,14 +491,14 @@ export function BookingWizard({
                     setPickupTime(e.target.value);
                     resetAvailabilityAndKey();
                   }}
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="returnDate" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="returnDate" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Return Date (IST)
                 </label>
                 <input
@@ -512,11 +510,11 @@ export function BookingWizard({
                     setReturnDate(e.target.value);
                     resetAvailabilityAndKey();
                   }}
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
               <div>
-                <label htmlFor="returnTime" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="returnTime" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Return Time (IST)
                 </label>
                 <input
@@ -528,13 +526,13 @@ export function BookingWizard({
                     setReturnTime(e.target.value);
                     resetAvailabilityAndKey();
                   }}
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="estimatedKm" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+              <label htmlFor="estimatedKm" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                 Estimated Total Distance (Kilometres)
               </label>
               <input
@@ -548,9 +546,9 @@ export function BookingWizard({
                   setEstimatedKm(e.target.value);
                   resetAvailabilityAndKey();
                 }}
-                className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm tabular-nums text-pine"
+                className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm tabular-nums text-ink"
               />
-              <p className="mt-1 text-xs text-leaf">
+              <p className="mt-1 text-xs text-muted">
                 Minimum daily billing for {selectedVehicle.name}: {selectedVehicle.minDailyKm}{" "}
                 km/day. Actual odometer reading is reconciled at journey completion.
               </p>
@@ -560,14 +558,14 @@ export function BookingWizard({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="border border-pine px-5 py-3 text-xs font-semibold uppercase tracking-wider text-pine"
+                className="border border-ink px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink"
               >
                 Back
               </button>
               <button
                 type="submit"
                 disabled={checkingAvail}
-                className="flex-1 bg-pine py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest disabled:opacity-50"
+                className="flex-1 bg-ink py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-espresso disabled:opacity-50"
               >
                 {checkingAvail ? "Checking Availability..." : "Check Availability & Quote"}
               </button>
@@ -575,29 +573,29 @@ export function BookingWizard({
           </form>
 
           <aside className="lg:col-span-4 border border-[#DFD8C8] bg-sand p-6 space-y-4 h-fit">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-jade">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-copper">
               Selected Vehicle
             </p>
-            <h3 className="font-editorial text-2xl font-semibold text-pine">
+            <h3 className="font-editorial text-2xl font-semibold text-ink">
               {selectedVehicle.name}
             </h3>
-            <dl className="space-y-2 text-xs text-leaf border-t border-[#DFD8C8] pt-3">
+            <dl className="space-y-2 text-xs text-muted border-t border-[#DFD8C8] pt-3">
               <div className="flex justify-between">
                 <dt>Per-km Rate</dt>
-                <dd className="tabular-nums font-semibold text-pine">
+                <dd className="tabular-nums font-semibold text-ink">
                   {formatINRPaise(selectedVehicle.perKmRatePaise)}/km
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt>Daily Minimum</dt>
-                <dd className="tabular-nums font-semibold text-pine">
+                <dd className="tabular-nums font-semibold text-ink">
                   {formatINRPaise(selectedVehicle.dailyRentalRatePaise)} ({selectedVehicle.minDailyKm}{" "}
                   km)
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt>Driver Allowance</dt>
-                <dd className="tabular-nums font-semibold text-pine">
+                <dd className="tabular-nums font-semibold text-ink">
                   {formatINRPaise(selectedVehicle.driverAllowancePaise)}/day
                 </dd>
               </div>
@@ -608,15 +606,15 @@ export function BookingWizard({
 
       {/* STEP 3: AVAILABILITY CHECK & ALTERNATIVES */}
       {step === 3 && availResult && selectedVehicle && (
-        <section className="border border-[#DFD8C8] bg-white p-6 sm:p-8 space-y-6">
+        <section className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE0] pb-4">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-pine">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
               Step 3 · Availability Check
             </h2>
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="text-xs font-medium text-jade underline"
+              className="text-xs font-medium text-copper underline"
             >
               Edit Journey Dates
             </button>
@@ -624,16 +622,16 @@ export function BookingWizard({
 
           {availResult.available && availResult.pricing ? (
             <div className="space-y-6">
-              <div className="border border-jade bg-sand p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-jade">
+              <div className="border border-copper bg-sand p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-copper">
                   Vehicle Confirmed Available
                 </p>
-                <p className="font-editorial mt-1 text-2xl text-pine">
+                <p className="font-editorial mt-1 text-2xl text-ink">
                   {selectedVehicle.name} is open for your schedule
                 </p>
-                <p className="mt-2 text-sm text-leaf">
+                <p className="mt-2 text-sm text-muted">
                   Estimated Total Fare:{" "}
-                  <strong className="tabular-nums text-pine">
+                  <strong className="tabular-nums text-ink">
                     {formatINRPaise(availResult.pricing.totalEstimatedPaise)}
                   </strong>{" "}
                   ({availResult.pricing.billedDays} day(s) · {availResult.pricing.chargeableKm}{" "}
@@ -645,14 +643,14 @@ export function BookingWizard({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="border border-pine px-5 py-3 text-xs font-semibold uppercase tracking-wider text-pine"
+                  className="border border-ink px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="bg-pine px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest"
+                  className="bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-espresso"
                 >
                   Continue to Passenger Details
                 </button>
@@ -669,20 +667,20 @@ export function BookingWizard({
 
               {availResult.alternativeCars && availResult.alternativeCars.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="font-editorial text-2xl text-pine">
+                  <h3 className="font-editorial text-2xl text-ink">
                     Available Alternative Cars for the Exact Same Dates
                   </h3>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {availResult.alternativeCars.map((alt) => (
                       <div key={alt.id} className="border border-[#DFD8C8] p-4 space-y-2">
-                        <p className="font-editorial text-xl font-semibold text-pine">
+                        <p className="font-editorial text-xl font-semibold text-ink">
                           {alt.name}
                         </p>
-                        <p className="text-xs text-leaf">
+                        <p className="text-xs text-muted">
                           {alt.seatingCapacity} Seats · {alt.luggageCapacity} Suitcases ·{" "}
                           {formatINRPaise(alt.perKmRatePaise)}/km
                         </p>
-                        <p className="tabular-nums text-sm font-semibold text-jade">
+                        <p className="tabular-nums text-sm font-semibold text-copper">
                           Est. Total: {formatINRPaise(alt.totalEstimatedPaise)}
                         </p>
                         <button
@@ -692,7 +690,7 @@ export function BookingWizard({
                             resetAvailabilityAndKey();
                             runAvailabilityCheck(alt.id);
                           }}
-                          className="w-full bg-pine py-2 text-xs font-semibold uppercase tracking-wider text-paper"
+                          className="w-full bg-ink py-2 text-xs font-semibold uppercase tracking-wider text-paper"
                         >
                           Switch to {alt.name}
                         </button>
@@ -704,7 +702,7 @@ export function BookingWizard({
 
               {availResult.alternativeSlots && availResult.alternativeSlots.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="font-editorial text-2xl text-pine">
+                  <h3 className="font-editorial text-2xl text-ink">
                     Nearby Open Dates for {selectedVehicle.name}
                   </h3>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -713,8 +711,8 @@ export function BookingWizard({
                         key={idx}
                         className="border border-[#DFD8C8] p-4 flex items-center justify-between gap-3"
                       >
-                        <div className="text-xs text-leaf">
-                          <p className="font-semibold text-pine">
+                        <div className="text-xs text-muted">
+                          <p className="font-semibold text-ink">
                             Pickup: {formatDateTimeIST(slot.pickupAt)}
                           </p>
                           <p>Return: {formatDateTimeIST(slot.returnAt)}</p>
@@ -735,7 +733,7 @@ export function BookingWizard({
                             setReturnDate(fmt(rDate));
                             setStep(2);
                           }}
-                          className="border border-pine px-3 py-2 text-xs font-semibold uppercase tracking-wider text-pine"
+                          className="border border-ink px-3 py-2 text-xs font-semibold uppercase tracking-wider text-ink"
                         >
                           Use Slot
                         </button>
@@ -751,12 +749,12 @@ export function BookingWizard({
 
       {/* STEP 4: CUSTOMER DETAILS */}
       {step === 4 && (
-        <section className="border border-[#DFD8C8] bg-white p-6 sm:p-8 space-y-6">
+        <section className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
           <div className="border-b border-[#EFEAE0] pb-4">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-pine">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
               Step 4 · Passenger & Contact Details
             </h2>
-            <p className="mt-1 text-sm text-leaf">
+            <p className="mt-1 text-sm text-muted">
               Chauffeur dispatch details and booking confirmation are sent to these details.
             </p>
           </div>
@@ -764,7 +762,7 @@ export function BookingWizard({
           {!user ? (
             <form onSubmit={handleInlineAuth} className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border border-[#D7BE89] bg-sand p-4">
-                <p className="text-xs sm:text-sm text-pine">
+                <p className="text-xs sm:text-sm text-ink">
                   {authMode === "register"
                     ? "Create your customer account right here to lock and track your booking."
                     : "Sign in with your existing YatraMarg Travels customer account."}
@@ -775,7 +773,7 @@ export function BookingWizard({
                     setAuthMode((m) => (m === "register" ? "login" : "register"));
                     setAuthError(null);
                   }}
-                  className="text-xs font-semibold text-jade underline"
+                  className="text-xs font-semibold text-copper underline"
                 >
                   {authMode === "register"
                     ? "Already have an account? Sign In"
@@ -792,7 +790,7 @@ export function BookingWizard({
               {authMode === "register" && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="c-name" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                    <label htmlFor="c-name" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                       Full Name
                     </label>
                     <input
@@ -800,20 +798,19 @@ export function BookingWizard({
                       required
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                      className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                     />
                   </div>
                   <div>
-                    <label htmlFor="c-phone" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                    <label htmlFor="c-phone" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                       Mobile Number (India)
                     </label>
                     <input
                       id="c-phone"
                       required
-                      placeholder="+91 98290 12345"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                      className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                     />
                   </div>
                 </div>
@@ -821,7 +818,7 @@ export function BookingWizard({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="c-email" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                  <label htmlFor="c-email" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                     Email Address
                   </label>
                   <input
@@ -830,11 +827,11 @@ export function BookingWizard({
                     required
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                   />
                 </div>
                 <div>
-                  <label htmlFor="c-pass" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                  <label htmlFor="c-pass" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                     {authMode === "register" ? "Choose Password (min 8 chars)" : "Account Password"}
                   </label>
                   <input
@@ -844,13 +841,13 @@ export function BookingWizard({
                     minLength={authMode === "register" ? 8 : 1}
                     value={authPassword}
                     onChange={(e) => setAuthPassword(e.target.value)}
-                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="c-notes" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="c-notes" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Flight / Train / Special Instructions (Optional)
                 </label>
                 <textarea
@@ -858,7 +855,7 @@ export function BookingWizard({
                   rows={2}
                   value={customerNotes}
                   onChange={(e) => setCustomerNotes(e.target.value)}
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
 
@@ -866,14 +863,14 @@ export function BookingWizard({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="border border-pine px-5 py-3 text-xs font-semibold uppercase tracking-wider text-pine"
+                  className="border border-ink px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="bg-pine px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper"
+                  className="bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper"
                 >
                   {authBusy
                     ? "Authenticating..."
@@ -893,7 +890,7 @@ export function BookingWizard({
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label htmlFor="signed-name" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                  <label htmlFor="signed-name" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                     Passenger Full Name
                   </label>
                   <input
@@ -901,11 +898,11 @@ export function BookingWizard({
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                   />
                 </div>
                 <div>
-                  <label htmlFor="signed-phone" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                  <label htmlFor="signed-phone" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                     Mobile Number
                   </label>
                   <input
@@ -913,11 +910,11 @@ export function BookingWizard({
                     required
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                   />
                 </div>
                 <div>
-                  <label htmlFor="signed-email" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                  <label htmlFor="signed-email" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                     Confirmation Email
                   </label>
                   <input
@@ -926,13 +923,13 @@ export function BookingWizard({
                     required
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                    className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="signed-notes" className="block text-xs font-semibold uppercase tracking-wider text-leaf mb-1">
+                <label htmlFor="signed-notes" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Pickup Notes (Optional)
                 </label>
                 <textarea
@@ -940,7 +937,7 @@ export function BookingWizard({
                   rows={2}
                   value={customerNotes}
                   onChange={(e) => setCustomerNotes(e.target.value)}
-                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-pine"
+                  className="w-full border border-[#CFC6B4] px-3 py-2.5 text-sm text-ink"
                 />
               </div>
 
@@ -948,13 +945,13 @@ export function BookingWizard({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="border border-pine px-5 py-3 text-xs font-semibold uppercase tracking-wider text-pine"
+                  className="border border-ink px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="bg-pine px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper"
+                  className="bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper"
                 >
                   Review Itemized Fare
                 </button>
@@ -966,12 +963,12 @@ export function BookingWizard({
 
       {/* STEP 5: FARE REVIEW */}
       {step === 5 && availResult?.pricing && selectedVehicle && (
-        <section className="border border-[#DFD8C8] bg-white p-6 sm:p-8 space-y-6">
+        <section className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
           <div className="border-b border-[#EFEAE0] pb-4">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-pine">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
               Step 5 · Itemized Fare Review
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-leaf">
+            <p className="mt-1 text-xs sm:text-sm text-muted">
               Estimated charges below are calculated server-side and locked as a pricing snapshot on
               your booking.
             </p>
@@ -985,39 +982,39 @@ export function BookingWizard({
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-3 text-sm">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-jade">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-copper">
                 Journey Summary
               </h3>
               <dl className="space-y-2 border-t border-[#EFEAE0] pt-3">
                 <div className="flex justify-between">
-                  <dt className="text-leaf">Vehicle</dt>
-                  <dd className="font-semibold text-pine">{selectedVehicle.name}</dd>
+                  <dt className="text-muted">Vehicle</dt>
+                  <dd className="font-semibold text-ink">{selectedVehicle.name}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-leaf">Pickup</dt>
-                  <dd className="text-right text-pine">
+                  <dt className="text-muted">Pickup</dt>
+                  <dd className="text-right text-ink">
                     {formatDateIST(pickupDate)} · {pickupTime} IST
                     <br />
-                    <span className="text-xs text-leaf">{pickupLocation}</span>
+                    <span className="text-xs text-muted">{pickupLocation}</span>
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-leaf">Return & Destination</dt>
-                  <dd className="text-right text-pine">
+                  <dt className="text-muted">Return & Destination</dt>
+                  <dd className="text-right text-ink">
                     {formatDateIST(returnDate)} · {returnTime} IST
                     <br />
-                    <span className="text-xs text-leaf">{destination}</span>
+                    <span className="text-xs text-muted">{destination}</span>
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-leaf">Billed Duration</dt>
-                  <dd className="tabular-nums font-medium text-pine">
+                  <dt className="text-muted">Billed Duration</dt>
+                  <dd className="tabular-nums font-medium text-ink">
                     {availResult.pricing.billedDays} day(s) ({availResult.pricing.durationHours} hrs)
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-leaf">Distance (Estimated / Chargeable)</dt>
-                  <dd className="tabular-nums font-medium text-pine">
+                  <dt className="text-muted">Distance (Estimated / Chargeable)</dt>
+                  <dd className="tabular-nums font-medium text-ink">
                     {availResult.pricing.estimatedKm} km / {availResult.pricing.chargeableKm} km
                   </dd>
                 </div>
@@ -1025,60 +1022,60 @@ export function BookingWizard({
             </div>
 
             <div className="lg:col-span-6 border border-[#DFD8C8] bg-paper p-5 space-y-3 text-sm">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-jade">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-copper">
                 Fare Breakdown (INR)
               </h3>
               <dl className="space-y-2 border-t border-[#DFD8C8] pt-3">
                 <div className="flex justify-between">
-                  <dt className="text-leaf">
+                  <dt className="text-muted">
                     Base Fare ({availResult.pricing.chargeableKm} km x{" "}
                     {formatINRPaise(availResult.pricing.perKmRatePaise)})
                   </dt>
-                  <dd className="tabular-nums font-medium text-pine">
+                  <dd className="tabular-nums font-medium text-ink">
                     {formatINRPaise(availResult.pricing.baseFarePaise)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-leaf">
+                  <dt className="text-muted">
                     Driver Allowance ({availResult.pricing.billedDays} x{" "}
                     {formatINRPaise(availResult.pricing.driverAllowancePerDayPaise)})
                   </dt>
-                  <dd className="tabular-nums font-medium text-pine">
+                  <dd className="tabular-nums font-medium text-ink">
                     {formatINRPaise(availResult.pricing.driverAllowanceTotalPaise)}
                   </dd>
                 </div>
                 {availResult.pricing.taxPaise > 0 && (
                   <div className="flex justify-between">
-                    <dt className="text-leaf">
+                    <dt className="text-muted">
                       Applicable Tax ({availResult.pricing.taxRateBps / 100}%)
                     </dt>
-                    <dd className="tabular-nums font-medium text-pine">
+                    <dd className="tabular-nums font-medium text-ink">
                       {formatINRPaise(availResult.pricing.taxPaise)}
                     </dd>
                   </div>
                 )}
-                <div className="flex justify-between border-t border-[#DFD8C8] pt-2 font-semibold text-pine">
+                <div className="flex justify-between border-t border-[#DFD8C8] pt-2 font-semibold text-ink">
                   <dt>Total Estimated Trip Fare</dt>
                   <dd className="tabular-nums">
                     {formatINRPaise(availResult.pricing.totalEstimatedPaise)}
                   </dd>
                 </div>
                 {availResult.pricing.securityDepositPaise > 0 && (
-                  <div className="flex justify-between text-xs text-leaf">
+                  <div className="flex justify-between text-xs text-muted">
                     <dt>Refundable Security Deposit</dt>
                     <dd className="tabular-nums">
                       {formatINRPaise(availResult.pricing.securityDepositPaise)}
                     </dd>
                   </div>
                 )}
-                <div className="flex justify-between border-t border-pine pt-2 text-base font-semibold text-jade">
+                <div className="flex justify-between border-t border-ink pt-2 text-base font-semibold text-copper">
                   <dt>Amount Payable Now ({availResult.pricing.advancePaymentPercent}%)</dt>
                   <dd className="tabular-nums">
                     {formatINRPaise(availResult.pricing.payableNowPaise)}
                   </dd>
                 </div>
                 {availResult.pricing.remainingBalancePaise > 0 && (
-                  <div className="flex justify-between text-xs text-leaf">
+                  <div className="flex justify-between text-xs text-muted">
                     <dt>Remaining Estimated Balance</dt>
                     <dd className="tabular-nums">
                       {formatINRPaise(availResult.pricing.remainingBalancePaise)}
@@ -1086,7 +1083,7 @@ export function BookingWizard({
                   </div>
                 )}
               </dl>
-              <p className="text-[11px] leading-relaxed text-leaf pt-2 border-t border-[#DFD8C8]">
+              <p className="text-[11px] leading-relaxed text-muted pt-2 border-t border-[#DFD8C8]">
                 <strong>Note on Final Charges:</strong> {availResult.pricing.tollPolicy}{" "}
                 {availResult.pricing.parkingPolicy} Extra kilometres beyond{" "}
                 {availResult.pricing.chargeableKm} km are billed at{" "}
@@ -1099,7 +1096,7 @@ export function BookingWizard({
             <button
               type="button"
               onClick={() => setStep(4)}
-              className="border border-pine px-5 py-3 text-xs font-semibold uppercase tracking-wider text-pine"
+              className="border border-ink px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink"
             >
               Back
             </button>
@@ -1107,7 +1104,7 @@ export function BookingWizard({
               type="button"
               disabled={creatingBooking}
               onClick={handleReserveBooking}
-              className="bg-pine px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-forest disabled:opacity-50"
+              className="bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper hover:bg-espresso disabled:opacity-50"
             >
               {creatingBooking
                 ? "Locking Slot..."
@@ -1119,18 +1116,18 @@ export function BookingWizard({
 
       {/* STEP 6: PAYMENT */}
       {step === 6 && createdBooking && (
-        <section className="mx-auto max-w-2xl border border-[#DFD8C8] bg-white p-6 sm:p-8 space-y-6">
+        <section className="mx-auto max-w-2xl border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
           <div className="border-b border-[#EFEAE0] pb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-jade">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper">
               Step 6 · Payment Checkout
             </p>
-            <h2 className="font-editorial mt-1 text-3xl font-medium text-pine">
+            <h2 className="font-editorial mt-1 text-3xl font-medium text-ink">
               Booking Hold Created: {createdBooking.bookingReference}
             </h2>
             {createdBooking.reservationExpiresAt && (
-              <p className="mt-2 text-xs text-leaf">
+              <p className="mt-2 text-xs text-muted">
                 Temporary reservation active until{" "}
-                <strong className="text-pine">
+                <strong className="text-ink">
                   {formatDateTimeIST(createdBooking.reservationExpiresAt)}
                 </strong>
                 . Your booking is confirmed only after payment verification.
@@ -1145,9 +1142,9 @@ export function BookingWizard({
             gatewayMode={gatewayMode}
           />
 
-          <div className="border-t border-[#EFEAE0] pt-4 text-center text-xs text-leaf">
+          <div className="border-t border-[#EFEAE0] pt-4 text-center text-xs text-muted">
             You can also view or complete payment later from{" "}
-            <Link href={`/bookings/${createdBooking.id}`} className="text-jade underline">
+            <Link href={`/bookings/${createdBooking.id}`} className="text-copper underline">
               Booking Details ({createdBooking.bookingReference})
             </Link>
             .

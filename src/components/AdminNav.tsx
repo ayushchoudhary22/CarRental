@@ -35,9 +35,9 @@ export function AdminShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#0A1628] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#34261f] flex flex-col lg:flex-row">
       {/* Mobile Header */}
-      <header className="lg:hidden flex items-center justify-between border-b border-[#1D2F4A] bg-[#0A1628] px-4 py-3 text-[#FAF8F4]">
+      <header className="lg:hidden flex items-center justify-between border-b border-[#1D2F4A] bg-[#34261f] px-4 py-3 text-[#FAF8F4]">
         <Link href="/admin/dashboard" className="flex items-center gap-2.5">
           <BrandCrest className="h-7 w-7" />
           <span className="font-editorial text-lg font-semibold">YatraMarg Admin</span>
@@ -56,7 +56,7 @@ export function AdminShell({
       <aside
         className={`${
           navOpen ? "block" : "hidden"
-        } lg:block w-full lg:w-64 shrink-0 bg-[#0A1628] text-[#FAF8F4] border-r border-[#1D2F4A] flex flex-col`}
+        } lg:block w-full lg:w-64 shrink-0 bg-[#34261f] text-[#FAF8F4] border-r border-[#1D2F4A] flex flex-col`}
       >
         <div className="hidden lg:flex items-center gap-3 border-b border-[#1D2F4A] px-6 py-5">
           <BrandCrest className="h-8 w-8" />
@@ -76,10 +76,10 @@ export function AdminShell({
                 key={item.href}
                 href={item.href}
                 onClick={() => setNavOpen(false)}
-                className={`block px-3.5 py-2.5 text-xs uppercase tracking-[0.14em] transition-colors ${
+                className={`block px-3.5 py-2.5 text-xs uppercase tracking-[0.14em] ${
                   active
-                    ? "bg-[#132540] text-[#D7BE89] font-semibold border-l-2 border-[#B89352]"
-                    : "text-[#D6DEE8] hover:bg-[#10203A] hover:text-white"
+                    ? "bg-[#261a13] text-[#D7BE89] font-semibold border-l-2 border-[#B89352]"
+                    : "text-[#eee3d6] hover:bg-[#10203A] hover:text-white"
                 }`}
               >
                 {item.label}

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { getCompanySettings, getDefaultRentalPolicy } from "@/lib/settings";
+import { getPublicSettings, getDefaultRentalPolicy } from "@/lib/settings";
 
 export const metadata: Metadata = {
+  description: "Read the rental agreement, payment conditions and passenger responsibilities.",
   title: "Terms & Conditions",
 };
 
 export default async function TermsPage() {
   const [settings, policy] = await Promise.all([
-    getCompanySettings(),
+    getPublicSettings(),
     getDefaultRentalPolicy(),
   ]);
 
@@ -17,19 +18,15 @@ export default async function TermsPage() {
         <p className="eyebrow">
           Rental Agreement
         </p>
-        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
+        <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-ink">
           Terms & Conditions
         </h1>
       </header>
 
-      <div className="border border-[#B45309] bg-[#FEF3C7]/40 p-4 text-xs sm:text-sm text-[#78350F]">
-        <strong>Legal Review Notice:</strong> Review and finalize these terms with a qualified
-        Indian legal professional before commercial launch. Operator details currently stored:{" "}
-        {settings.companyName}, {settings.officeAddress}.
-      </div>
+      <p>{settings.companyName}, {settings.officeAddress}.</p>
 
-      <section className="space-y-4 text-sm leading-relaxed text-leaf">
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+      <section className="space-y-4 text-sm leading-relaxed text-muted">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           1. Full-Car Private Rental Scope
         </h2>
         <p>
@@ -38,7 +35,7 @@ export default async function TermsPage() {
           services, tempo travellers, or packaged tour marketplaces.
         </p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           2. Billing, Minimum Kilometres & Final Reconciliation
         </h2>
         <p>
@@ -49,7 +46,7 @@ export default async function TermsPage() {
           parking receipts upon trip completion.
         </p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           3. Reservation Holds & Payment Confirmation
         </h2>
         <p>
@@ -58,12 +55,12 @@ export default async function TermsPage() {
           Unpaid or failed holds expire automatically.
         </p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           4. Operator Notes
         </h2>
         <p>{policy.termsNotes}</p>
 
-        <h2 className="font-editorial text-2xl font-semibold text-pine">
+        <h2 className="font-editorial text-2xl font-semibold text-ink">
           5. Governing Law & Jurisdiction
         </h2>
         <p>

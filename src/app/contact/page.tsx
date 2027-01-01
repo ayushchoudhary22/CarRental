@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { getCompanySettings } from "@/lib/settings";
+import { getPublicSettings } from "@/lib/settings";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Jaipur Desk",
+  title: "Contact the Jaipur desk",
   description:
     "Reach YatraMarg Travels in Jaipur, Rajasthan by phone, WhatsApp, email, or inquiry form for car rental bookings and privacy/grievance support.",
 };
 
 export default async function ContactPage() {
-  const settings = await getCompanySettings();
+  const settings = await getPublicSettings();
   const cleanPhoneHref = settings.phone.replace(/[^+\d]/g, "");
   const cleanWhatsapp = settings.whatsappNumber.replace(/\D/g, "");
 
@@ -21,10 +21,10 @@ export default async function ContactPage() {
             <p className="eyebrow">
               Jaipur Operations & Support
             </p>
-            <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-pine">
+            <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium text-ink">
               Contact {settings.companyName}
             </h1>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-leaf">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
               Questions regarding pickup timings, outstation routes, GST invoicing, or privacy
               requests can be sent directly to our Jaipur office.
             </p>
@@ -32,62 +32,23 @@ export default async function ContactPage() {
 
           <div className="border border-[#DFD8C8] bg-sand p-6 space-y-4 text-sm">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-copper">
                 Office Address
               </p>
-              <p className="mt-1 text-pine">{settings.officeAddress}</p>
+              <p className="mt-1 text-ink">{settings.officeAddress}</p>
             </div>
+            {cleanPhoneHref && <p>Telephone · <a href={`tel:${cleanPhoneHref}`} className="underline">{settings.phone}</a></p>}
+            {cleanWhatsapp && <p><a href={`https://wa.me/${cleanWhatsapp}`} className="underline">Message on WhatsApp</a></p>}
+            {settings.email && <p>Bookings · <a href={`mailto:${settings.email}`} className="underline">{settings.email}</a></p>}
+            {settings.grievanceOfficerEmail && <p>
+              {settings.grievanceOfficerName} ·{" "}
+              <a href={`mailto:${settings.grievanceOfficerEmail}`} className="underline">{settings.grievanceOfficerEmail}</a>
+            </p>}
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
-                Telephone & WhatsApp
-              </p>
-              <p className="mt-1">
-                <a href={`tel:${cleanPhoneHref}`} className="font-medium text-pine underline">
-                  {settings.phone}
-                </a>
-              </p>
-              <p className="mt-2">
-                <a
-                  href={`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-                    "Hello YatraMarg Travels, I need assistance with a car rental in Jaipur."
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block border border-pine px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-pine"
-                >
-                  Message on WhatsApp
-                </a>
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
-                Booking & Support Email
-              </p>
-              <p className="mt-1">
-                <a href={`mailto:${settings.email}`} className="text-pine underline">
-                  {settings.email}
-                </a>
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
-                Grievance Redressal Contact
-              </p>
-              <p className="mt-1 text-pine">
-                {settings.grievanceOfficerName} ·{" "}
-                <a
-                  href={`mailto:${settings.grievanceOfficerEmail}`}
-                  className="underline text-jade"
-                >
-                  {settings.grievanceOfficerEmail}
-                </a>
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-jade">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-copper">
                 Business Hours
               </p>
-              <p className="mt-1 text-leaf">{settings.businessHours}</p>
+              <p className="mt-1 text-muted">{settings.businessHours}</p>
             </div>
           </div>
         </div>
