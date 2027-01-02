@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     const pickupAt = parseISTDateTime(pickupDate, pickupTime);
     const returnAt = parseISTDateTime(returnDate, returnTime);
 
-    if (!pickupAt || !returnAt) {
+    if (!pickupAt || !returnAt || returnAt.getTime() - pickupAt.getTime() > 365 * 86400000) {
       return NextResponse.json(
         { error: "Invalid pickup or return date/time format." },
         { status: 400 }

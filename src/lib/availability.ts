@@ -67,6 +67,10 @@ export async function checkVehicleAvailability(params: {
   const db = params.db ?? prisma;
   const now = new Date();
 
+  const duration = params.returnAt.getTime() - params.pickupAt.getTime();
+  if (!Number.isFinite(duration) || duration > 365 * 86400000) {
+    return { available: false, reason: "Enter a valid rental period of up to 365 days." };
+  }
   if (params.pickupAt >= params.returnAt) {
     return { available: false, reason: "Return date and time must be after pickup." };
   }
@@ -97,6 +101,10 @@ export async function checkVehicleAvailability(params: {
     returnAt: params.returnAt,
     estimatedKm: params.estimatedKm,
   });
+
+  if ([pricing.totalEstimatedPaise, pricing.payableNowPaise].some(
+    amount => !Number.isSafeInteger(amount) || amount < 1 || amount > 2147483647
+  )) return { available: false, reason: "This trip requires a custom quote." };
 
   const bufferMs = Math.max(0, policy.bufferMinutesBetweenBookings) * 60 * 1000;
   const queryStart = new Date(params.pickupAt.getTime() - bufferMs);

@@ -29,6 +29,6 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unable to initialize Razorpay order.";
     const status = message.includes("authorized") ? 403 : message.includes("not found") ? 404 : 400;
-    return NextResponse.json({ error: message }, { status });
+    return NextResponse.json({ error: "Unable to start checkout. Check availability and try again." }, { status });
   }
 }

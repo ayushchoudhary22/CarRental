@@ -75,7 +75,7 @@ Never use default credentials. Create the first admin via CLI:
 npm run admin:setup
 ```
 
-Or visit `/admin/setup` in your browser and supply your `ADMIN_BOOTSTRAP_TOKEN` from `.env`. Once the first admin account is created, `/admin/setup` locks permanently.
+For local development only, visit `/admin/setup` in your browser and supply your `ADMIN_BOOTSTRAP_TOKEN` from `.env`. Once the first admin account is created, `/admin/setup` locks permanently.
 
 ### 5. Run Development or Production Server
 
@@ -109,7 +109,7 @@ Test coverage includes:
 ## Deployment Checklist (Vercel + Managed PostgreSQL)
 
 1. Provision Managed PostgreSQL (e.g., Neon, Supabase, RDS) and configure `DATABASE_URL`.
-2. Configure environment variables in Vercel (`SESSION_SECRET`, `ADMIN_BOOTSTRAP_TOKEN`, `CRON_SECRET`, `NEXT_PUBLIC_APP_URL`, Razorpay keys, Cloudinary keys, and optional SMTP credentials).
+2. Configure environment variables in Vercel (`SESSION_SECRET`, `CRON_SECRET`, `NEXT_PUBLIC_APP_URL`, Razorpay keys, Cloudinary keys, and optional SMTP credentials).
    - **Important for Vercel/Serverless:** Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in production because serverless filesystems are ephemeral.
 3. Run database migrations during deployment: `npm run prisma:deploy` followed by `npm run prisma:seed` (initial deploy only) and `npm run admin:setup`.
 4. Configure Razorpay Webhook endpoint in your Razorpay Dashboard pointing to:
@@ -137,3 +137,12 @@ Run `npm run prisma:deploy` and `npm run prisma:generate` before starting this r
 4. Submit `sitemap.xml` in Search Console. Inspect the homepage and a vehicle page with the live URL test, request indexing and monitor the Pages report. Indexing and ranking are up to Google.
 
 The trip selector uses editable planning examples. The road drawings are illustrative. Check distances against the actual pickup, stops and return route before confirming a quote.
+
+## Security rollout
+
+- Apply `npm run prisma:deploy` to a staging copy first. Migration `20270102070000_private_tables` enables PostgreSQL row security on 19 application tables. With no policies, ordinary non-owner roles cannot access rows. Table owners, superusers and BYPASSRLS roles bypass that restriction. Prisma currently enforces customer ownership in server queries. This is not per-customer database isolation.
+- If the runtime role differs from the migration owner, provision explicit policies and least-privilege grants for the dedicated backend role before rolling out the migration. Verify bookings, staff actions and background jobs using that role in staging. Never grant browser roles backend permissions. Keep database credentials server-side.
+- Set `NEXT_PUBLIC_APP_URL` to the exact HTTPS origin customers use. Redirect alternate domains before sign-in. Supply secrets via the hosting secret store. Provision the first production administrator with `npm run admin:setup`. Web setup is limited to development.
+- Configure the trusted proxy to replace forwarded IP headers, limit multipart bodies to 6 MiB before buffering, and serve only the application and its intended static files. Individual images must be JPEG, PNG or WebP up to 5 MiB and 25 megapixels. Keep local storage outside public or configure Cloudinary.
+- Use Razorpay test mode to exercise checkout, signed webhook delivery and refunds before switching to live credentials. Monitor webhook processing errors. Reconcile late captures with the provider and verify availability before confirming a released reservation. Client checkout dismissal is informational.
+- Run `npm test` against an isolated migrated test database, then `npm run lint` and `npm run build`. No coupon redemption or AI tool execution is part of this release.

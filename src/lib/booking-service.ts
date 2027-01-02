@@ -68,8 +68,8 @@ export async function createTransactionalBooking(params: {
   });
 
   if (existingByKey) {
-    if (existingByKey.customerId !== params.customerId) {
-      throw new BookingConflictError("Idempotency key belongs to another account.");
+    if (existingByKey.customerId !== params.customerId || existingByKey.vehicle.id !== params.vehicleId) {
+      throw new BookingConflictError("Reservation request conflicts with an existing booking.");
     }
     return { booking: existingByKey, created: false };
   }
@@ -106,6 +106,9 @@ export async function createTransactionalBooking(params: {
         },
       });
       if (duplicateInsideTx) {
+        if (duplicateInsideTx.customerId !== params.customerId || duplicateInsideTx.vehicle.id !== params.vehicleId) {
+          throw new BookingConflictError("Reservation request conflicts with an existing booking.");
+        }
         return { booking: duplicateInsideTx, created: false };
       }
 
@@ -234,7 +237,7 @@ export async function cancelBookingWithPolicy(params: {
   const razorpayConfig = getRazorpayConfig();
 
   const booking = await prisma.booking.findUnique({
-    where: { id: params.bookingId },
+    where: { id: params.bookingId, ...(params.isAdmin ? {} : { customerId: params.actorId }) },
     include: {
       pricingSnapshot: true,
       payments: {

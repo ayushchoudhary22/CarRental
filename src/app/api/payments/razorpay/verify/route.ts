@@ -3,7 +3,7 @@ import { requireApiUser } from "@/lib/auth";
 import { verifyCheckoutCallbackAndCapture } from "@/lib/payment-service";
 import { z } from "zod";
 
-const verifySchema = z.object({
+const verifySchema = z.strictObject({
   bookingId: z.string().trim().min(1),
   razorpay_order_id: z.string().trim().min(1),
   razorpay_payment_id: z.string().trim().min(1),
@@ -32,8 +32,7 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json(result);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Payment verification failed.";
-    return NextResponse.json({ error: message }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "Payment verification failed. Check your booking before retrying." }, { status: 400 });
   }
 }

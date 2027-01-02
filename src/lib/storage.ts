@@ -51,6 +51,7 @@ export function detectImageMagicBytes(buffer: Buffer): DetectedImageType | null 
 
 export async function processAndStoreVehicleImage(params: {
   fileBuffer: Buffer;
+  originalName: string;
   declaredMimeType: string;
   folder?: string;
 }): Promise<UploadedImageResult> {
@@ -73,8 +74,14 @@ export async function processAndStoreVehicleImage(params: {
     throw new Error("File signature validation failed. Upload a genuine JPEG, PNG, or WebP photograph.");
   }
 
+  const extension = path.extname(params.originalName).toLowerCase().slice(1);
+  const mime = declaredMimeType.toLowerCase().replace("image/jpg", "image/jpeg");
+  if ((extension === "jpg" ? "jpeg" : extension) !== magic || mime !== "image/" + magic) {
+    throw new Error("The image extension, type and content must match.");
+  }
+
   // Re-encode with sharp to strip EXIF/GPS metadata and sanitize image payload
-  const sanitizedPipeline = sharp(fileBuffer, { failOn: "error" })
+  const sanitizedPipeline = sharp(fileBuffer, { failOn: "warning", limitInputPixels: 25000000 })
     .rotate()
     .resize({ width: 1920, height: 1280, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 86 });
@@ -131,7 +138,7 @@ export async function processAndStoreVehicleImage(params: {
 
   const fileName = `${fileId}.webp`;
   const targetPath = path.join(uploadDir, fileName);
-  await fs.writeFile(targetPath, optimizedBuffer);
+  await fs.writeFile(targetPath, optimizedBuffer, { flag: "wx", mode: 0o600 });
 
   return {
     url: `/api/media/${fileName}`,

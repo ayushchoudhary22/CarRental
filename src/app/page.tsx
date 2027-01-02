@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { TouringCar } from "@/components/TouringCar";
 import { getAppUrl } from "@/lib/env";
 import { FareEstimate } from "@/components/FareEstimate";
@@ -60,6 +61,7 @@ export default async function HomePage() {
   return (
     <>
       <script
+        nonce={(await headers()).get("x-nonce") ?? undefined}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
