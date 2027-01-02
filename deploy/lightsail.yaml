@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Single host rental site with a static address and automatic snapshots
+Parameters:
+  InstanceName:
+    Type: String
+    Default: jaipur-rental
+  Bundle:
+    Type: String
+    Description: Available x86 Linux bundle ID with IPv4 in the deployment region
+  Blueprint:
+    Type: String
+    Default: ubuntu_24_04
+  KeyPair:
+    Type: String
+    Description: Existing regional Lightsail SSH key pair name
+  OperatorIp:
+    Type: String
+    Description: Operator public IPv4 address without a subnet suffix
+    AllowedPattern: '([0-9]{1,3}\.){3}[0-9]{1,3}'
+Resources:
+  Host:
+    Type: AWS::Lightsail::Instance
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      InstanceName: !Ref InstanceName
+      BlueprintId: !Ref Blueprint
+      BundleId: !Ref Bundle
+      KeyPairName: !Ref KeyPair
+      AddOns:
+        - AddOnType: AutoSnapshot
+          Status: Enabled
+          AutoSnapshotAddOnRequest:
+            SnapshotTimeOfDay: '21:00'
+      Networking:
+        Ports:
+          - Protocol: tcp
+            FromPort: 22
+            ToPort: 22
+            Cidrs: [!Sub '${OperatorIp}/32']
+          - Protocol: tcp
+            FromPort: 80
+            ToPort: 80
+            Cidrs: ['0.0.0.0/0']
+          - Protocol: tcp
+            FromPort: 443
+            ToPort: 443
+            Cidrs: ['0.0.0.0/0']
+  Address:
+    DependsOn: Host
+    Type: AWS::Lightsail::StaticIp
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      StaticIpName: !Sub '${InstanceName}-ip'
+      AttachedTo: !Ref InstanceName
+Outputs:
+  PublicAddress:
+    Value: !GetAtt Address.IpAddress

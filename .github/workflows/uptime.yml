@@ -1,0 +1,18 @@
+name: Check rental site
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+permissions: {}
+jobs:
+  check:
+    if: vars.RENTAL_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      RENTAL_HOST: ${{ vars.RENTAL_HOST }}
+    steps:
+      - name: Check HTTPS and PostgreSQL readiness
+        run: |
+          [[ "$RENTAL_HOST" =~ ^[A-Za-z0-9.-]+\.[A-Za-z]+$ ]]
+          curl -fsS --max-time 12 --retry 3 --retry-all-errors "https://$RENTAL_HOST/api/health" | jq -e '.ok == true'

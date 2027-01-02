@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { trips } from "@/lib/destinations";
@@ -67,6 +68,7 @@ export default async function Destination(props: Props) {
   return (
     <article className="mx-auto max-w-3xl px-5 py-14 space-y-7 leading-relaxed">
       <script
+        nonce={(await headers()).get("x-nonce") ?? undefined}
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(data).replace(/</g, "\\u003c"),

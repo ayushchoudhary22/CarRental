@@ -167,3 +167,7 @@ npm run verify
 The browser tests start their own production build on port 3150. They cover estimate to quote, fleet navigation, mobile overflow, reduced motion and keyboard rotation. They stop before passenger registration or payment. Use `npm run test:e2e` to repeat just the browser suite after building with the test settings. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for an existing Chromium installation. Failure traces and screenshots are saved under `test-results/` and retained for three days in CI.
 
 The app now reads all alternative vehicle calendars in a batch. These suggestions are advisory. Reservation creation still checks availability inside a transaction with a vehicle lock. Keep live availability and customer data out of shared caches.
+
+## Production operations
+
+See the [AWS Lightsail deployment, monitoring and restore runbook](deploy/README.md).
