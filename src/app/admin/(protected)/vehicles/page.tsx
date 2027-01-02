@@ -138,6 +138,7 @@ export default async function AdminVehiclesPage({
                   >
                     Edit & Upload
                   </Link>
+                  {v.isActive && <Link className="block mt-4 underline" href={"/admin/availability?vehicle="+v.id}>Schedule maintenance</Link>}
                 </td>
               </tr>
             ))}

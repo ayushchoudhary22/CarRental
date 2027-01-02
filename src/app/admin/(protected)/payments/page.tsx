@@ -60,6 +60,7 @@ export default async function AdminPaymentsPage({
         <h1 className="font-editorial mt-1 text-3xl sm:text-4xl font-medium text-[#34261f]">
           Payments & refunds
         </h1>
+        <Link className="underline" href={"/admin/reports?mode="+mode}>Monthly collections by vehicle</Link>
         <p className="mt-2 text-xs text-[#594e46]">
           Gateway status:{" "}
           <strong>
