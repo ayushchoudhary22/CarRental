@@ -11,10 +11,19 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    if (Number(request.headers.get("content-length")) > 6 * 1024 * 1024) {
+      return NextResponse.json({ error: "Upload too large." }, { status: 413 });
+    }
     const formData = await request.formData();
     const file = formData.get("file");
     const target = formData.get("target"); // "hero" | "logo"
 
+    if (target !== "logo" && target !== "hero") {
+      return NextResponse.json({ error: "Invalid image destination." }, { status: 400 });
+    }
+    if (file instanceof File && file.size > 5 * 1024 * 1024) {
+      return NextResponse.json({ error: "Image exceeds 5 MB." }, { status: 413 });
+    }
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Please attach an image file." }, { status: 400 });
     }
@@ -22,6 +31,7 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const uploaded = await processAndStoreVehicleImage({
       fileBuffer: buffer,
+      originalName: file.name,
       declaredMimeType: file.type,
       folder: "yatramarg-brand",
     });
@@ -48,8 +58,7 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json({ url: uploaded.url }, { status: 201 });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Upload failed.";
-    return NextResponse.json({ error: message }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "Upload failed. Use a matching JPEG, PNG or WebP file up to 5 MB and 25 megapixels." }, { status: 400 });
   }
 }

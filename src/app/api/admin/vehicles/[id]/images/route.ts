@@ -20,6 +20,9 @@ export async function POST(
   }
 
   try {
+    if (Number(request.headers.get("content-length")) > 6 * 1024 * 1024) {
+      return NextResponse.json({ error: "Upload too large." }, { status: 413 });
+    }
     const formData = await request.formData();
     const file = formData.get("file");
     const role = formData.get("role") === "gallery" ? "gallery" : "main";
@@ -29,6 +32,9 @@ export async function POST(
         ? altTextRaw.trim().slice(0, 220)
         : `${vehicle.name} genuine vehicle photograph`;
 
+    if (file instanceof File && file.size > 5 * 1024 * 1024) {
+      return NextResponse.json({ error: "Image exceeds 5 MB." }, { status: 413 });
+    }
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Please attach an image file." }, { status: 400 });
     }
@@ -38,6 +44,7 @@ export async function POST(
 
     const uploaded = await processAndStoreVehicleImage({
       fileBuffer: buffer,
+      originalName: file.name,
       declaredMimeType: file.type,
       folder: `yatramarg-fleet/${vehicle.slug}`,
     });
@@ -86,9 +93,8 @@ export async function POST(
     });
 
     return NextResponse.json({ image: galleryImage }, { status: 201 });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Image upload failed.";
-    return NextResponse.json({ error: message }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "Upload failed. Use a matching JPEG, PNG or WebP file up to 5 MB and 25 megapixels." }, { status: 400 });
   }
 }
 

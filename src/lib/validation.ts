@@ -30,7 +30,7 @@ export const adminStrongPasswordSchema = z
     "Admin password must include uppercase, lowercase, number, and special character."
   );
 
-export const registerSchema = z.object({
+export const registerSchema = z.strictObject({
   fullName: z.string().trim().min(2, "Full name is required.").max(100),
   email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(160),
   phone: indianPhoneSchema,
@@ -38,11 +38,11 @@ export const registerSchema = z.object({
 });
 
 export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().email("Enter a valid email address."),
+  email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(160),
   password: z.string().min(1, "Password is required.").max(128),
 });
 
-export const profileUpdateSchema = z.object({
+export const profileUpdateSchema = z.strictObject({
   fullName: z.string().trim().min(2, "Full name is required.").max(100),
   phone: indianPhoneSchema,
 });
@@ -82,13 +82,13 @@ export const vehicleInputSchema = z.object({
   isSampleData: z.boolean().default(false),
 });
 
-export const availabilityCheckSchema = z.object({
+export const availabilityCheckSchema = z.strictObject({
   vehicleId: z.string().trim().min(1),
   pickupDate: z.string().trim().min(8),
   pickupTime: z.string().trim().regex(/^\d{2}:\d{2}$/, "Invalid pickup time."),
   returnDate: z.string().trim().min(8),
   returnTime: z.string().trim().regex(/^\d{2}:\d{2}$/, "Invalid return time."),
-  estimatedKm: z.coerce.number().int().min(10, "Estimated distance must be at least 10 km.").max(50000),
+  estimatedKm: z.union([z.number(), z.string().regex(/^\d{1,5}$/).transform(Number)]).pipe(z.number().int().min(10, "Estimated distance must be at least 10 km.").max(50000)),
 });
 
 export const createBookingSchema = availabilityCheckSchema.extend({

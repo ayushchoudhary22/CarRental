@@ -1,12 +1,27 @@
+import { readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
+// Only the public site origin belongs in browser-visible environment variables.
+for (const name of Object.keys(process.env)) {
+  if (name.startsWith("NEXT_PUBLIC_") && /SECRET|TOKEN|PASSWORD|PRIVATE|DATABASE|SERVICE_ROLE|API_KEY/i.test(name)) {
+    throw new Error("Private configuration must use server-only environment variables.");
+  }
+}
+
 const isProd = process.env.NODE_ENV === "production";
+
+if (isProd) {
+  const files = readdirSync("public", { recursive: true, encoding: "utf8" });
+  if (files.some(path => /(?:^|[/\\])(?:\.env(?:\.|$)|\.git(?:[/\\]|$))|\.(?:map|bak|dump|sql|pem|key|sqlite|backup|log)$/i.test(path))) {
+    throw new Error("Remove private files from public before building.");
+  }
+}
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "origin-when-cross-origin" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
@@ -19,21 +34,7 @@ const securityHeaders = [
         },
       ]
     : []),
-  {
-    key: "Content-Security-Policy",
-    value: [
-      "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://checkout.razorpay.com`,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "img-src 'self' data: blob: https://res.cloudinary.com https://*.razorpay.com",
-      "font-src 'self' https://fonts.gstatic.com",
-      "frame-src https://api.razorpay.com https://checkout.razorpay.com",
-      `connect-src 'self'${isProd ? "" : " ws: wss:"} https://api.razorpay.com https://lumberjack.razorpay.com https://lumberjack-cx.razorpay.com`,
-      "frame-ancestors 'self'",
-      "base-uri 'self'",
-      "form-action 'self' https://api.razorpay.com",
-    ].join("; "),
-  },
+
 ];
 
 const nextConfig: NextConfig = {

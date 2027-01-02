@@ -16,33 +16,18 @@ export async function checkRateLimit(params: {
   const now = new Date();
   const nextResetAt = new Date(now.getTime() + windowSeconds * 1000);
 
-  const entry = await prisma.$transaction(async (tx) => {
-    const existing = await tx.rateLimitEntry.findUnique({
-      where: { key },
-    });
-
-    if (!existing || existing.resetAt <= now) {
-      return tx.rateLimitEntry.upsert({
-        where: { key },
-        create: {
-          key,
-          count: 1,
-          resetAt: nextResetAt,
-        },
-        update: {
-          count: 1,
-          resetAt: nextResetAt,
-        },
-      });
-    }
-
-    return tx.rateLimitEntry.update({
-      where: { key },
-      data: {
-        count: { increment: 1 },
-      },
-    });
-  });
+  // PostgreSQL serializes concurrent claims on the same key, including window rollover.
+  const [entry] = await prisma.$queryRaw<{ count: number; resetAt: Date }[]>`
+    INSERT INTO "RateLimitEntry" ("key", "count", "resetAt", "updatedAt")
+    VALUES (${key}, 1, ${nextResetAt}, ${now})
+    ON CONFLICT ("key") DO UPDATE SET
+      "count" = CASE WHEN "RateLimitEntry"."resetAt" <= EXCLUDED."updatedAt"
+        THEN 1 ELSE "RateLimitEntry"."count" + 1 END,
+      "resetAt" = CASE WHEN "RateLimitEntry"."resetAt" <= EXCLUDED."updatedAt"
+        THEN EXCLUDED."resetAt" ELSE "RateLimitEntry"."resetAt" END,
+      "updatedAt" = EXCLUDED."updatedAt"
+    RETURNING "count", "resetAt"
+  `;
 
   const allowed = entry.count <= limit;
   const remaining = Math.max(0, limit - entry.count);

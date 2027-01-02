@@ -201,10 +201,12 @@ export async function consumeVerificationToken(
     return null;
   }
 
-  await prisma.verificationToken.update({
-    where: { id: record.id },
-    data: { usedAt: new Date() },
+  const now = new Date();
+  const claim = await prisma.verificationToken.updateMany({
+    where: { id: record.id, type, usedAt: null, expiresAt: { gt: now } },
+    data: { usedAt: now },
   });
+  if (claim.count !== 1) return null;
 
   return { userId: record.userId };
 }

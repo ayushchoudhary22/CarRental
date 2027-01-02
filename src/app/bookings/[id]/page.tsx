@@ -24,7 +24,7 @@ export default async function BookingDetailPage({
   await expireStaleReservations();
 
   const booking = await prisma.booking.findUnique({
-    where: { id },
+    where: { id, ...(user.role === UserRole.ADMIN ? {} : { customerId: user.id }) },
     include: {
       pricingSnapshot: true,
       vehicle: {

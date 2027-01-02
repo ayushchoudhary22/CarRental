@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminSetupPage() {
+  if (process.env.NODE_ENV === "production") redirect("/admin/login");
   const adminCount = await prisma.user.count({
     where: { role: UserRole.ADMIN },
   });

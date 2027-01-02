@@ -15,6 +15,7 @@ const setupSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  if (process.env.NODE_ENV === "production") return new NextResponse(null, { status: 404 });
   const ip = await getRequestIp();
   const rate = await checkRateLimit({
     key: `admin-setup:${ip}`,

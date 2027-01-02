@@ -2,7 +2,8 @@ import crypto from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { BookingPaymentStatus, BookingStatus, PaymentStatus, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { hashPassword } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { createVerificationToken, consumeVerificationToken, hashPassword } from "@/lib/auth";
 import { checkVehicleAvailability, expireStaleReservations } from "@/lib/availability";
 import {
   BookingConflictError,
@@ -102,6 +103,34 @@ describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () =>
     await prisma.auditLog.deleteMany({ where: { actorId: { in: [customerId, customer2Id, adminId] } } });
     await prisma.user.deleteMany({ where: { id: { in: [customerId, customer2Id, adminId] } } });
     await prisma.webhookEvent.deleteMany({ where: { eventId: { startsWith: testTag } } });
+  });
+
+  it("claims verification tokens once and enforces expiry", async () => {
+    const token = await createVerificationToken(customerId, "EMAIL_VERIFY", 1);
+    const results = await Promise.all([1, 2].map(() => consumeVerificationToken(token, "EMAIL_VERIFY")));
+    expect(results.filter(Boolean)).toHaveLength(1);
+    const expired = await createVerificationToken(customerId, "PASSWORD_RESET", -1);
+    expect(await consumeVerificationToken(expired, "PASSWORD_RESET")).toBeNull();
+  });
+
+  it("allocates a fixed rate limit atomically", async () => {
+    const key = testTag + "_limit";
+    try {
+      const attempts = await Promise.all(Array.from({ length: 8 }, () =>
+        checkRateLimit({ key, limit: 3, windowSeconds: 60 })));
+      expect(attempts.filter(a => a.allowed)).toHaveLength(3);
+    } finally {
+      await prisma.rateLimitEntry.deleteMany({ where: { key } });
+    }
+  });
+
+  it("enables Postgres row security on private data", async () => {
+    const rows = await prisma.$queryRaw<{ relrowsecurity: boolean }[]>`
+      SELECT relrowsecurity FROM pg_class WHERE relnamespace = current_schema()::regnamespace
+        AND relname IN ('User', 'Session', 'Payment', 'Booking', 'VerificationToken')
+    `;
+    expect(rows).toHaveLength(5);
+    expect(rows.every(row => row.relrowsecurity)).toBe(true);
   });
 
   it("never exposes private registration numbers in public fleet projections", async () => {
@@ -205,6 +234,7 @@ describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () =>
             order_id: orderId,
             amount: booking!.pricingSnapshot!.payableNowPaise,
             currency: "INR",
+            status: "captured",
             method: "upi",
           },
         },

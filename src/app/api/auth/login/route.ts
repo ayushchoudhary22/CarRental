@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { createSession, verifyPassword } from "@/lib/auth";
+import { createSession, hashToken, verifyPassword } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getRequestIp, writeAuditLog } from "@/lib/audit";
 import { getZodErrorMessage, loginSchema } from "@/lib/validation";
@@ -18,12 +18,9 @@ export async function POST(request: NextRequest) {
     const { email, password } = parsed.data;
     const portal = body?.portal === "admin" ? "admin" : "customer";
 
-    const rate = await checkRateLimit({
-      key: `login:${ip}:${email}`,
-      limit: 10,
-      windowSeconds: 900,
-    });
-    if (!rate.allowed) {
+    const accountKey = "login:account:" + hashToken(email);
+    const network = await checkRateLimit({ key: "login:ip:" + hashToken(ip), limit: 60, windowSeconds: 900 });
+    if (!network.allowed || !(await checkRateLimit({ key: accountKey, limit: 10, windowSeconds: 900 })).allowed) {
       return NextResponse.json(
         { error: "Too many login attempts. Please wait 15 minutes before trying again." },
         { status: 429 }
@@ -63,6 +60,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    await prisma.rateLimitEntry.deleteMany({ where: { key: accountKey } });
     await createSession(user.id);
 
     await writeAuditLog({

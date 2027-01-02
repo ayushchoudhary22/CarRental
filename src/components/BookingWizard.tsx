@@ -160,7 +160,7 @@ export function BookingWizard({
           pickupTime,
           returnDate,
           returnTime,
-          estimatedKm: Number.parseInt(estimatedKm, 10) || 250,
+          estimatedKm: Number(estimatedKm),
         }),
       });
       const data = await res.json();
@@ -238,7 +238,7 @@ export function BookingWizard({
           pickupTime,
           returnDate,
           returnTime,
-          estimatedKm: Number.parseInt(estimatedKm, 10),
+          estimatedKm: Number(estimatedKm),
           pickupLocation,
           destination,
           customerName,

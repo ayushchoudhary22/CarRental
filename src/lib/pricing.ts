@@ -69,11 +69,12 @@ export function calculateRentalQuote(input: PricingCalculationInput): PricingBre
   const { vehicle, policy, pickupAt, returnAt, estimatedKm } = input;
 
   const durationMs = returnAt.getTime() - pickupAt.getTime();
-  if (durationMs <= 0) {
+  if (!Number.isFinite(durationMs) || durationMs <= 0) {
     throw new Error("Return date and time must be after pickup date and time.");
   }
-  if (!Number.isInteger(estimatedKm) || estimatedKm <= 0) {
-    throw new Error("Estimated kilometres must be a positive integer.");
+  if (durationMs > 365 * MS_PER_DAY) throw new Error("Rental cannot exceed 365 days.");
+  if (!Number.isInteger(estimatedKm) || estimatedKm < 10 || estimatedKm > 50000) {
+    throw new Error("Enter a whole distance between 10 and 50000 km.");
   }
 
   const durationHours = Math.max(1, Math.ceil(durationMs / MS_PER_HOUR));

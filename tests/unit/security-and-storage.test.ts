@@ -31,6 +31,7 @@ describe("Security: Image Validation & Razorpay HMAC Verification", () => {
     await expect(
       processAndStoreVehicleImage({
         fileBuffer: fakeBuffer,
+        originalName: "test.jpg",
         declaredMimeType: "image/jpeg",
       })
     ).rejects.toThrow(/File signature validation failed/);
@@ -50,8 +51,13 @@ describe("Security: Image Validation & Razorpay HMAC Verification", () => {
 
     expect(detectImageMagicBytes(validPng)).toBe("png");
 
+    await expect(processAndStoreVehicleImage({
+      fileBuffer: validPng, originalName: "test.jpg", declaredMimeType: "image/png",
+    })).rejects.toThrow(/must match/);
+
     const stored = await processAndStoreVehicleImage({
       fileBuffer: validPng,
+      originalName: "test.png",
       declaredMimeType: "image/png",
     });
 

@@ -33,7 +33,7 @@ export async function createRazorpayOrderForBooking(params: {
   const policy = await getDefaultRentalPolicy();
 
   const booking = await prisma.booking.findUnique({
-    where: { id: params.bookingId },
+    where: { id: params.bookingId, customerId: params.customerId },
     include: {
       pricingSnapshot: true,
       vehicle: {
@@ -56,7 +56,8 @@ export async function createRazorpayOrderForBooking(params: {
   if (booking.bookingStatus === BookingStatus.CONFIRMED) {
     throw new Error("This booking is already confirmed and paid.");
   }
-  if (booking.bookingStatus === BookingStatus.CANCELLED || booking.bookingStatus === BookingStatus.COMPLETED) {
+  if (booking.bookingStatus !== BookingStatus.PENDING_PAYMENT &&
+      booking.bookingStatus !== BookingStatus.PAYMENT_FAILED && booking.bookingStatus !== BookingStatus.EXPIRED) {
     throw new Error("This booking cannot accept payments in its current state.");
   }
 
@@ -85,7 +86,7 @@ export async function createRazorpayOrderForBooking(params: {
 
       const nextHold = new Date(Date.now() + policy.reservationHoldMinutes * 60 * 1000);
       await tx.booking.update({
-        where: { id: booking.id },
+        where: { id: booking.id, bookingStatus: { in: [BookingStatus.EXPIRED, BookingStatus.PAYMENT_FAILED] } },
         data: {
           bookingStatus: BookingStatus.PENDING_PAYMENT,
           paymentStatus: BookingPaymentStatus.PENDING,
@@ -179,7 +180,7 @@ export async function createRazorpayOrderForBooking(params: {
   };
 }
 
-export async function markBookingPaidAndConfirmed(params: {
+async function markBookingPaidAndConfirmed(params: {
   bookingId: string;
   razorpayOrderId: string;
   razorpayPaymentId: string;
@@ -189,6 +190,8 @@ export async function markBookingPaidAndConfirmed(params: {
   actorId?: string | null;
 }) {
   const result = await prisma.$transaction(async (tx) => {
+    // Serialize callbacks and webhooks for the same reservation, including different orders.
+    await tx.$queryRaw`SELECT id FROM "Booking" WHERE id = ${params.bookingId} FOR UPDATE`;
     const payment = await tx.payment.findUnique({
       where: { razorpayOrderId: params.razorpayOrderId },
       include: {
@@ -205,8 +208,16 @@ export async function markBookingPaidAndConfirmed(params: {
       throw new Error("Payment order record not found for this booking.");
     }
 
-    if (payment.status === PaymentStatus.CAPTURED && payment.booking.bookingStatus === BookingStatus.CONFIRMED) {
+    if (payment.status === PaymentStatus.CAPTURED && payment.razorpayPaymentId === params.razorpayPaymentId) {
       return { booking: payment.booking, payment, alreadyConfirmed: true };
+    }
+
+    if (payment.booking.bookingStatus !== BookingStatus.PENDING_PAYMENT ||
+        !payment.booking.reservationExpiresAt || payment.booking.reservationExpiresAt <= new Date() ||
+        payment.amountPaise !== payment.booking.pricingSnapshot?.payableNowPaise ||
+        payment.currency !== "INR" || payment.amountPaise <= 0 ||
+        (payment.status !== PaymentStatus.CREATED && payment.status !== PaymentStatus.AUTHORIZED)) {
+      throw new Error("Payment requires reconciliation before confirmation.");
     }
 
     const updatedPayment = await tx.payment.update({
@@ -279,7 +290,8 @@ export async function verifyCheckoutCallbackAndCapture(params: {
   razorpaySignature: string;
 }) {
   const payment = await prisma.payment.findUnique({
-    where: { razorpayOrderId: params.razorpayOrderId },
+    where: { razorpayOrderId: params.razorpayOrderId, bookingId: params.bookingId,
+      booking: { customerId: params.customerId } },
     include: {
       booking: {
         include: { pricingSnapshot: true },
@@ -320,7 +332,7 @@ export async function verifyCheckoutCallbackAndCapture(params: {
   const rzp = createRazorpayClient();
   let rzpPayment = await rzp.payments.fetch(params.razorpayPaymentId);
 
-  if (rzpPayment.order_id !== params.razorpayOrderId) {
+  if (rzpPayment.id !== params.razorpayPaymentId || rzpPayment.order_id !== params.razorpayOrderId) {
     throw new Error("Razorpay payment order mismatch.");
   }
   if (Number(rzpPayment.amount) !== payment.amountPaise || rzpPayment.currency !== "INR") {
@@ -328,13 +340,22 @@ export async function verifyCheckoutCallbackAndCapture(params: {
   }
 
   if (rzpPayment.status === "authorized") {
+    if (payment.booking.bookingStatus !== BookingStatus.PENDING_PAYMENT ||
+        !payment.booking.reservationExpiresAt || payment.booking.reservationExpiresAt <= new Date() ||
+        payment.booking.pricingSnapshot?.payableNowPaise !== payment.amountPaise) {
+      throw new Error("Reservation is no longer awaiting this payment.");
+    }
     rzpPayment = await rzp.payments.capture(params.razorpayPaymentId, payment.amountPaise, "INR");
   }
 
+  if (rzpPayment.id !== params.razorpayPaymentId || rzpPayment.order_id !== params.razorpayOrderId ||
+      Number(rzpPayment.amount) !== payment.amountPaise || rzpPayment.currency !== "INR") {
+    throw new Error("Provider response does not match the payment order.");
+  }
   if (rzpPayment.status === "failed") {
     await prisma.$transaction([
-      prisma.payment.update({
-        where: { id: payment.id },
+      prisma.payment.updateMany({
+        where: { id: payment.id, status: { in: [PaymentStatus.CREATED, PaymentStatus.AUTHORIZED] } },
         data: {
           razorpayPaymentId: params.razorpayPaymentId,
           status: PaymentStatus.FAILED,
@@ -343,8 +364,8 @@ export async function verifyCheckoutCallbackAndCapture(params: {
           rawPaymentPayload: rzpPayment as unknown as Prisma.InputJsonValue,
         },
       }),
-      prisma.booking.update({
-        where: { id: params.bookingId },
+      prisma.booking.updateMany({
+        where: { id: params.bookingId, bookingStatus: BookingStatus.PENDING_PAYMENT },
         data: {
           bookingStatus: BookingStatus.PAYMENT_FAILED,
           paymentStatus: BookingPaymentStatus.FAILED,
@@ -356,8 +377,8 @@ export async function verifyCheckoutCallbackAndCapture(params: {
 
   if (rzpPayment.status !== "captured") {
     // Still pending (e.g. bank/UPI delay) - keep hold pending and let webhook finalize
-    await prisma.payment.update({
-      where: { id: payment.id },
+    await prisma.payment.updateMany({
+      where: { id: payment.id, status: PaymentStatus.CREATED },
       data: {
         razorpayPaymentId: params.razorpayPaymentId,
         razorpaySignature: params.razorpaySignature,
@@ -406,29 +427,7 @@ export async function recordCheckoutFailure(params: {
     return;
   }
 
-  if (params.razorpayOrderId) {
-    await prisma.payment.updateMany({
-      where: {
-        bookingId: booking.id,
-        razorpayOrderId: params.razorpayOrderId,
-        status: { in: [PaymentStatus.CREATED, PaymentStatus.AUTHORIZED] },
-      },
-      data: {
-        status: PaymentStatus.FAILED,
-        failureCode: params.code?.slice(0, 80) ?? null,
-        failureDescription: params.description?.slice(0, 300) ?? null,
-      },
-    });
-  }
-
-  await prisma.booking.update({
-    where: { id: booking.id },
-    data: {
-      bookingStatus: BookingStatus.PAYMENT_FAILED,
-      paymentStatus: BookingPaymentStatus.FAILED,
-    },
-  });
-
+  // The browser can report a dismissed checkout but only the provider controls payment state.
   await writeAuditLog({
     actorId: params.customerId,
     actorRole: "CUSTOMER",
@@ -486,12 +485,19 @@ export async function handleRazorpayWebhook(params: {
       err instanceof Prisma.PrismaClientKnownRequestError &&
       err.code === "P2002"
     ) {
-      return {
-        status: 200,
-        body: { ok: true, duplicate: true, eventId },
-      };
+      // Retry a previously failed capture with the identical signed payload.
+      // Atomic claim prevents simultaneous redeliveries from both handling it.
+      const retry = eventType === "payment.captured" && await prisma.webhookEvent.updateMany({
+        where: { eventId, processedAt: null, processingError: { not: null },
+          payload: { equals: payload as Prisma.InputJsonValue } },
+        data: { processingError: null },
+      });
+      if (!retry || !retry.count) {
+        return { status: 200, body: { ok: true, duplicate: true, eventId } };
+      }
+    } else {
+      throw err;
     }
-    throw err;
   }
 
   try {
@@ -505,7 +511,10 @@ export async function handleRazorpayWebhook(params: {
       const paymentRecord = await prisma.payment.findUnique({
         where: { razorpayOrderId: orderId },
       });
-      if (paymentRecord && paymentRecord.amountPaise === amount) {
+      if (!paymentRecord || !paymentId || !orderId || paymentRecord.amountPaise !== amount ||
+          paymentEntity.currency !== "INR" || paymentEntity.status !== "captured") {
+        throw new Error("Capture does not match an INR order.");
+      } else {
         await markBookingPaidAndConfirmed({
           bookingId: paymentRecord.bookingId,
           razorpayOrderId: orderId,
@@ -533,8 +542,8 @@ export async function handleRazorpayWebhook(params: {
         include: { booking: true },
       });
       if (paymentRecord && paymentRecord.status !== PaymentStatus.CAPTURED) {
-        await prisma.payment.update({
-          where: { id: paymentRecord.id },
+        await prisma.payment.updateMany({
+          where: { id: paymentRecord.id, status: { in: [PaymentStatus.CREATED, PaymentStatus.AUTHORIZED] } },
           data: {
             razorpayPaymentId: paymentId || paymentRecord.razorpayPaymentId,
             status: PaymentStatus.FAILED,
@@ -548,8 +557,8 @@ export async function handleRazorpayWebhook(params: {
           },
         });
         if (paymentRecord.booking.bookingStatus === BookingStatus.PENDING_PAYMENT) {
-          await prisma.booking.update({
-            where: { id: paymentRecord.bookingId },
+          await prisma.booking.updateMany({
+            where: { id: paymentRecord.bookingId, bookingStatus: BookingStatus.PENDING_PAYMENT },
             data: {
               bookingStatus: BookingStatus.PAYMENT_FAILED,
               paymentStatus: BookingPaymentStatus.FAILED,
@@ -643,6 +652,6 @@ export async function handleRazorpayWebhook(params: {
       where: { eventId },
       data: { processingError: message },
     });
-    return { status: 500, body: { error: message } };
+    return { status: 500, body: { error: "Webhook processing failed." } };
   }
 }
