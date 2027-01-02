@@ -249,7 +249,7 @@ input, select, textarea, img { max-width: 100%; }
 /* Keep the frame still as the car moves into view. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .fleet-entry > div:first-child img {
+    .home-scenes .fleet-entry > div:first-child img {
       animation: approach-car linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 55%;
@@ -259,4 +259,51 @@ input, select, textarea, img { max-width: 100%; }
 @keyframes approach-car {
   from { transform: translateX(-2%) scale(1.055); }
   to { transform: none; }
+}
+
+/* The stationary frame drives the timeline so moving the image never alters scroll progress. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+    .fleet-drive [data-vehicle] {
+      view-timeline-name: --car;
+    }
+    .fleet-drive [data-vehicle="illustration"] img {
+      animation: drive-past linear both;
+      animation-timeline: --car;
+    }
+    .fleet-drive [data-vehicle="photo"] img {
+      animation: pan-past linear both;
+      animation-timeline: --car;
+    }
+    .fleet-drive [data-vehicle]:not([data-vehicle="placeholder"])::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--brass);
+      transform-origin: left;
+      animation: travel-line linear both;
+      animation-timeline: --car;
+    }
+  }
+}
+
+@keyframes drive-past {
+  0% { transform: translateX(62%) scale(.82); }
+  15% { transform: translateX(19%) scale(.92); }
+  36%, 64% { transform: none; }
+  85% { transform: translateX(-18%) scale(.95); }
+  100% { transform: translateX(-62%) scale(.85); }
+}
+
+@keyframes pan-past {
+  0% { transform: translateX(8%) scale(1.17); }
+  36%, 64% { transform: none; }
+  100% { transform: translateX(-8%) scale(1.17); }
+}
+
+@keyframes travel-line {
+  0% { transform: scaleX(0); }
+  42%, 65% { transform: scaleX(1); }
+  100% { transform: translateX(-100%); }
 }

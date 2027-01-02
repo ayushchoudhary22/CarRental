@@ -24,7 +24,7 @@ export function VehicleVisual({
 }: VehicleVisualProps) {
   if (src) {
     return (
-      <div className={`relative w-full overflow-hidden bg-ink ${className}`}>
+      <div data-vehicle="photo" className={`relative w-full overflow-hidden bg-ink ${className}`}>
         <Image
           src={src}
           alt={alt}
@@ -40,7 +40,7 @@ export function VehicleVisual({
   const model = isSampleData && ["dzire", "city", "ertiga", "innova", "fortuner"]
     .find(name => vehicleName.toLowerCase().includes(name));
   return (
-    <div className={`relative w-full overflow-hidden bg-[#fefbf0] ${className}`}>
+    <div data-vehicle={model ? "illustration" : "placeholder"} className={`relative w-full overflow-hidden bg-[#fefbf0] ${className}`}>
       <Image src={`/${model || "covered"}.webp`} fill sizes={sizes} preload={priority}
         alt={model ? `Illustration of ${vehicleName}` : "Vehicle photo unavailable"}
         className="object-contain p-6" />
