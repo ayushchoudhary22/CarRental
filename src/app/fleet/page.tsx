@@ -140,7 +140,7 @@ export default async function FleetPage({
           </Link>
         </div>
       ) : (
-        <div className="fleet-list mt-8">
+        <div className="fleet-list fleet-drive mt-8">
           {vehicles.map((vehicle) => {
             const categoryLabel = CATEGORY_LABELS[vehicle.category] || vehicle.category;
             return (
