@@ -18,7 +18,7 @@ type DbClient = Prisma.TransactionClient | typeof prisma;
  */
 export async function expireStaleReservations(
   db: DbClient = prisma,
-  vehicleId?: string
+  vehicleId?: string,
 ): Promise<number> {
   const now = new Date();
   const result = await db.booking.updateMany({
@@ -49,6 +49,25 @@ export function intervalsOverlapWithBuffer(params: {
   const bEndWithBuffer = params.endB.getTime() + bufferMs;
 
   return aStart < bEndWithBuffer && bStart < aEndWithBuffer;
+}
+
+function blockingAt(now: Date): Prisma.BookingWhereInput {
+  return {
+    bookingStatus: { in: BLOCKING_BOOKING_STATUSES },
+    OR: [
+      { bookingStatus: { in: [BookingStatus.CONFIRMED, BookingStatus.IN_PROGRESS] } },
+      {
+        bookingStatus: BookingStatus.PENDING_PAYMENT,
+        reservationExpiresAt: { gt: now },
+      },
+    ],
+  };
+}
+
+function validAmounts(pricing: PricingBreakdown) {
+  return [pricing.totalEstimatedPaise, pricing.payableNowPaise].every(
+    (amount) => Number.isSafeInteger(amount) && amount >= 1 && amount <= 2147483647,
+  );
 }
 
 export async function checkVehicleAvailability(params: {
@@ -91,7 +110,10 @@ export async function checkVehicleAvailability(params: {
   }
 
   if (!vehicle.isAvailable) {
-    return { available: false, reason: "This vehicle is temporarily marked unavailable by the operator." };
+    return {
+      available: false,
+      reason: "This vehicle is temporarily marked unavailable by the operator.",
+    };
   }
 
   const pricing = calculateRentalQuote({
@@ -102,9 +124,7 @@ export async function checkVehicleAvailability(params: {
     estimatedKm: params.estimatedKm,
   });
 
-  if ([pricing.totalEstimatedPaise, pricing.payableNowPaise].some(
-    amount => !Number.isSafeInteger(amount) || amount < 1 || amount > 2147483647
-  )) return { available: false, reason: "This trip requires a custom quote." };
+  if (!validAmounts(pricing)) return { available: false, reason: "This trip requires a custom quote." };
 
   const bufferMs = Math.max(0, policy.bufferMinutesBetweenBookings) * 60 * 1000;
   const queryStart = new Date(params.pickupAt.getTime() - bufferMs);
@@ -115,14 +135,7 @@ export async function checkVehicleAvailability(params: {
       where: {
         vehicleId: params.vehicleId,
         ...(params.excludeBookingId ? { id: { not: params.excludeBookingId } } : {}),
-        bookingStatus: { in: BLOCKING_BOOKING_STATUSES },
-        OR: [
-          { bookingStatus: { in: [BookingStatus.CONFIRMED, BookingStatus.IN_PROGRESS] } },
-          {
-            bookingStatus: BookingStatus.PENDING_PAYMENT,
-            reservationExpiresAt: { gt: now },
-          },
-        ],
+        ...blockingAt(now),
         pickupAt: { lt: queryEnd },
         returnAt: { gt: queryStart },
       },
@@ -211,85 +224,107 @@ export async function findAlternativesForSlot(params: {
   returnAt: Date;
   estimatedKm: number;
 }) {
-  const otherVehicles = await prisma.vehicle.findMany({
-    where: {
-      id: { not: params.vehicleId },
-      isActive: true,
-      isAvailable: true,
-    },
-    orderBy: [{ isFeatured: "desc" }, { perKmRatePaise: "asc" }],
+  const alternativeSlots: Array<{ pickupAt: string; returnAt: string }> = [];
+  const now = new Date();
+  const { vehicleId, pickupAt, returnAt, estimatedKm } = params;
+  const duration = +returnAt - +pickupAt;
+  const day = 86400000;
+  if (!Number.isFinite(duration) || duration <= 0 || duration > 365 * day) {
+    return { alternativeCars: [], alternativeSlots };
+  }
+
+  // Read one bounded calendar for the fleet. Final reservations still recheck under lock.
+  const policy = await getDefaultRentalPolicy();
+  const bufferMinutes = policy.bufferMinutesBetweenBookings;
+  const start = new Date(+pickupAt - bufferMinutes * 60000);
+  const end = new Date(+returnAt + 3 * day + bufferMinutes * 60000);
+  const cars = await prisma.vehicle.findMany({
+    where: { isActive: true, isAvailable: true },
+    orderBy: [{ isFeatured: "desc" }, { perKmRatePaise: "asc" }, { slug: "asc" }],
     select: {
       id: true,
       slug: true,
       name: true,
-      brand: true,
-      model: true,
       category: true,
       seatingCapacity: true,
       luggageCapacity: true,
-      perKmRatePaise: true,
       mainImageUrl: true,
       mainImageAlt: true,
+      perKmRatePaise: true,
+      dailyRentalRatePaise: true,
+      minRentalDays: true,
+      minDailyKm: true,
+      extraKmRatePaise: true,
+      driverAllowancePaise: true,
+      estimatedTollPerDayPaise: true,
+      estimatedParkingPerDayPaise: true,
+      securityDepositPaise: true,
+      tollPolicy: true,
+      parkingPolicy: true,
+      bookings: {
+        where: {
+          ...blockingAt(now),
+          pickupAt: { lt: end },
+          returnAt: { gt: start },
+        },
+        select: { pickupAt: true, returnAt: true },
+      },
+      availabilityBlocks: {
+        where: { startAt: { lt: end }, endAt: { gt: start } },
+        select: { startAt: true, endAt: true },
+      },
     },
   });
 
-  const alternativeCars: Array<{
-    id: string;
-    slug: string;
-    name: string;
-    category: string;
-    seatingCapacity: number;
-    luggageCapacity: number;
-    perKmRatePaise: number;
-    mainImageUrl: string | null;
-    mainImageAlt: string | null;
-    totalEstimatedPaise: number;
-  }> = [];
-
-  for (const car of otherVehicles) {
-    const res = await checkVehicleAvailability({
-      vehicleId: car.id,
-      pickupAt: params.pickupAt,
-      returnAt: params.returnAt,
-      estimatedKm: params.estimatedKm,
-    });
-    if (res.available && res.pricing) {
-      alternativeCars.push({
-        id: car.id,
-        slug: car.slug,
-        name: car.name,
-        category: car.category,
-        seatingCapacity: car.seatingCapacity,
-        luggageCapacity: car.luggageCapacity,
-        perKmRatePaise: car.perKmRatePaise,
-        mainImageUrl: car.mainImageUrl,
-        mainImageAlt: car.mainImageAlt,
-        totalEstimatedPaise: res.pricing.totalEstimatedPaise,
-      });
+  const alternativeCars = cars.flatMap((car) => {
+    function open(from: Date, to: Date) {
+      if (+from < +now - 5 * 60000) return false;
+      const overlaps = (startB: Date, endB: Date) =>
+        intervalsOverlapWithBuffer({ startA: from, endA: to, startB, endB, bufferMinutes });
+      return (
+        !car.bookings.some((b) => overlaps(b.pickupAt, b.returnAt)) &&
+        !car.availabilityBlocks.some((b) => overlaps(b.startAt, b.endAt))
+      );
     }
-  }
 
-  // Also suggest up to 2 nearby alternative dates for the selected vehicle
-  const durationMs = params.returnAt.getTime() - params.pickupAt.getTime();
-  const alternativeSlots: Array<{ pickupAt: string; returnAt: string }> = [];
-
-  for (const shiftHours of [24, 48, 72]) {
-    if (alternativeSlots.length >= 2) break;
-    const shiftedPickup = new Date(params.pickupAt.getTime() + shiftHours * 60 * 60 * 1000);
-    const shiftedReturn = new Date(shiftedPickup.getTime() + durationMs);
-    const check = await checkVehicleAvailability({
-      vehicleId: params.vehicleId,
-      pickupAt: shiftedPickup,
-      returnAt: shiftedReturn,
-      estimatedKm: params.estimatedKm,
-    });
-    if (check.available) {
-      alternativeSlots.push({
-        pickupAt: shiftedPickup.toISOString(),
-        returnAt: shiftedReturn.toISOString(),
-      });
+    if (car.id === vehicleId) {
+      for (const shift of [day, 2 * day, 3 * day]) {
+        const from = new Date(+pickupAt + shift);
+        const to = new Date(+returnAt + shift);
+        if (open(from, to))
+          alternativeSlots.push({ pickupAt: from.toISOString(), returnAt: to.toISOString() });
+        if (alternativeSlots.length === 2) break;
+      }
+      return [];
     }
-  }
-
+    if (!open(pickupAt, returnAt)) return [];
+    const quote = calculateRentalQuote({ vehicle: car, policy, pickupAt, returnAt, estimatedKm });
+    if (!validAmounts(quote)) return [];
+    const {
+      id,
+      slug,
+      name,
+      category,
+      seatingCapacity,
+      luggageCapacity,
+      perKmRatePaise,
+      mainImageUrl,
+      mainImageAlt,
+    } = car;
+    return [
+      {
+        id,
+        slug,
+        name,
+        category,
+        seatingCapacity,
+        luggageCapacity,
+        perKmRatePaise,
+        mainImageUrl,
+        mainImageAlt,
+        totalEstimatedPaise: quote.totalEstimatedPaise,
+      },
+    ];
+  });
   return { alternativeCars, alternativeSlots };
 }

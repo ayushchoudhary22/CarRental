@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPublicFleet } from "@/lib/vehicle-queries";
+import { getBookingFleet } from "@/lib/vehicle-queries";
 import { getCurrentUser } from "@/lib/auth";
 import { getRazorpayConfig } from "@/lib/env";
 import { getDefaultRentalPolicy } from "@/lib/settings";
@@ -17,9 +17,9 @@ export default async function BookPage({
 }: {
   searchParams: Promise<{ vehicle?: string; pickup?: string; drop?: string; location?: string; km?: string }>;
 }) {
-  const sp = await searchParams;
-  const [vehicles, user, policy] = await Promise.all([
-    getPublicFleet(),
+  const [sp, vehicles, user, policy] = await Promise.all([
+    searchParams,
+    getBookingFleet(),
     getCurrentUser(),
     getDefaultRentalPolicy(),
   ]);

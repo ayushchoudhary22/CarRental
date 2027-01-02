@@ -4,32 +4,16 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { formatDateIST, formatDateTimeIST, formatINRPaise } from "@/lib/format";
 import type { PricingBreakdown } from "@/lib/pricing";
-import { RazorpayCheckoutButton } from "@/components/RazorpayCheckoutButton";
+import dynamic from "next/dynamic";
 import { VehicleVisual } from "@/components/VehicleVisual";
 
-export interface BookableVehicle {
-  id: string;
-  slug: string;
-  name: string;
-  brand: string;
-  model: string;
-  manufacturingYear: number;
-  category: string;
-  seatingCapacity: number;
-  luggageCapacity: number;
-  hasAc: boolean;
-  transmission: string;
-  fuelType: string;
-  mainImageUrl: string | null;
-  mainImageAlt: string | null;
-  perKmRatePaise: number;
-  dailyRentalRatePaise: number;
-  minRentalDays: number;
-  minDailyKm: number;
-  driverAllowancePaise: number;
-  isAvailable: boolean;
-  isSampleData: boolean;
-}
+import type { getBookingFleet } from "@/lib/vehicle-queries";
+
+const RazorpayCheckoutButton = dynamic(() =>
+  import("@/components/RazorpayCheckoutButton").then(module => module.RazorpayCheckoutButton)
+);
+
+export type BookableVehicle = Awaited<ReturnType<typeof getBookingFleet>>[number];
 
 interface AlternativeCar {
   id: string;

@@ -49,6 +49,23 @@ export const PUBLIC_VEHICLE_SELECT = {
   },
 };
 
+// Shared scalar projection. Booking does not need descriptions, galleries or policy details.
+const bookingFields = {
+  id: true, slug: true, name: true, category: true, brand: true,
+  manufacturingYear: true, mainImageUrl: true, mainImageAlt: true,
+  seatingCapacity: true, luggageCapacity: true, hasAc: true,
+  isAvailable: true, isSampleData: true, perKmRatePaise: true,
+  dailyRentalRatePaise: true, minDailyKm: true, driverAllowancePaise: true,
+} as const;
+
+export function getBookingFleet() {
+  return prisma.vehicle.findMany({
+    where: { isActive: true },
+    orderBy: [{ isFeatured: "desc" }, { perKmRatePaise: "asc" }, { slug: "asc" }],
+    select: bookingFields,
+  });
+}
+
 // Card and estimator reads skip galleries, specifications and registration data.
 export function getFleetCards(filters?: { category?: VehicleCategory; minSeats?: number }) {
   return prisma.vehicle.findMany({
@@ -59,12 +76,9 @@ export function getFleetCards(filters?: { category?: VehicleCategory; minSeats?:
     },
     orderBy: [{ isFeatured: "desc" }, { perKmRatePaise: "asc" }, { slug: "asc" }],
     select: {
-      id: true, slug: true, name: true, category: true, brand: true, model: true,
-      manufacturingYear: true, mainImageUrl: true, mainImageAlt: true, description: true,
-      seatingCapacity: true, luggageCapacity: true, hasAc: true, transmission: true,
-      fuelType: true, isAvailable: true, isSampleData: true, perKmRatePaise: true,
-      dailyRentalRatePaise: true, minRentalDays: true, minDailyKm: true,
-      extraKmRatePaise: true, driverAllowancePaise: true, estimatedTollPerDayPaise: true,
+      ...bookingFields, model: true, description: true, transmission: true,
+      fuelType: true, minRentalDays: true, extraKmRatePaise: true,
+      estimatedTollPerDayPaise: true,
       estimatedParkingPerDayPaise: true, securityDepositPaise: true, tollPolicy: true,
       parkingPolicy: true,
     },
