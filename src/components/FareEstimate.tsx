@@ -38,6 +38,7 @@ export function FareEstimate({
   pickup: string;
 }) {
   const [slug, setSlug] = useState(cars[0]?.slug);
+  const [route, setRoute] = useState("");
   const [days, setDays] = useState("1");
   const [distance, setDistance] = useState("300");
   const trip = trips.find((t) => String(t.days) === days && String(t.km) === distance);
@@ -89,6 +90,7 @@ export function FareEstimate({
                     key={t.city}
                     aria-pressed={trip === t}
                     onClick={() => {
+                      setRoute(t.city);
                       setDays(String(t.days));
                       setDistance(String(t.km));
                     }}
@@ -151,6 +153,7 @@ export function FareEstimate({
             </div>
             {quote && (
               <>
+                {trip && route === trip.city && <input type="hidden" name="destination" value={trip.city} />}
                 <input type="hidden" name="pickup" value={pickup} />
                 <input type="hidden" name="drop" value={returnAt.toISOString().slice(0, 10)} />
                 <div className={styles.details}>

@@ -14,7 +14,7 @@ test("round trip estimate carries through to a live vehicle quote", async ({ pag
   await expect(page).toHaveURL(/\/book\?.*vehicle=honda-city-zx/);
   await page.getByRole("button", { name: "Continue to Journey Details" }).click();
   await expect(page.getByLabel(/Estimated Total Distance/)).toHaveValue("820");
-  await page.getByLabel("Destination / Route").fill("Udaipur");
+  await expect(page.getByLabel("Destination / Route")).toHaveValue("Udaipur");
   await page.getByRole("button", { name: "Check Availability & Quote" }).click();
   await expect(page.getByText(/Honda City ZX is open for your schedule/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Continue to Passenger Details" })).toBeEnabled();
@@ -45,4 +45,39 @@ test("the 360 viewer responds to keyboard control", async ({ page }) => {
   await viewer.press("End");
   await viewer.press("ArrowRight");
   await expect(viewer).toHaveAttribute("aria-valuenow", "0");
+});
+
+test("changing a car preserves the selection when returning from journey details", async ({ page }) => {
+  await page.goto("/book");
+  const car = "Toyota Innova Crysta GX";
+  const picker = page.getByRole("combobox", { name: "Choose your car" });
+  if (await picker.isVisible()) {
+    await picker.selectOption({ label: car });
+  } else {
+    await page.getByRole("radio", { name: new RegExp(car) }).check();
+  }
+  const preview = page.getByRole("heading", { name: car });
+  await expect(preview).toBeVisible();
+  await page.getByRole("button", { name: "Continue to Journey Details" }).click();
+  await expect(page.getByRole("navigation", { name: /Step 2 of 6/ })).toBeFocused();
+  await page.getByRole("button", { name: "Change Car" }).click();
+  await expect(preview).toBeVisible();
+});
+
+test("navigate to the fleet, filter by seats and reset", async ({ page }) => {
+  const menu = page.getByRole("button", { name: "Toggle navigation menu" });
+  if (await menu.isVisible()) {
+    await menu.click();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+  }
+  await page.locator("header").getByRole("link", { name: "Our Fleet" }).click();
+  await page.getByLabel("Minimum Seats").selectOption("7");
+  await page.getByRole("button", { name: "Apply filters" }).click();
+  const cars = page.locator(".fleet-entry");
+  await expect(cars).toHaveCount(3);
+  await page.getByRole("link", { name: "Reset" }).click();
+  await expect(cars).toHaveCount(5);
 });

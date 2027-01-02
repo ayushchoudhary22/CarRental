@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ vehicle?: string; pickup?: string; drop?: string; location?: string; km?: string }>;
+  searchParams: Promise<{ vehicle?: string; pickup?: string; drop?: string; location?: string; destination?: string; km?: string }>;
 }) {
   const [sp, vehicles, user, policy] = await Promise.all([
     searchParams,
@@ -36,21 +36,14 @@ export default async function BookPage({
   const pickupDate = validDate(sp.pickup) && sp.pickup >= today ? sp.pickup : defaults.pickupDate;
   const returnDate = validDate(sp.drop) && sp.drop >= pickupDate
     ? sp.drop : pickupDate > defaults.returnDate ? pickupDate : defaults.returnDate;
+  const destination = typeof sp.destination === "string" ? sp.destination.trim().slice(0, 240) : "";
   const location = ["Jaipur City", "Jaipur Airport", "Jaipur Junction"].find(item => item === sp.location);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <header className="mb-8 border-b border-[#DFD8C8] pb-6">
-        <p className="eyebrow">
-          Online Reservation · Jaipur
-        </p>
-        <h1 className="font-editorial mt-2 text-3xl sm:text-5xl font-medium text-ink">
-          Book Your Journey
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          Select your vehicle, enter pickup and return schedule in IST, verify live fleet
-          availability, and complete checkout securely.
-        </p>
+      <header className="trip-title">
+        <p className="eyebrow">Reservations · Jaipur</p>
+        <h1>Book your <em>journey</em></h1>
       </header>
 
       {vehicles.length === 0 ? (
@@ -64,7 +57,8 @@ export default async function BookPage({
         <BookingWizard
           vehicles={vehicles}
           initialVehicleSlug={sp.vehicle}
-          key={JSON.stringify([location, pickupDate, returnDate, sp.vehicle, distance])}
+          defaultDestination={destination}
+          key={JSON.stringify([location, destination, pickupDate, returnDate, sp.vehicle, distance])}
           defaultDistance={distance}
           defaultLocation={location}
           defaultPickupDate={pickupDate}
