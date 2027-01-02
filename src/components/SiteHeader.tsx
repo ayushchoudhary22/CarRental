@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
@@ -24,6 +24,7 @@ const NAV_LINKS = [
 ];
 
 export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
+  const toggle = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoutError, setLogoutError] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -52,11 +53,21 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
   }
 
   return (
-    <header className="masthead sticky top-0 z-40 border-b border-[#DFD8C8] bg-paper">
+    <header
+      onKeyDown={(event) => {
+        if (menuOpen && event.key === "Escape") {
+          setMenuOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}
+      className="masthead sticky top-0 z-40 border-b border-[#DFD8C8] bg-paper">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3 text-ink focus:outline-none"
+          className="flex items-center gap-3 text-ink"
           onClick={() => setMenuOpen(false)}
         >
           {logoUrl ? (
@@ -150,7 +161,8 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
         <button
           type="button"
           className="lg:hidden p-2 text-ink"
-          aria-controls="site-menu"
+          ref={toggle}
+          aria-controls={menuOpen ? "site-menu" : undefined}
           aria-expanded={menuOpen}
           aria-label="Toggle navigation menu"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -166,6 +178,7 @@ export function SiteHeader({ companyName, logoUrl, user }: SiteHeaderProps) {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
                 className="py-1.5 text-base font-medium text-ink border-b border-[#EFEAE0]"
               >

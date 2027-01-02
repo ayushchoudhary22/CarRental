@@ -4,6 +4,7 @@ import "@fontsource-variable/eb-garamond";
 import "@fontsource-variable/eb-garamond/wght-italic.css";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
+import "./customer.css";
 import { getCurrentUser } from "@/lib/auth";
 import { getPublicSettings } from "@/lib/settings";
 import { getAppUrl } from "@/lib/env";
@@ -79,12 +80,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <LenisProvider>
+          <a className="skip-content" href="#main-content">Skip to content</a>
           <SiteHeader
             companyName={settings.companyName}
             logoUrl={"logoUrl" in settings ? settings.logoUrl : null}
             user={user ? { id: user.id, fullName: user.fullName, role: user.role } : null}
           />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <SiteFooter settings={settings} />
           <CookieConsentBanner initialVisible={!hasConsentCookie} />
         </LenisProvider>

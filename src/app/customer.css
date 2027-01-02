@@ -1,0 +1,410 @@
+/* Shared customer navigation and keyboard access */
+.skip-content {
+  position: fixed;
+  z-index: 60;
+  inset: 8px auto auto 12px;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 20px;
+}
+.skip-content:focus {
+  transform: none;
+}
+#main-content {
+  scroll-margin-top: 90px;
+  outline: none;
+}
+.masthead :focus-visible,
+.catalogue :focus-visible,
+.reservation :focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+.masthead button[aria-expanded],
+.consent-bar button {
+  min-width: 44px;
+  min-height: 44px;
+}
+#site-menu {
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - 86px);
+  padding: 12px 6% 24px;
+}
+#site-menu nav {
+  gap: 0;
+}
+#site-menu nav > a {
+  font:
+    500 26px/1.12 var(--font-serif-display),
+    serif;
+  border-color: #d7c9b8;
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+#site-menu [aria-current] {
+  font-style: italic;
+  text-decoration: none;
+}
+#site-menu nav > div {
+  margin-top: 20px;
+}
+#site-menu nav > div a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+}
+.trip-title h1,
+.catalogue h1 {
+  font-size: clamp(44px, 5vw, 74px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  margin-top: 12px;
+}
+.trip-title em,
+.catalogue em {
+  color: var(--brass);
+}
+.trip-title {
+  margin-bottom: 28px;
+}
+.trip-steps {
+  scroll-margin-top: 106px;
+  margin-bottom: clamp(24px, 3vw, 42px);
+}
+.trip-steps:focus {
+  outline: none;
+}
+.trip-steps ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.trip-steps li {
+  border-top: 2px solid #ded5c8;
+  padding-top: 12px;
+  font-size: 14px;
+  color: #6d5b50;
+}
+.trip-steps li span {
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.trip-steps [data-past="true"] {
+  border-color: #a77547;
+}
+.trip-steps [aria-current] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+.trip-steps p,
+.mobile-picker {
+  display: none;
+}
+.car-choice {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.car-choice > div,
+.car-options fieldset {
+  min-width: 0;
+}
+.car-preview [data-vehicle] {
+  border-block: 1px solid #ded4c4;
+  background: #f7f0e2;
+}
+.car-preview [data-vehicle="illustration"] img {
+  mix-blend-mode: multiply;
+  padding: 7% 4% 5%;
+}
+.car-preview [data-vehicle] span:first-of-type {
+  text-transform: capitalize;
+  color: #764323;
+}
+.car-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  justify-content: space-between;
+  margin: 18px 0 7px;
+}
+.car-caption h2,
+.car-options legend,
+.reservation section:not(.car-choice) h2 {
+  font:
+    500 clamp(30px, 2.8vw, 42px)/1.1 var(--font-serif-display),
+    serif;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.car-caption p {
+  color: #804921;
+  font-weight: 600;
+}
+.car-spec,
+.car-options p {
+  color: #645246;
+  font-size: 14px;
+}
+.car-options fieldset {
+  max-height: 390px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.car-options legend {
+  padding-bottom: 14px;
+}
+.car-options fieldset label {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px;
+  border-bottom: 1px solid #ded4c4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.car-options input {
+  accent-color: var(--brass);
+  width: 17px;
+  height: 17px;
+}
+.car-options label:has(input:checked) {
+  background: #f2eadc;
+  font-weight: 600;
+}
+.car-options label:has(input:disabled) {
+  cursor: default;
+  color: #736358;
+}
+.car-options button {
+  width: 100%;
+  min-height: 52px;
+  color: var(--paper);
+  background: var(--ink);
+  margin: 22px 0 10px;
+  font-weight: 500;
+}
+.car-options button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.car-options p {
+  text-align: center;
+  font-size: 13px;
+}
+.reservation :is(input, select, textarea) {
+  scroll-margin-block: 120px;
+}
+.reservation button {
+  min-height: 44px;
+}
+.reservation form label {
+  letter-spacing: 0.07em;
+}
+.catalogue header {
+  position: relative;
+  padding-bottom: 22px;
+}
+.catalogue header > div {
+  border: 0;
+  padding: 0;
+  background: none;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.catalogue form {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  background: #f5efe4;
+}
+.catalogue form div {
+  flex: 1;
+  min-width: 0;
+}
+.catalogue form select {
+  width: 100%;
+  background: var(--paper);
+  font-size: 16px;
+}
+.catalogue form :is(select, button, a) {
+  height: 46px;
+}
+.catalogue form :is(button, a) {
+  display: grid;
+  place-items: center;
+  text-transform: none;
+  font-size: 15px;
+  letter-spacing: 0;
+  padding-inline: 26px;
+}
+.catalogue .car-count {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #695444;
+}
+.catalogue .fleet-list {
+  margin-top: 0;
+}
+.catalogue header {
+  border: 0;
+}
+.catalogue .fleet-entry h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.05;
+}
+.catalogue .fleet-entry .grid > span:last-child {
+  text-transform: capitalize;
+}
+.catalogue .fleet-entry .grid a {
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .car-preview [data-vehicle] img {
+    animation: present-car 420ms ease-out;
+  }
+}
+@keyframes present-car {
+  from {
+    opacity: 0.5;
+    transform: translateX(3%);
+  }
+}
+@media (max-width: 800px) {
+  .car-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .car-options fieldset {
+    display: none;
+  }
+  .mobile-picker {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .car-options .mobile-picker {
+    background: none;
+  }
+  .mobile-picker select {
+    display: block;
+    width: 100%;
+    height: 48px;
+    border: 1px solid #bcae9d;
+    padding: 0 10px;
+    background: var(--paper);
+    margin-top: 6px;
+    font-size: 16px;
+  }
+  .car-options button {
+    margin-top: 14px;
+  }
+  .trip-steps li {
+    font-size: 0;
+    padding: 0;
+  }
+  .trip-steps p {
+    display: block;
+    font-size: 14px;
+    margin-top: 10px;
+    color: #784321;
+  }
+  .trip-title {
+    margin-bottom: 18px;
+  }
+  .trip-steps {
+    scroll-margin-top: 86px;
+  }
+  .reservation section:not(.car-choice),
+  .reservation form {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .reservation section.p-6,
+  .reservation form.p-6 {
+    padding: 18px 14px;
+  }
+  .reservation :is(input, select, textarea),
+  .trip-search :is(input, select) {
+    font-size: 16px;
+    min-width: 0;
+  }
+  .reservation :is(input, select):not([type="checkbox"], [type="radio"]) {
+    min-height: 46px;
+  }
+  .reservation :is(input[type="date"], input[type="time"]) {
+    width: 100%;
+    max-width: 100%;
+    appearance: none;
+  }
+  .reservation section button {
+    text-transform: none;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .catalogue {
+    padding-top: 32px;
+  }
+  .catalogue form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 14px;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .catalogue form select {
+    padding-inline: 6px;
+  }
+  .catalogue form button:last-child {
+    grid-column: 1/-1;
+  }
+  .catalogue form :is(button, a) {
+    padding-inline: 4px;
+  }
+  .catalogue .fleet-entry {
+    gap: 16px;
+  }
+  .catalogue .fleet-entry .grid {
+    column-gap: 12px;
+  }
+  .catalogue .fleet-entry .grid > span {
+    font-size: 13px;
+  }
+  .catalogue header {
+    padding-bottom: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .catalogue form {
+    padding: 0;
+    background: none;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .catalogue form label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .catalogue form select {
+    text-overflow: ellipsis;
+  }
+  .car-caption {
+    margin-top: 12px;
+  }
+  .car-caption p {
+    font-size: 14px;
+  }
+  .car-spec {
+    font-size: 13px;
+  }
+}

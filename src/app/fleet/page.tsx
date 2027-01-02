@@ -48,21 +48,21 @@ export default async function FleetPage({
   const hasSampleVehicles = vehicles.some((v) => v.isSampleData);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div className="catalogue mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <header className="border-b border-[#DFD8C8] pb-8">
         <p className="eyebrow">
           Our fleet
         </p>
         <h1 className="font-editorial mt-2 text-4xl sm:text-5xl font-medium tracking-tight text-ink">
-          Find your car
+          Find your <em>car</em>
         </h1>
         <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-muted">
-          Compare seats, luggage space and daily rates. Each car is reserved just for your group.
+          Compare seats, luggage space and rates for a private car with a driver.
         </p>
 
         {hasSampleVehicles && (
           <div className="mt-5 border border-[#D7BE89] bg-sand px-4 py-3 text-xs sm:text-sm text-muted">
-            Cars marked <strong>Sample</strong> show illustrative models and rates. Contact us to confirm the fleet and pricing.
+            Sample cars and rates are illustrative. <Link className="underline underline-offset-4" href="/contact">Confirm with the Jaipur desk</Link>.
           </div>
         )}
 
@@ -112,7 +112,7 @@ export default async function FleetPage({
             type="submit"
             className="bg-ink px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-espresso"
           >
-            Apply Filter
+            Apply filters
           </button>
 
           {(selectedCategory || minSeats) && (
@@ -124,6 +124,7 @@ export default async function FleetPage({
             </Link>
           )}
         </form>
+        <p className="car-count">{vehicles.length} {vehicles.length === 1 ? "car" : "cars"} shown</p>
       </header>
 
       {vehicles.length === 0 ? (
@@ -141,7 +142,7 @@ export default async function FleetPage({
         </div>
       ) : (
         <div className="fleet-list fleet-drive mt-8">
-          {vehicles.map((vehicle) => {
+          {vehicles.map((vehicle, index) => {
             const categoryLabel = CATEGORY_LABELS[vehicle.category] || vehicle.category;
             return (
               <article
@@ -161,7 +162,7 @@ export default async function FleetPage({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-[11px] uppercase tracking-[0.16em] text-copper font-semibold">
-                        {vehicle.brand} · {vehicle.model} · {vehicle.manufacturingYear}
+                        {String(index + 1).padStart(2, "0")} / {vehicle.manufacturingYear}{vehicle.isSampleData && " · Sample"}
                       </p>
                       <h2 className="font-editorial mt-1 text-2xl font-semibold text-ink">
                         <Link href={`/fleet/${vehicle.slug}`} className="hover:text-copper">
@@ -194,7 +195,7 @@ export default async function FleetPage({
                       <span>{vehicle.hasAc ? "Air Conditioned" : "Non-AC"}</span>
                     </span>
                     <span>
-                      {vehicle.transmission} · {vehicle.fuelType}
+                      {vehicle.transmission.toLowerCase()} · {vehicle.fuelType.toLowerCase()}
                     </span>
                   </div>
 
@@ -209,7 +210,7 @@ export default async function FleetPage({
                       </span>
                     </div>
                     <p className="tabular-nums text-xs text-muted">
-                      Min {vehicle.minRentalDays} day(s) · {vehicle.minDailyKm} km/day · Driver{" "}
+                      Minimum {vehicle.minRentalDays} {vehicle.minRentalDays === 1 ? "day" : "days"} · {vehicle.minDailyKm} km/day · Driver{" "}
                       {formatINRPaise(vehicle.driverAllowancePaise)}/day
                     </p>
                   </div>
@@ -221,12 +222,12 @@ export default async function FleetPage({
                     >
                       Details
                     </Link>
-                    <Link
+                    {vehicle.isAvailable ? <Link
                       href={`/book?vehicle=${vehicle.slug}`}
                       className="bg-ink py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-paper hover:bg-espresso"
                     >
                       Reserve
-                    </Link>
+                    </Link> : <span className="self-center text-center text-sm">Unavailable</span>}
                   </div>
                 </div>
               </article>

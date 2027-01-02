@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { formatDateIST, formatDateTimeIST, formatINRPaise } from "@/lib/format";
 import type { PricingBreakdown } from "@/lib/pricing";
@@ -34,6 +34,7 @@ interface AlternativeSlot {
 interface BookingWizardProps {
   vehicles: BookableVehicle[];
   initialVehicleSlug?: string;
+  defaultDestination: string;
   defaultDistance: string;
   defaultLocation?: string;
   defaultPickupDate: string;
@@ -52,6 +53,7 @@ interface BookingWizardProps {
 export function BookingWizard({
   vehicles,
   initialVehicleSlug,
+  defaultDestination,
   defaultDistance,
   defaultLocation = "Jaipur Airport / City Pickup",
   defaultPickupDate,
@@ -69,7 +71,7 @@ export function BookingWizard({
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>(initialSelected?.id || "");
   const [pickupLocation, setPickupLocation] = useState(defaultLocation);
-  const [destination, setDestination] = useState("");
+  const [destination, setDestination] = useState(defaultDestination);
   const [pickupDate, setPickupDate] = useState(defaultPickupDate);
   const [pickupTime, setPickupTime] = useState("09:00");
   const [returnDate, setReturnDate] = useState(defaultReturnDate);
@@ -252,6 +254,20 @@ export function BookingWizard({
     }
   }
 
+  const progress = useRef<HTMLElement>(null);
+  const lastStep = useRef(step);
+  useEffect(() => {
+    if (lastStep.current === step) return;
+    lastStep.current = step;
+    progress.current?.focus({ preventScroll: true });
+    progress.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [step]);
+
+  function chooseCar(id: string) {
+    setSelectedVehicleId(id);
+    resetAvailabilityAndKey();
+  }
+
   const stepsMeta = [
     { num: 1, title: "Select Car" },
     { num: 2, title: "Journey" },
@@ -262,119 +278,56 @@ export function BookingWizard({
   ] as const;
 
   return (
-    <div className="space-y-8">
-      {/* Compact Accessible Progress Bar */}
-      <nav aria-label="Booking Steps" className="border border-[#DFD8C8] bg-parchment p-3 sm:p-4">
-        <ol className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {stepsMeta.map((s) => {
-            const active = step === s.num;
-            const completed = step > s.num;
-            return (
-              <li
-                key={s.num}
-                className={`border px-2.5 py-2 text-center text-xs ${
-                  active
-                    ? "border-ink bg-ink text-paper font-semibold"
-                    : completed
-                      ? "border-copper bg-sand text-copper font-medium"
-                      : "border-[#EFEAE0] text-muted"
-                }`}
-              >
-                <span className="block text-[10px] uppercase tracking-wider opacity-80">
-                  Step {s.num}
-                </span>
-                <span className="block">{s.title}</span>
-              </li>
-            );
-          })}
+    <div className="reservation">
+      <nav ref={progress} tabIndex={-1} aria-label={`Step ${step} of 6, ${stepsMeta[step - 1].title}`} className="trip-steps">
+        <ol>
+          {stepsMeta.map(s => (
+            <li key={s.num} aria-current={step === s.num ? "step" : undefined}
+                data-past={s.num < step}>
+              <span>0{s.num}</span> {s.title}
+            </li>
+          ))}
         </ol>
+        <p>Step {step} of 6 · {stepsMeta[step - 1].title}</p>
       </nav>
 
-      {/* STEP 1: SELECT VEHICLE */}
-      {step === 1 && (
-        <section className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
-                Step 1 · Select Your Car
-              </h2>
-              <p className="mt-1 text-sm text-muted">
-                Choose one of our private full-car rentals operating from Jaipur.
-              </p>
+      {step === 1 && selectedVehicle && (
+        <section className="car-choice" aria-label="Choose your car">
+          <div className="car-preview">
+            <VehicleVisual key={selectedVehicle.id} src={selectedVehicle.mainImageUrl}
+              alt={selectedVehicle.mainImageAlt || selectedVehicle.name}
+              vehicleName={selectedVehicle.name} brand={selectedVehicle.brand}
+              categoryLabel={selectedVehicle.category.replaceAll("_", " ").toLowerCase()}
+              isSampleData={selectedVehicle.isSampleData} className="aspect-[16/9]" priority />
+            <div className="car-caption" aria-live="polite">
+              <h2>{selectedVehicle.name}</h2>
+              <p>{selectedVehicle.isSampleData ? "Sample rate · " : ""}{formatINRPaise(selectedVehicle.perKmRatePaise)} / km</p>
             </div>
-            <button
-              type="button"
-              disabled={!selectedVehicle?.isAvailable}
-              onClick={() => setStep(2)}
-              className="bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-espresso disabled:opacity-50"
-            >
-              {selectedVehicle?.isAvailable ? "Continue to Journey Details" : "No cars available"}
-            </button>
+            <p className="car-spec">{selectedVehicle.seatingCapacity} seats · {selectedVehicle.luggageCapacity} bags · {selectedVehicle.hasAc ? "AC" : "Non-AC"} · {selectedVehicle.minDailyKm} km minimum per day</p>
           </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {vehicles.map((v) => {
-              const isSelected = v.id === selectedVehicleId;
-              return (
-                <div
-                  key={v.id}
-                  className={`border bg-parchment ${
-                    isSelected ? "border-ink ring-1 ring-ink" : "border-[#DFD8C8]"
-                  }`}
-                >
-                  <VehicleVisual
-                    src={v.mainImageUrl}
-                    alt={v.mainImageAlt || v.name}
-                    vehicleName={v.name}
-                    brand={v.brand}
-                    categoryLabel={v.category}
-                    isSampleData={v.isSampleData}
-                    className="aspect-[16/9]"
-                  />
-                  <div className="p-5 space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <p className="text-[11px] uppercase tracking-wider text-copper font-semibold">
-                          {v.brand} · {v.manufacturingYear}
-                        </p>
-                        <h3 className="font-editorial text-xl font-semibold text-ink">
-                          {v.name}
-                        </h3>
-                      </div>
-                      <span className="tabular-nums text-sm font-semibold text-ink">
-                        {formatINRPaise(v.perKmRatePaise)}/km
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted">
-                      {v.seatingCapacity} Seats · {v.luggageCapacity} Suitcases ·{" "}
-                      {v.hasAc ? "AC" : "Non-AC"} · Min {v.minDailyKm} km/day
-                    </p>
-                    <button
-                      type="button"
-                      disabled={!v.isAvailable}
-                      onClick={() => {
-                        setSelectedVehicleId(v.id);
-                        resetAvailabilityAndKey();
-                        setStep(2);
-                      }}
-                      className={`w-full py-2.5 text-xs font-semibold uppercase tracking-[0.14em] ${
-                        !v.isAvailable
-                          ? "border border-[#CFC6B4] text-[#9CA3AF] cursor-not-allowed"
-                          : isSelected
-                            ? "bg-copper text-paper"
-                            : "bg-ink text-paper hover:bg-espresso"
-                      }`}
-                    >
-                      {!v.isAvailable
-                        ? "Currently Paused"
-                        : isSelected
-                          ? "Selected · Enter Dates"
-                          : "Select Vehicle"}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="car-options">
+            <fieldset>
+              <legend>Choose your car</legend>
+              {vehicles.map(v => (
+                <label key={v.id}>
+                  <input type="radio" name="car" checked={v.id === selectedVehicleId}
+                    disabled={!v.isAvailable} onChange={() => chooseCar(v.id)} />
+                  <span>{v.name}</span>
+                  <small>{v.isAvailable ? formatINRPaise(v.perKmRatePaise) + "/km" : "Paused"}</small>
+                </label>
+              ))}
+            </fieldset>
+            <label className="mobile-picker">Choose your car
+              <select value={selectedVehicleId} onChange={e => chooseCar(e.target.value)}>
+                {vehicles.map(v => <option key={v.id} value={v.id} disabled={!v.isAvailable}>
+                  {v.name}{!v.isAvailable ? " (paused)" : ""}
+                </option>)}
+              </select>
+            </label>
+            <button type="button" disabled={!selectedVehicle.isAvailable} onClick={() => setStep(2)}>
+              {selectedVehicle.isAvailable ? "Continue to Journey Details" : "No cars available"}
+            </button>
+            <p>Check your dates and full fare before payment.</p>
           </div>
         </section>
       )}
@@ -392,10 +345,10 @@ export function BookingWizard({
             <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-4">
               <div>
                 <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
-                  Step 2 · Journey Schedule & Route
+                  Your route and dates
                 </h2>
                 <p className="text-xs text-muted mt-1">
-                  All dates and pickup/return times are evaluated in IST (Asia/Kolkata).
+                  All times are in India Standard Time (IST).
                 </p>
               </div>
               <button
@@ -408,7 +361,7 @@ export function BookingWizard({
             </div>
 
             {availError && (
-              <p className="border border-[#991B1B] bg-[#FEE2E2]/40 p-3 text-xs text-[#991B1B]">
+              <p role="alert" className="border border-[#991B1B] bg-[#FEE2E2]/40 p-3 text-xs text-[#991B1B]">
                 {availError}
               </p>
             )}
@@ -595,7 +548,7 @@ export function BookingWizard({
         <section className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE0] pb-4">
             <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
-              Step 3 · Availability Check
+              Availability and fare
             </h2>
             <button
               type="button"
@@ -738,10 +691,10 @@ export function BookingWizard({
         <section className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
           <div className="border-b border-[#EFEAE0] pb-4">
             <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
-              Step 4 · Passenger & Contact Details
+              Passenger details
             </h2>
             <p className="mt-1 text-sm text-muted">
-              Chauffeur dispatch details and booking confirmation are sent to these details.
+              We’ll use these details to confirm your booking and arrange pickup.
             </p>
           </div>
 
@@ -768,7 +721,7 @@ export function BookingWizard({
               </div>
 
               {authError && (
-                <p className="border border-[#991B1B] bg-[#FEE2E2]/40 p-3 text-xs text-[#991B1B]">
+                <p role="alert" className="border border-[#991B1B] bg-[#FEE2E2]/40 p-3 text-xs text-[#991B1B]">
                   {authError}
                 </p>
               )}
@@ -952,7 +905,7 @@ export function BookingWizard({
         <section className="border border-[#DFD8C8] bg-parchment p-6 sm:p-8 space-y-6">
           <div className="border-b border-[#EFEAE0] pb-4">
             <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-ink">
-              Step 5 · Itemized Fare Review
+              Review your fare
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-muted">
               Estimated charges below are calculated server-side and locked as a pricing snapshot on
@@ -961,7 +914,7 @@ export function BookingWizard({
           </div>
 
           {bookingError && (
-            <p className="border border-[#991B1B] bg-[#FEE2E2]/40 p-3 text-xs text-[#991B1B]">
+            <p role="alert" className="border border-[#991B1B] bg-[#FEE2E2]/40 p-3 text-xs text-[#991B1B]">
               {bookingError}
             </p>
           )}
