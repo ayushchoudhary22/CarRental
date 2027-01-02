@@ -40,6 +40,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           </div>
           <nav aria-label="Explore">
             <h2>Explore</h2>
+            <Link href="/destinations">Routes from Jaipur</Link>
             <Link href="/fleet">Our fleet</Link>
             <Link href="/about">About us</Link>
             <Link href="/reviews">Guest reviews</Link>

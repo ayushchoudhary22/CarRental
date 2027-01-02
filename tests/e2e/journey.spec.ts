@@ -81,3 +81,13 @@ test("navigate to the fleet, filter by seats and reset", async ({ page }) => {
   await page.getByRole("link", { name: "Reset" }).click();
   await expect(cars).toHaveCount(5);
 });
+
+test("destination guides prefill round trip details", async ({ page }) => {
+  await page.goto("/destinations");
+  await page.getByRole("link", { name: /Jaipur to Agra/ }).click();
+  await expect(page).toHaveTitle(/Jaipur to Agra/);
+  await page.getByRole("link", { name: "Choose a car for Agra" }).click();
+  await page.getByRole("button", { name: "Continue to Journey Details" }).click();
+  await expect(page.getByLabel("Destination / Route")).toHaveValue("Agra");
+  await expect(page.getByLabel(/Estimated Total Distance/)).toHaveValue("500");
+});
