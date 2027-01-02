@@ -146,3 +146,24 @@ The trip selector uses editable planning examples. The road drawings are illustr
 - Configure the trusted proxy to replace forwarded IP headers, limit multipart bodies to 6 MiB before buffering, and serve only the application and its intended static files. Individual images must be JPEG, PNG or WebP up to 5 MiB and 25 megapixels. Keep local storage outside public or configure Cloudinary.
 - Use Razorpay test mode to exercise checkout, signed webhook delivery and refunds before switching to live credentials. Monitor webhook processing errors. Reconcile late captures with the provider and verify availability before confirming a released reservation. Client checkout dismissal is informational.
 - Run `npm test` against an isolated migrated test database, then `npm run lint` and `npm run build`. No coupon redemption or AI tool execution is part of this release.
+
+## Phase 1 verification
+
+The GitHub Actions workflow in `.github/workflows/verify.yml` runs on pull requests and pushes to main. It starts disposable PostgreSQL 17, migrates and seeds five sample vehicles, then builds, type-checks, lints and runs Vitest and Playwright. The workflow only reads repository contents. No deployment credentials are needed.
+
+To reproduce in a clean local checkout, use Node 22 and an empty dedicated PostgreSQL test database. Export its local connection string with the `car_test` schema in a separate terminal. Replace the example connection details before running these commands. Never point tests or the seed command at a client database.
+
+```bash
+export DATABASE_URL='postgresql://user:password@localhost:5432/rental_ci?schema=car_test'
+export NEXT_PUBLIC_APP_URL='http://localhost:3150'
+npm ci
+npm run prisma:generate
+npm run prisma:deploy
+npm run prisma:seed
+npx --no-install playwright install chromium
+npm run verify
+```
+
+The browser tests start their own production build on port 3150. They cover estimate to quote, fleet navigation, mobile overflow, reduced motion and keyboard rotation. They stop before passenger registration or payment. Use `npm run test:e2e` to repeat just the browser suite after building with the test settings. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for an existing Chromium installation. Failure traces and screenshots are saved under `test-results/` and retained for three days in CI.
+
+The app now reads all alternative vehicle calendars in a batch. These suggestions are advisory. Reservation creation still checks availability inside a transaction with a vehicle lock. Keep live availability and customer data out of shared caches.

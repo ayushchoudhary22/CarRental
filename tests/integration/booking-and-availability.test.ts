@@ -4,7 +4,7 @@ import { BookingPaymentStatus, BookingStatus, PaymentStatus, UserRole } from "@p
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { createVerificationToken, consumeVerificationToken, hashPassword } from "@/lib/auth";
-import { checkVehicleAvailability, expireStaleReservations } from "@/lib/availability";
+import { checkVehicleAvailability, expireStaleReservations, findAlternativesForSlot } from "@/lib/availability";
 import {
   BookingConflictError,
   cancelBookingWithPolicy,
@@ -16,6 +16,7 @@ import { getPublicFleet } from "@/lib/vehicle-queries";
 import { parseISTDateTime } from "@/lib/format";
 
 describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () => {
+  const year = new Date().getUTCFullYear() + 1;
   const testTag = `vitest_${Date.now()}`;
   const prevWebhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
@@ -141,8 +142,8 @@ describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () =>
   });
 
   it("prevents race conditions under concurrent overlapping booking attempts & handles idempotency", async () => {
-    const pickupAt = parseISTDateTime("2027-05-10", "09:00")!;
-    const returnAt = parseISTDateTime("2027-05-12", "09:00")!;
+    const pickupAt = parseISTDateTime(`${year}-05-10`, "09:00")!;
+    const returnAt = parseISTDateTime(`${year}-05-12`, "09:00")!;
 
     const results = await Promise.allSettled([
       createTransactionalBooking({
@@ -269,11 +270,11 @@ describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () =>
   });
 
   it("respects turnaround buffer and rejects reviews until completed, then accepts one review", async () => {
-    // Adjacent booking within 60 min buffer after 2027-05-12 09:00 must be blocked
+    // Adjacent booking within 60 min buffer after May 12 at 09:00 must be blocked
     const insideBuffer = await checkVehicleAvailability({
       vehicleId,
-      pickupAt: parseISTDateTime("2027-05-12", "09:30")!,
-      returnAt: parseISTDateTime("2027-05-13", "09:30")!,
+      pickupAt: parseISTDateTime(`${year}-05-12`, "09:30")!,
+      returnAt: parseISTDateTime(`${year}-05-13`, "09:30")!,
       estimatedKm: 250,
     });
     expect(insideBuffer.available).toBe(false);
@@ -281,8 +282,8 @@ describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () =>
     // Booking cleanly after 60 min buffer (10:00) must be available
     const afterBuffer = await checkVehicleAvailability({
       vehicleId,
-      pickupAt: parseISTDateTime("2027-05-12", "10:00")!,
-      returnAt: parseISTDateTime("2027-05-13", "10:00")!,
+      pickupAt: parseISTDateTime(`${year}-05-12`, "10:00")!,
+      returnAt: parseISTDateTime(`${year}-05-13`, "10:00")!,
       estimatedKm: 250,
     });
     expect(afterBuffer.available).toBe(true);
@@ -324,9 +325,30 @@ describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () =>
     ).rejects.toThrow();
   });
 
+  it("batches alternative cars and dates with the same price and turnaround rules", async () => {
+    const pickupAt = parseISTDateTime(`${year}-08-10`, "09:00")!;
+    const returnAt = parseISTDateTime(`${year}-08-11`, "09:00")!;
+    const request = { pickupAt, returnAt, estimatedKm: 300 };
+    const direct = await checkVehicleAvailability({ vehicleId, ...request });
+    expect(direct.available).toBe(true);
+    const other = await findAlternativesForSlot({ ...request, vehicleId: "different" });
+    expect(other.alternativeCars.find(car => car.id === vehicleId)?.totalEstimatedPaise)
+      .toBe(direct.pricing?.totalEstimatedPaise);
+
+    await prisma.availabilityBlock.create({
+      data: { vehicleId, startAt: pickupAt, endAt: returnAt, type: "MAINTENANCE", reason: "Fixture service", createdById: adminId },
+    });
+    const blocked = await findAlternativesForSlot({ ...request, vehicleId: "different" });
+    expect(blocked.alternativeCars.some(car => car.id === vehicleId)).toBe(false);
+    const shifted = await findAlternativesForSlot({ ...request, vehicleId });
+    expect(shifted.alternativeSlots.map(slot => slot.pickupAt)).toEqual(
+      [2, 3].map(days => new Date(+pickupAt + days * 86400000).toISOString())
+    );
+  });
+
   it("releases expired PENDING_PAYMENT holds and honors cancellation + maintenance blocks", async () => {
-    const start = parseISTDateTime("2027-06-01", "09:00")!;
-    const end = parseISTDateTime("2027-06-02", "09:00")!;
+    const start = parseISTDateTime(`${year}-06-01`, "09:00")!;
+    const end = parseISTDateTime(`${year}-06-02`, "09:00")!;
 
     const hold = await createTransactionalBooking({
       customerId,
@@ -379,8 +401,8 @@ describe("PostgreSQL Integration: Fleet, Concurrency, Webhooks & Reviews", () =>
     expect(blocked.available).toBe(false);
 
     // Cancellation flow on a separate booking
-    const cStart = parseISTDateTime("2027-07-10", "09:00")!;
-    const cEnd = parseISTDateTime("2027-07-11", "09:00")!;
+    const cStart = parseISTDateTime(`${year}-07-10`, "09:00")!;
+    const cEnd = parseISTDateTime(`${year}-07-11`, "09:00")!;
     const toCancel = await createTransactionalBooking({
       customerId,
       vehicleId,
