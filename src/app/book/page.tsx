@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getBookingFleet } from "@/lib/vehicle-queries";
 import { getCurrentUser } from "@/lib/auth";
 import { getRazorpayConfig } from "@/lib/env";
-import { getDefaultRentalPolicy } from "@/lib/settings";
+import { getPublicSettings, getDefaultRentalPolicy } from "@/lib/settings";
 import { formatDateInputValueIST, getDefaultBookingDatesIST } from "@/lib/format";
 import { BookingWizard } from "@/components/BookingWizard";
 
@@ -17,11 +17,12 @@ export default async function BookPage({
 }: {
   searchParams: Promise<{ vehicle?: string; pickup?: string; drop?: string; location?: string; destination?: string; km?: string }>;
 }) {
-  const [sp, vehicles, user, policy] = await Promise.all([
+  const [sp, vehicles, user, policy, settings] = await Promise.all([
     searchParams,
     getBookingFleet(),
     getCurrentUser(),
     getDefaultRentalPolicy(),
+    getPublicSettings(),
   ]);
 
   const km = typeof sp.km === "string" ? Number(sp.km) : NaN;
@@ -56,6 +57,7 @@ export default async function BookPage({
       ) : (
         <BookingWizard
           vehicles={vehicles}
+          whatsapp={settings.whatsappNumber.replace(/\D/g, "")}
           initialVehicleSlug={sp.vehicle}
           defaultDestination={destination}
           key={JSON.stringify([location, destination, pickupDate, returnDate, sp.vehicle, distance])}

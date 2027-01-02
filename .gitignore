@@ -50,3 +50,4 @@ next-env.d.ts
 # Playwright diagnostics
 /test-results/
 /playwright-report/
+/deploy/backups/

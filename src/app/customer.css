@@ -408,3 +408,7 @@
     font-size: 13px;
   }
 }
+@media print {
+  body:has(.trip-invoice) :is(header,footer,.skip-content,button,[role="dialog"]) { display:none!important; }
+  body:has(.trip-invoice) *:not(:has(.trip-invoice),.trip-invoice,.trip-invoice *) {display:none!important;}
+}

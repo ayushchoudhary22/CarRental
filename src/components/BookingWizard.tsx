@@ -32,6 +32,7 @@ interface AlternativeSlot {
 }
 
 interface BookingWizardProps {
+  whatsapp: string;
   vehicles: BookableVehicle[];
   initialVehicleSlug?: string;
   defaultDestination: string;
@@ -51,6 +52,7 @@ interface BookingWizardProps {
 }
 
 export function BookingWizard({
+  whatsapp,
   vehicles,
   initialVehicleSlug,
   defaultDestination,
@@ -509,6 +511,15 @@ export function BookingWizard({
                 {checkingAvail ? "Checking Availability..." : "Check Availability & Quote"}
               </button>
             </div>
+            {/^[1-9]\d{7,14}$/.test(whatsapp) && (
+              <div className="border-t border-sand pt-4 text-sm">
+                <a className="underline text-copper" target="_blank" rel="noreferrer"
+                  href={"https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(
+                    `Please check availability for ${selectedVehicle.name} from Jaipur, ${pickupDate} ${pickupTime} to ${returnDate} ${returnTime} IST. Estimated distance: ${estimatedKm} km.`
+                  )}>Request this trip on WhatsApp</a>
+                <p>Review the dates and add your destination before sending. A message does not reserve the car.</p>
+              </div>
+            )}
           </form>
 
           <aside className="lg:col-span-4 border border-[#DFD8C8] bg-sand p-6 space-y-4 h-fit">

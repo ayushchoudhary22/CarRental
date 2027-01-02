@@ -16,8 +16,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminAvailabilityPage() {
+export default async function AdminAvailabilityPage({searchParams}:{searchParams:Promise<{vehicle?:string}>}) {
   await requireAdminSession();
+  const {vehicle} = await searchParams;
   const now = new Date();
   await expireStaleReservations();
   const [vehicles, blocks, upcomingBookings, policy] = await Promise.all([
@@ -72,7 +73,9 @@ export default async function AdminAvailabilityPage() {
       </header>
 
       <AdminAvailabilityClient
+        key={vehicle}
         vehicles={vehicles}
+        selectedId={vehicle}
         defaultDate={formatDateInputValueIST(now)}
       />
 

@@ -10,21 +10,7 @@ import {
 import { formatINRPaise as money } from "@/lib/format";
 import styles from "./FareEstimate.module.css";
 
-const trips = [
-  {
-    city: "Pushkar",
-    km: 300,
-    days: 1,
-    road: "M6 25 C62 25 48 4 98 10 S146 40 198 26 S230 9 274 12",
-  },
-  { city: "Agra", km: 500, days: 2, road: "M6 25 C54 33 58 5 116 9 S174 36 223 30 Q254 26 274 12" },
-  {
-    city: "Udaipur",
-    km: 820,
-    days: 3,
-    road: "M6 25 C44 26 54 1 82 9 S88 41 137 29 S184 6 214 14 S248 27 274 12",
-  },
-];
+import { trips } from "@/lib/destinations";
 
 type Car = PricingVehicleInput & { name: string; slug: string; isSampleData: boolean };
 

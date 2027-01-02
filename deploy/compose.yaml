@@ -1,0 +1,59 @@
+name: rental
+x-logs: &logs
+  driver: local
+  options: {max-size: "10m", max-file: "3"}
+services:
+  db:
+    image: postgres:17-bookworm
+    env_file: .env.root
+    restart: unless-stopped
+    logging: *logs
+    environment:
+      RENTAL_PASSWORD: ${DB_PASSWORD:?required}
+      POSTGRES_DB: rental
+    volumes:
+      - ./init-db.sh:/docker-entrypoint-initdb.d/01-role.sh:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d rental]
+      interval: 10s
+      retries: 8
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: https://${DOMAIN:?missing hostname}
+    env_file: .env
+    environment:
+      NEXT_PUBLIC_APP_URL: https://${DOMAIN}
+      DATABASE_URL: postgresql://rental_app:${DB_PASSWORD}@db:5432/rental?connection_limit=8&connect_timeout=5
+      SESSION_SECRET: ${SESSION_SECRET:?required}
+      CRON_SECRET: ${CRON_SECRET:?required}
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - uploads:/app/storage/uploads
+    restart: unless-stopped
+    logging: *logs
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logs
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+    ports: ["80:80","443:443"]
+    depends_on:
+      app: {condition: service_healthy}
+volumes:
+  pgdata:
+  uploads:
+  certs:

@@ -5,13 +5,15 @@ import { useRouter } from "next/navigation";
 
 export function AdminAvailabilityClient({
   vehicles,
+  selectedId,
   defaultDate,
 }: {
+  selectedId?: string;
   vehicles: Array<{ id: string; name: string }>;
   defaultDate: string;
 }) {
   const router = useRouter();
-  const [vehicleId, setVehicleId] = useState(vehicles[0]?.id || "");
+  const [vehicleId, setVehicleId] = useState(vehicles.some(v => v.id === selectedId) ? selectedId! : selectedId ? "" : vehicles[0]?.id || "");
   const [startDate, setStartDate] = useState(defaultDate);
   const [startTime, setStartTime] = useState("08:00");
   const [endDate, setEndDate] = useState(defaultDate);
@@ -74,6 +76,7 @@ export function AdminAvailabilityClient({
             onChange={(e) => setVehicleId(e.target.value)}
             className="w-full border border-[#CFC6B4] px-3 py-2 text-sm"
           >
+            {!vehicleId && <option value="" disabled>Select an active vehicle</option>}
             {vehicles.map((v) => (
               <option key={v.id} value={v.id}>
                 {v.name}

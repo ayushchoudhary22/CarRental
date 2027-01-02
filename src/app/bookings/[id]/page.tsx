@@ -84,6 +84,12 @@ export default async function BookingDetailPage({
         )}
       </div>
 
+      <div className="flex flex-wrap gap-6 text-copper underline">
+        {booking.pricingSnapshot && ["CONFIRMED","IN_PROGRESS","COMPLETED"].includes(booking.bookingStatus) && (
+          <Link href={`/bookings/${booking.id}/invoice`}>View & print invoice</Link>
+        )}
+        <Link href={`/book?vehicle=${encodeURIComponent(booking.vehicle.slug)}&km=${booking.estimatedKm}`}>Book this car again</Link>
+      </div>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-6">
           <div className="border border-[#DFD8C8] bg-parchment p-6 space-y-4 text-sm">

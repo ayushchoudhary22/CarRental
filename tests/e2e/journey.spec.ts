@@ -47,11 +47,11 @@ test("the 360 viewer responds to keyboard control", async ({ page }) => {
   await expect(viewer).toHaveAttribute("aria-valuenow", "0");
 });
 
-test("changing a car preserves the selection when returning from journey details", async ({ page }) => {
+test("changing a car preserves the selection when returning from journey details", async ({ page, isMobile }) => {
   await page.goto("/book");
   const car = "Toyota Innova Crysta GX";
   const picker = page.getByRole("combobox", { name: "Choose your car" });
-  if (await picker.isVisible()) {
+  if (isMobile) {
     await picker.selectOption({ label: car });
   } else {
     await page.getByRole("radio", { name: new RegExp(car) }).check();
@@ -64,9 +64,9 @@ test("changing a car preserves the selection when returning from journey details
   await expect(preview).toBeVisible();
 });
 
-test("navigate to the fleet, filter by seats and reset", async ({ page }) => {
+test("navigate to the fleet, filter by seats and reset", async ({ page, isMobile }) => {
   const menu = page.getByRole("button", { name: "Toggle navigation menu" });
-  if (await menu.isVisible()) {
+  if (isMobile) {
     await menu.click();
     await page.keyboard.press("Escape");
     await expect(menu).toBeFocused();
@@ -80,4 +80,27 @@ test("navigate to the fleet, filter by seats and reset", async ({ page }) => {
   await expect(cars).toHaveCount(3);
   await page.getByRole("link", { name: "Reset" }).click();
   await expect(cars).toHaveCount(5);
+});
+
+test("destination guides prefill round trip details", async ({ page }) => {
+  await page.goto("/destinations");
+  await page.getByRole("link", { name: /Jaipur to Agra/ }).click();
+  await expect(page).toHaveTitle(/Jaipur to Agra/);
+  await page.getByRole("link", { name: "Choose a car for Agra" }).click();
+  await page.getByRole("button", { name: "Continue to Journey Details" }).click();
+  await expect(page.getByLabel("Destination / Route")).toHaveValue("Agra");
+  await expect(page.getByLabel(/Estimated Total Distance/)).toHaveValue("500");
+});
+
+test("readiness and public routes exclude private account content", async ({ request, page }) => {
+  const health = await request.get("/api/health");
+  expect(health.status()).toBe(200);
+  expect(await health.json()).toEqual({ ok: true });
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/destinations/jaipur-to-pushkar");
+  expect(sitemap).not.toContain("/bookings/");
+  await page.goto("/admin/reports");
+  await expect(page).toHaveURL(/\/admin\/login/);
+  await page.goto("/bookings/unknown/invoice");
+  await expect(page).toHaveURL(/\/login/);
 });
